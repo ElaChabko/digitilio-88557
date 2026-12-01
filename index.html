@@ -18,6 +18,22 @@
       window.dataLayer.push({
         event: 'consent_defaults_set'
       });
+
+      // 3. Ruch wewnętrzny (właścicielka strony) – wykluczany w GA4.
+      //    Wejście na digitilio.pl/?internal=1 oznacza tę przeglądarkę na stałe,
+      //    ?internal=0 zdejmuje oznaczenie. GTM przekazuje traffic_type do GA4,
+      //    a filtr danych „Internal Traffic” w GA4 odrzuca te wizyty.
+      (function () {
+        try {
+          var key = 'digitilio_internal';
+          var flag = new URLSearchParams(location.search).get('internal');
+          if (flag === '1') localStorage.setItem(key, '1');
+          if (flag === '0') localStorage.removeItem(key);
+          if (localStorage.getItem(key) === '1') {
+            window.dataLayer.push({ traffic_type: 'internal' });
+          }
+        } catch (e) {}
+      })();
     </script>
 
     <script>
