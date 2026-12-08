@@ -1,0 +1,513 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T21:30:33+00:00",
+  "title": "Design System: Digitilio",
+  "extensions": {
+    "colorMeta": {
+      "amethyst-ink": {
+        "role": "primary",
+        "displayName": "Amethyst Ink",
+        "canonical": "hsl(263 33% 35%)",
+        "hex": "#523c77",
+        "tonalRamp": [
+          "#241f2e",
+          "#3b2b55",
+          "#523c77",
+          "#6f509f",
+          "#9177bb",
+          "#b2a0cf",
+          "#d3c9e4",
+          "#f2f0f5"
+        ]
+      },
+      "amethyst-ink-hover": {
+        "role": "primary",
+        "displayName": "Amethyst Ink (hover, 90%)",
+        "canonical": "hsl(263 33% 35%)",
+        "hex": "#523c77",
+        "tonalRamp": [
+          "#241f2e",
+          "#3b2b55",
+          "#523c77",
+          "#6f509f",
+          "#9177bb",
+          "#b2a0cf",
+          "#d3c9e4",
+          "#f2f0f5"
+        ]
+      },
+      "amethyst-deep": {
+        "role": "primary",
+        "displayName": "Amethyst Deep",
+        "canonical": "hsl(263 40% 32%)",
+        "hex": "#4a3172",
+        "tonalRamp": [
+          "#241d2f",
+          "#3a2659",
+          "#51367d",
+          "#6d48a8",
+          "#8f70c2",
+          "#b19bd4",
+          "#d2c6e7",
+          "#f2eff5"
+        ]
+      },
+      "violet-glow": {
+        "role": "primary",
+        "displayName": "Violet Glow",
+        "canonical": "hsl(263 50% 48%)",
+        "hex": "#6c3db8",
+        "tonalRamp": [
+          "#241b32",
+          "#382060",
+          "#4f2d86",
+          "#6a3cb4",
+          "#8d66cc",
+          "#af94db",
+          "#d1c2eb",
+          "#f1eef6"
+        ]
+      },
+      "heather": {
+        "role": "secondary",
+        "displayName": "Heather",
+        "canonical": "hsl(270 42% 70%)",
+        "hex": "#b292d3",
+        "tonalRamp": [
+          "#261d30",
+          "#40255b",
+          "#59347f",
+          "#7846aa",
+          "#996ec4",
+          "#b89ad6",
+          "#d6c5e7",
+          "#f2eff5"
+        ]
+      },
+      "heather-mist": {
+        "role": "neutral",
+        "displayName": "Heather Mist",
+        "canonical": "hsl(270 13% 90%)",
+        "hex": "#e6e2e9",
+        "tonalRamp": [
+          "#262329",
+          "#403748",
+          "#594e65",
+          "#786887",
+          "#998ca6",
+          "#b8aec1",
+          "#d6d1dc",
+          "#f2f1f3"
+        ]
+      },
+      "heather-line": {
+        "role": "neutral",
+        "displayName": "Heather Line",
+        "canonical": "hsl(270 13% 85%)",
+        "hex": "#d9d4de",
+        "tonalRamp": [
+          "#262329",
+          "#403748",
+          "#594e65",
+          "#786887",
+          "#998ca6",
+          "#b8aec1",
+          "#d6d1dc",
+          "#f2f1f3"
+        ]
+      },
+      "heather-wash": {
+        "role": "neutral",
+        "displayName": "Heather Wash (8%)",
+        "canonical": "hsl(270 13% 90%)",
+        "hex": "#e6e2e9",
+        "tonalRamp": [
+          "#262329",
+          "#403748",
+          "#594e65",
+          "#786887",
+          "#998ca6",
+          "#b8aec1",
+          "#d6d1dc",
+          "#f2f1f3"
+        ]
+      },
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "hsl(0 0% 15%)",
+        "hex": "#262626",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#787878",
+          "#999999",
+          "#b8b8b8",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "ash": {
+        "role": "neutral",
+        "displayName": "Ash",
+        "canonical": "hsl(0 0% 45%)",
+        "hex": "#737373",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#787878",
+          "#999999",
+          "#b8b8b8",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "paper-white": {
+        "role": "neutral",
+        "displayName": "Paper White",
+        "canonical": "hsl(0 0% 100%)",
+        "hex": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#787878",
+          "#999999",
+          "#b8b8b8",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "paper-veil": {
+        "role": "neutral",
+        "displayName": "Paper Veil (6% white)",
+        "canonical": "hsl(0 0% 100%)",
+        "hex": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#787878",
+          "#999999",
+          "#b8b8b8",
+          "#d6d6d6",
+          "#f2f2f2"
+        ]
+      },
+      "graphite-night": {
+        "role": "neutral",
+        "displayName": "Graphite Night",
+        "canonical": "#17131f",
+        "hex": "#17131f",
+        "tonalRamp": [
+          "#24212c",
+          "#3b304f",
+          "#52446f",
+          "#6e5b95",
+          "#9181b1",
+          "#b2a6c9",
+          "#d3cce0",
+          "#f2f0f4"
+        ]
+      },
+      "signal-red": {
+        "role": "error",
+        "displayName": "Signal Red",
+        "canonical": "hsl(0 84.2% 60.2%)",
+        "hex": "#ef4444",
+        "tonalRamp": [
+          "#3a1313",
+          "#750a0a",
+          "#a40e0e",
+          "#dd1313",
+          "#ef4343",
+          "#f47b7b",
+          "#f9b4b4",
+          "#f9ecec"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline only; second sentence uses the Amethyst Ink → Heather text gradient. Responsive 2.25rem → 3.75rem."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section H2 written as a thesis. Responsive 1.875rem → 3rem."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card, step and benefit titles. Responsive 1.5rem → 1.875rem."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Light paragraph under a headline, in Ash; hero lede up to 1.875rem."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions, About copy, article text, in Ash."
+      },
+      "label": {
+        "displayName": "Label / Eyebrow",
+        "purpose": "Section eyebrows, button text, nav links (0.875rem)."
+      },
+      "stat": {
+        "displayName": "Stat",
+        "purpose": "Big figures in stat tiles and case-study results, Amethyst Ink."
+      }
+    },
+    "shadows": [
+      {
+        "name": "soft",
+        "value": "0 4px 24px rgba(96, 61, 133, 0.12)",
+        "purpose": "Resting lift for touchable cards."
+      },
+      {
+        "name": "medium",
+        "value": "0 8px 40px rgba(96, 61, 133, 0.18)",
+        "purpose": "Hover state of lifted cards."
+      },
+      {
+        "name": "strong",
+        "value": "0 12px 50px rgba(96, 61, 133, 0.25)",
+        "purpose": "Hero media, modals."
+      },
+      {
+        "name": "glow",
+        "value": "0 0 50px hsl(270 42% 70% / 0.4)",
+        "purpose": "Heather halo around a highlighted element on dark/amethyst."
+      },
+      {
+        "name": "glow-strong",
+        "value": "0 8px 60px hsl(263 50% 48% / 0.35)",
+        "purpose": "Most emphatic halo, single focal CTA."
+      },
+      {
+        "name": "glass",
+        "value": "0 8px 32px 0 rgba(96, 61, 133, 0.15)",
+        "purpose": "With glass card (white 5%, blur 10px, white 10% border) on dark grounds."
+      },
+      {
+        "name": "cta",
+        "value": "0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1)",
+        "purpose": "Pill CTA at rest (Tailwind shadow-lg); shadow-xl on hover."
+      },
+      {
+        "name": "text-glow",
+        "value": "0 0 30px hsl(270 60% 75% / 0.5), 0 0 60px hsl(270 60% 75% / 0.3)",
+        "purpose": "text-shadow halo for headline emphasis on dark grounds."
+      },
+      {
+        "name": "ambient-orb",
+        "value": "radial/solid circle 360–520px, blur(120–140px), Amethyst or Heather at 7–20%",
+        "purpose": "Background light behind sections; breathes scale 1→1.1 over 12–16s."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-reveal",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "All scroll reveals and hero CSS entrances; 0.45–0.75s, 20–30px rise, stagger 0.08–0.1s, once."
+      },
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "--transition-smooth: state transitions (0.3s)."
+      },
+      {
+        "name": "ease-bounce",
+        "value": "cubic-bezier(0.68, -0.55, 0.265, 1.55)",
+        "purpose": "--transition-bounce: playful emphasis (0.4s), use sparingly."
+      },
+      {
+        "name": "hover-standard",
+        "value": "300ms",
+        "purpose": "Button fill/shadow, arrow nudge 4px, card lift 4px."
+      },
+      {
+        "name": "line-extend",
+        "value": "500ms",
+        "purpose": "Accent lines growing on card hover."
+      },
+      {
+        "name": "ambient-breathe",
+        "value": "12–16s ease-in-out infinite",
+        "purpose": "Background orbs scale 1→1.1."
+      },
+      {
+        "name": "hero-particles",
+        "value": "3–5s linear infinite",
+        "purpose": "Hero particle opacity drift; 30 desktop / 8 mobile."
+      },
+      {
+        "name": "float",
+        "value": "6s ease-in-out infinite, translateY 0→-20px",
+        "purpose": "animate-float utility for floating decorative elements."
+      },
+      {
+        "name": "glow-pulse",
+        "value": "3s ease-in-out infinite",
+        "purpose": "animate-glow-pulse: pulsing Heather→Violet Glow halo."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      },
+      {
+        "name": "2xl",
+        "value": "1400px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary CTA Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Pill CTA with shadow and arrow nudge; the only call to action colour.",
+      "html": "<button class=\"ds-btn-primary\">Porozmawiajmy o Twoim marketingu <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-primary { font-family: Poppins, sans-serif; display: inline-flex; align-items: center; gap: 10px; background: hsl(263 33% 35%); color: #fff; border: none; border-radius: 9999px; padding: 20px 32px; font-size: 1.125rem; font-weight: 500; line-height: 1.375; cursor: pointer; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1); transition: background 0.3s, box-shadow 0.3s; } .ds-btn-primary svg { transition: transform 0.3s; } .ds-btn-primary:hover { background: hsl(263 33% 35% / 0.9); box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1); } .ds-btn-primary:hover svg { transform: translateX(4px); } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 2px #fff, 0 0 0 4px hsl(263 33% 35%); }"
+    },
+    {
+      "name": "Nav CTA Button",
+      "kind": "button",
+      "refersTo": "button-nav",
+      "description": "Compact contact button in the fixed navigation; scales on hover.",
+      "html": "<button class=\"ds-btn-nav\">Skontaktuj się</button>",
+      "css": ".ds-btn-nav { font-family: Poppins, sans-serif; background: hsl(263 33% 35%); color: #f9fafb; border: none; border-radius: 10px; height: 40px; padding: 8px 16px; font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: all 0.3s; } .ds-btn-nav:hover { background: hsl(263 33% 35% / 0.9); transform: scale(1.05); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); } .ds-btn-nav:focus-visible { outline: 2px solid hsl(263 33% 35%); outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Contact form field: 12px radius, hairline border, Amethyst focus.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Imię i nazwisko <span class=\"ds-req\">*</span></span><input class=\"ds-input\" placeholder=\"Jan Kowalski\" /></label>",
+      "css": ".ds-field { font-family: Poppins, sans-serif; display: flex; flex-direction: column; gap: 8px; max-width: 360px; } .ds-field-label { font-size: 0.875rem; font-weight: 500; color: hsl(0 0% 15%); } .ds-req { color: hsl(263 33% 35%); } .ds-input { font-family: Poppins, sans-serif; width: 100%; border: 1px solid hsl(270 13% 85%); background: #fff; color: hsl(0 0% 15%); border-radius: 12px; padding: 12px 16px; font-size: 1rem; outline: none; transition: border-color 0.2s; } .ds-input::placeholder { color: hsl(0 0% 45%); } .ds-input:hover { border-color: hsl(270 13% 75%); } .ds-input:focus-visible { border-color: hsl(263 33% 35%); }"
+    },
+    {
+      "name": "Navigation Bar",
+      "kind": "nav",
+      "refersTo": "button-nav",
+      "description": "Fixed translucent white bar; Ash links turn Amethyst on hover; CTA right.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-logo\">digitilio</span><div class=\"ds-nav-links\"><a href=\"#\">Usługi</a><a href=\"#\">Jak pracuję</a><a href=\"#\">Współprace</a><a href=\"#\">O mnie</a><a href=\"#\">Baza wiedzy</a><a href=\"#\" class=\"ds-nav-lang\">EN</a><button class=\"ds-nav-cta\">Skontaktuj się</button></div></nav>",
+      "css": ".ds-nav { font-family: Poppins, sans-serif; display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; background: rgba(255,255,255,0.95); backdrop-filter: blur(24px); border-bottom: 1px solid hsl(270 13% 85% / 0.5); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.08); } .ds-nav-logo { font-weight: 700; color: hsl(263 33% 35%); letter-spacing: -0.02em; } .ds-nav-links { display: flex; align-items: center; gap: 32px; } .ds-nav-links a { font-size: 0.875rem; font-weight: 500; color: hsl(0 0% 15%); text-decoration: none; transition: color 0.2s; } .ds-nav-links a:hover { color: hsl(263 33% 35%); } .ds-nav-links a:focus-visible { outline: 2px solid hsl(263 33% 35%); outline-offset: 4px; border-radius: 4px; } .ds-nav-lang { color: hsl(0 0% 45%) !important; } .ds-nav-cta { font-family: Poppins, sans-serif; background: hsl(263 33% 35%); color: #fff; border: none; border-radius: 10px; height: 40px; padding: 8px 16px; font-size: 0.875rem; font-weight: 500; cursor: pointer; transition: all 0.3s; } .ds-nav-cta:hover { transform: scale(1.05); background: hsl(263 33% 35% / 0.9); }"
+    },
+    {
+      "name": "Certificate Chip",
+      "kind": "chip",
+      "refersTo": "chip-certificate",
+      "description": "Footer credential pill on the amethyst ground.",
+      "html": "<div class=\"ds-chip-wrap\"><a href=\"#\" class=\"ds-chip\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\"/><path d=\"m9 12 2 2 4-4\"/></svg> HubSpot Email Marketing</a><a href=\"#\" class=\"ds-chip\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\"/><path d=\"m9 12 2 2 4-4\"/></svg> TikTok Academy · Advanced Shop Ads</a></div>",
+      "css": ".ds-chip-wrap { font-family: Poppins, sans-serif; display: flex; flex-wrap: wrap; gap: 12px; background: hsl(263 33% 35%); padding: 24px; border-radius: 16px; } .ds-chip { display: inline-flex; align-items: center; gap: 8px; border-radius: 9999px; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.06); padding: 10px 16px; font-size: 0.875rem; color: rgba(255,255,255,0.85); text-decoration: none; transition: all 0.3s; } .ds-chip svg { color: rgba(255,255,255,0.6); transition: color 0.3s; } .ds-chip:hover { border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.1); color: #fff; } .ds-chip:hover svg { color: #fff; } .ds-chip:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }"
+    },
+    {
+      "name": "Situation Card",
+      "kind": "card",
+      "refersTo": "card-situation",
+      "description": "Light bento card: gradient top bar, accent line that extends on hover.",
+      "html": "<article class=\"ds-card-sit\"><span class=\"ds-card-sit-bar\"></span><p class=\"ds-eyebrow\">Porządkowanie</p><h3 class=\"ds-card-title\">Marketing działa po kawałku</h3><p class=\"ds-card-body\">Social media, kampanie, strona i content są prowadzone, ale brakuje jednego kierunku i jasnej hierarchii priorytetów.</p><span class=\"ds-card-sit-line\"></span></article>",
+      "css": ".ds-card-sit { font-family: Poppins, sans-serif; position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: 260px; max-width: 560px; border-radius: 16px; border: 1px solid hsl(270 13% 85% / 0.7); background: hsl(270 13% 90% / 0.08); padding: 40px; transition: transform 0.3s, box-shadow 0.3s; } .ds-card-sit:hover { transform: scale(1.01); box-shadow: 0 20px 25px -5px hsl(263 33% 35% / 0.05); } .ds-card-sit-bar { position: absolute; left: 0; top: 0; height: 3px; width: 40%; background: linear-gradient(90deg, hsl(263 33% 35%), hsl(270 42% 70%), transparent); } .ds-eyebrow { margin: 0; font-size: 1rem; font-weight: 500; letter-spacing: 0.025em; color: hsl(263 33% 35%); } .ds-card-title { margin: 28px 0 0; font-size: 1.875rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.025em; color: hsl(0 0% 15%); } .ds-card-body { margin: 20px 0 0; font-size: 1.125rem; line-height: 1.625; color: hsl(0 0% 45%); } .ds-card-sit-line { display: block; margin-top: auto; padding-top: 32px; height: 1px; width: 40px; background: hsl(263 33% 35% / 0.4); background-clip: content-box; transition: width 0.5s, background-color 0.5s; } .ds-card-sit:hover .ds-card-sit-line { width: 100%; background-color: hsl(263 33% 35%); }"
+    },
+    {
+      "name": "Service Card",
+      "kind": "card",
+      "refersTo": "card-service",
+      "description": "Translucent card on the amethyst band with a ghost numeral; lifts on hover.",
+      "html": "<div class=\"ds-svc-ground\"><article class=\"ds-card-svc\"><span class=\"ds-card-svc-ghost\" aria-hidden=\"true\">01</span><p class=\"ds-card-svc-num\">01</p><h3 class=\"ds-card-svc-title\">Diagnoza marketingu</h3><p class=\"ds-card-svc-body\">Gdy działań jest dużo, ale trudno ocenić, które naprawdę warto rozwijać.</p></article></div>",
+      "css": ".ds-svc-ground { background: hsl(263 33% 35%); padding: 32px; border-radius: 16px; } .ds-card-svc { font-family: Poppins, sans-serif; position: relative; overflow: hidden; max-width: 520px; min-height: 240px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.06); backdrop-filter: blur(4px); padding: 40px; transition: transform 0.4s cubic-bezier(0.22,1,0.36,1), background 0.3s; } .ds-card-svc:hover { transform: translateY(-4px); background: rgba(255,255,255,0.1); } .ds-card-svc-ghost { position: absolute; right: -8px; top: -32px; font-size: 10rem; font-weight: 700; line-height: 1; letter-spacing: -0.05em; color: rgba(255,255,255,0.04); } .ds-card-svc-num { margin: 0 0 40px; font-size: 1rem; font-weight: 500; color: rgba(255,255,255,0.5); } .ds-card-svc-title { margin: 0; font-size: 1.875rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.025em; color: #fff; } .ds-card-svc-body { margin: 20px 0 0; font-size: 1.125rem; line-height: 1.625; color: rgba(255,255,255,0.65); }"
+    },
+    {
+      "name": "Stat Tile",
+      "kind": "card",
+      "refersTo": "stat-tile",
+      "description": "About-section figure tile; lifts with a growing shadow.",
+      "html": "<div class=\"ds-stat\"><span class=\"ds-stat-value\">20+</span><span class=\"ds-stat-label\">marek</span><span class=\"ds-stat-hint\">projekty B2B i B2C</span></div>",
+      "css": ".ds-stat { font-family: Poppins, sans-serif; display: flex; flex-direction: column; width: 180px; border-radius: 16px; border: 1px solid hsl(270 13% 85% / 0.7); background: rgba(255,255,255,0.8); padding: 20px; box-shadow: 0 1px 2px rgba(0,0,0,0.05); transition: transform 0.3s, box-shadow 0.3s; } .ds-stat:hover { transform: translateY(-4px); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1); } .ds-stat-value { font-size: 2.25rem; font-weight: 700; letter-spacing: -0.025em; color: hsl(263 33% 35%); } .ds-stat-label { margin-top: 4px; font-size: 1rem; font-weight: 600; color: hsl(0 0% 15%); } .ds-stat-hint { margin-top: 12px; font-size: 0.875rem; line-height: 1.625; color: hsl(0 0% 45%); }"
+    },
+    {
+      "name": "Numbered Row",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Signature argument list: Amethyst number, title and description, hairline dividers.",
+      "html": "<ol class=\"ds-rows\"><li><span class=\"ds-row-num\">01</span><div><h3>Działania są rozproszone</h3><p>Social media, reklamy, strona i content funkcjonują obok siebie, ale nie zawsze wynikają z jednego kierunku.</p></div></li><li><span class=\"ds-row-num\">02</span><div><h3>Pomysłów jest więcej niż zasobów</h3><p>Trudno zdecydować, co powinno być priorytetem, co może poczekać, a z czego najlepiej zrezygnować.</p></div></li></ol>",
+      "css": ".ds-rows { font-family: Poppins, sans-serif; list-style: none; margin: 0; padding: 0; max-width: 620px; border-top: 1px solid hsl(270 13% 85% / 0.7); } .ds-rows li { display: grid; grid-template-columns: 60px 1fr; gap: 24px; padding: 32px 0; border-bottom: 1px solid hsl(270 13% 85% / 0.7); } .ds-row-num { font-size: 1rem; font-weight: 500; color: hsl(263 33% 35%); } .ds-rows h3 { margin: 0; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.025em; color: hsl(0 0% 15%); } .ds-rows p { margin: 12px 0 0; font-size: 1.125rem; line-height: 1.625; color: hsl(0 0% 45%); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Quiet Authority",
+    "overview": "Digitilio speaks like a senior advisor who doesn't need to raise her voice. Authority comes from the type: big, bold, tightly tracked Poppins headlines that read as theses (\"Mniej przypadkowych działań.\"), set against generous white space and light, airy body copy. Structure is calm and legible: numbered points (`01`–`04`), thin dividing rules, two-column intro/argument splits, and cards that hold one idea each.\n\nThe atmosphere around that structure is **violet light**. Depth is carried by blurred amethyst and heather orbs that breathe slowly behind the content, a mesh gradient and drifting particles in the hero, and soft violet-tinted shadows under the things you can press. The page alternates between three grounds: paper white, a full amethyst band, and a near-black graphite night, so the scroll has a rhythm of light → colour → dark → light.\n\nInteraction is confident and tactile: pill CTAs with a real shadow that grows on hover, arrows that nudge forward, cards that lift a few pixels, accent lines that extend under the pointer. Motion is part of the identity, not decoration on top of it: every section reveals itself on scroll with the same long, decelerating ease.",
+    "keyCharacteristics": [
+      "One typeface (Poppins 300–700) doing all the work; hierarchy by weight and size, never by a second family.",
+      "Amethyst Ink as the single voice of action and emphasis; Heather as its lighter echo.",
+      "Depth from light (blurred violet glows, gradients), not from heavy chrome.",
+      "Numbered, line-ruled lists as the house way to present arguments, steps and services.",
+      "Tactile CTAs: pill shape, shadow, hover lift, arrow nudge.",
+      "Scroll reveals with `cubic-bezier(0.22, 1, 0.36, 1)` everywhere."
+    ],
+    "rules": [
+      {
+        "name": "The One Voice Rule",
+        "body": "Amethyst Ink is the only colour that asks for action. If something is clickable and primary, it is Amethyst Ink; nothing else competes with it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Three Grounds Rule",
+        "body": "A page moves between Paper White, an Amethyst band and Graphite Night. Don't introduce a fourth ground colour; tint within the violet family instead.",
+        "section": "colors"
+      },
+      {
+        "name": "The Light Not Black Rule",
+        "body": "Dark sections are Graphite Night (`#17131f`, a violet-black), never neutral black, and they always carry a faint violet glow.",
+        "section": "colors"
+      },
+      {
+        "name": "The Thesis Rule",
+        "body": "Every section opens with an eyebrow (Label) and a Headline written as a claim, followed by a light Lede. Not a question-only headline, not a label-only header.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Poppins only. Hierarchy comes from weight (300 vs 700) and size, never from a second typeface or italics (italics appear only in article blockquotes).",
+        "section": "typography"
+      },
+      {
+        "name": "The Light Behind, Lift In Front Rule",
+        "body": "Atmosphere (orbs, mesh, glow) lives behind the content and never sits on top of text. Shadows belong to things you can press or open.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** open every section with eyebrow (Label, Amethyst Ink) → Headline (700, −0.025em, 1.08) → Lede (300, Ash).",
+      "**Do** keep Amethyst Ink (`hsl(263 33% 35%)`) as the only CTA colour, on pill buttons with a shadow and a trailing arrow.",
+      "**Do** put violet light behind sections: blurred Amethyst/Heather orbs at 7–20% opacity, `blur(120px)` or more, breathing over 12–16s.",
+      "**Do** reveal content on scroll with `cubic-bezier(0.22, 1, 0.36, 1)`, 0.45–0.75s, 20–30px rise, staggered 0.08–0.1s, `once: true`.",
+      "**Do** honour `prefers-reduced-motion`: disable ambient loops and reveal offsets (today only the hero CSS animations and the stats carousel do).",
+      "**Do** alternate grounds Paper White → Amethyst band → Graphite Night (`#17131f`) to pace long pages.",
+      "**Do** keep hero and above-the-fold text animations in CSS so the text is in the prerendered HTML."
+    ],
+    "donts": [
+      "**Don't** introduce a second typeface or use italics outside article blockquotes.",
+      "**Don't** use neutral black (`#000`) for dark sections; dark is Graphite Night.",
+      "**Don't** place glows, particles or orbs over body text or let them reduce its contrast.",
+      "**Don't** add a colour outside the violet family for UI accents; Signal Red is reserved for form errors.",
+      "**Don't** use sharp (0px) corners on buttons, cards or inputs."
+    ]
+  }
+}
