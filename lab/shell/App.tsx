@@ -22,7 +22,7 @@ const roundLabel = (round: string) => `Runda ${round.replace(/^r/, "")}`;
 
 export function App() {
   const [voter, setVoter] = useState<string | null>(null);
-  const [round, setRound] = useState(() => rounds.at(-1) ?? "r1");
+  const [round, setRound] = useState(() => rounds[rounds.length - 1] ?? "r1");
   const [records, setRecords] = useState<VoteRecord[] | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
 

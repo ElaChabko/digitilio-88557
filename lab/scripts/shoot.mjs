@@ -55,93 +55,105 @@ for (const scheme of schemes) {
   for (const width of widths) {
     const height = width <= 480 ? 844 : width >= 2000 ? 1440 : 900;
     const scale = Math.min(1, 1024 / width);
-    const context = await browser.newContext({
-      viewport: { width, height },
-      deviceScaleFactor: scale,
-      colorScheme: scheme === "dark" ? "dark" : "light",
-      reducedMotion: "no-preference",
-    });
-    const page = await context.newPage();
-    const consoleErrors = [];
-    page.on("console", (m) => m.type() === "error" && consoleErrors.push(m.text().slice(0, 300)));
-    page.on("pageerror", (e) => consoleErrors.push(String(e).slice(0, 300)));
+    // Inni projektanci zapisują pliki -> Vite przeładowuje ramkę. Wtedy próbujemy ponownie.
+    for (let attempt = 1; ; attempt++) {
+      let context;
+      try {
+        context = await browser.newContext({
+          viewport: { width, height },
+          deviceScaleFactor: scale,
+          colorScheme: scheme === "dark" ? "dark" : "light",
+          reducedMotion: "no-preference",
+        });
+        const page = await context.newPage();
+        const consoleErrors = [];
+        page.on("console", (m) => m.type() === "error" && consoleErrors.push(m.text().slice(0, 300)));
+        page.on("pageerror", (e) => consoleErrors.push(String(e).slice(0, 300)));
 
-    await page.goto(report.url, { waitUntil: "networkidle", timeout: 60_000 });
-    await page.waitForFunction(() => document.documentElement.dataset.labReady, null, { timeout: 30_000 });
-    await page.waitForTimeout(600);
+        await page.goto(report.url, { waitUntil: "networkidle", timeout: 60_000 });
+        await page.waitForFunction(() => document.documentElement.dataset.labReady, null, { timeout: 30_000 });
+        await page.waitForTimeout(600);
 
-    // Przewiń całą stronę, żeby odpaliły się animacje „przy wejściu w widok”.
-    const fullHeight = await page.evaluate(() => document.documentElement.scrollHeight);
-    for (let y = 0; y < fullHeight; y += Math.round(height * 0.6)) {
-      await page.evaluate((v) => window.scrollTo(0, v), y);
-      await page.waitForTimeout(120);
-    }
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await page.waitForTimeout(900);
+        // Przewiń całą stronę, żeby odpaliły się animacje „przy wejściu w widok”.
+        const fullHeight = await page.evaluate(() => document.documentElement.scrollHeight);
+        for (let y = 0; y < fullHeight; y += Math.round(height * 0.6)) {
+          await page.evaluate((v) => window.scrollTo(0, v), y);
+          await page.waitForTimeout(120);
+        }
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await page.waitForTimeout(900);
 
-    const checks = await page.evaluate(() => {
-      const vw = document.documentElement.clientWidth;
-      const overflowX = Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - vw;
-      const offenders = [];
-      for (const el of document.body.querySelectorAll("*")) {
-        if (el.closest("[data-lab-overlay]")) continue;
-        const r = el.getBoundingClientRect();
-        if (r.width === 0 || r.height === 0) continue;
-        if (r.right > vw + 1 || r.left < -1) {
-          const style = getComputedStyle(el);
-          if (style.position === "fixed" && style.visibility === "hidden") continue;
-          // pomiń elementy, których przodek ucina overflow
-          let clipped = false;
-          for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
-            const ps = getComputedStyle(p);
-            if (["hidden", "clip"].includes(ps.overflowX) || ["hidden", "clip"].includes(ps.overflow)) {
-              const pr = p.getBoundingClientRect();
-              if (pr.right <= vw + 1 && pr.left >= -1) {
-                clipped = true;
-                break;
+        const checks = await page.evaluate(() => {
+          const vw = document.documentElement.clientWidth;
+          const overflowX = Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - vw;
+          const offenders = [];
+          for (const el of document.body.querySelectorAll("*")) {
+            if (el.closest("[data-lab-overlay]")) continue;
+            const r = el.getBoundingClientRect();
+            if (r.width === 0 || r.height === 0) continue;
+            if (r.right > vw + 1 || r.left < -1) {
+              const style = getComputedStyle(el);
+              if (style.position === "fixed" && style.visibility === "hidden") continue;
+              // pomiń elementy, których przodek ucina overflow
+              let clipped = false;
+              for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+                const ps = getComputedStyle(p);
+                if (["hidden", "clip"].includes(ps.overflowX) || ["hidden", "clip"].includes(ps.overflow)) {
+                  const pr = p.getBoundingClientRect();
+                  if (pr.right <= vw + 1 && pr.left >= -1) {
+                    clipped = true;
+                    break;
+                  }
+                }
               }
+              if (clipped) continue;
+              offenders.push({
+                tag: el.tagName.toLowerCase(),
+                cls: (el.getAttribute("class") || "").slice(0, 80),
+                text: (el.textContent || "").trim().slice(0, 60),
+                left: Math.round(r.left),
+                right: Math.round(r.right),
+              });
             }
           }
-          if (clipped) continue;
-          offenders.push({
-            tag: el.tagName.toLowerCase(),
-            cls: (el.getAttribute("class") || "").slice(0, 80),
-            text: (el.textContent || "").trim().slice(0, 60),
-            left: Math.round(r.left),
-            right: Math.round(r.right),
+          const brokenImages = [...document.images]
+            .filter((img) => img.complete && img.naturalWidth === 0)
+            .map((img) => img.currentSrc || img.src);
+          const missingAlt = [...document.images].filter((img) => !img.hasAttribute("alt")).length;
+          return {
+            viewportWidth: vw,
+            overflowX: Math.max(0, overflowX),
+            offenders: offenders.slice(0, 8),
+            brokenImages,
+            missingAlt,
+            pageHeight: document.documentElement.scrollHeight,
+          };
+        });
+
+        // Zrzut całej strony w kawałkach
+        const pageHeight = checks.pageHeight;
+        const sliceH = Math.round(width * (sliceArg ? Number(sliceArg) : width <= 480 ? 2.6 : 1.4));
+        const shots = [];
+        for (let y = 0, n = 0; y < pageHeight; y += sliceH, n++) {
+          const file = path.join(outDir, `${width}-${scheme}-${String(n).padStart(2, "0")}.png`);
+          await page.screenshot({
+            path: file,
+            fullPage: true,
+            clip: { x: 0, y, width, height: Math.min(sliceH, pageHeight - y) },
           });
+          shots.push(path.relative(process.cwd(), file));
         }
+
+        report.runs.push({ width, scheme, ...checks, consoleErrors: [...new Set(consoleErrors)].slice(0, 10), shots });
+        await context.close();
+        break;
+      } catch (error) {
+        await context?.close().catch(() => {});
+        if (attempt >= 4) throw error;
+        console.error(`(${width}/${scheme}) ponawiam po: ${String(error.message ?? error).split("\n")[0]}`);
+        await new Promise((r) => setTimeout(r, 1500 * attempt));
       }
-      const brokenImages = [...document.images]
-        .filter((img) => img.complete && img.naturalWidth === 0)
-        .map((img) => img.currentSrc || img.src);
-      const missingAlt = [...document.images].filter((img) => !img.hasAttribute("alt")).length;
-      return {
-        viewportWidth: vw,
-        overflowX: Math.max(0, overflowX),
-        offenders: offenders.slice(0, 8),
-        brokenImages,
-        missingAlt,
-        pageHeight: document.documentElement.scrollHeight,
-      };
-    });
-
-    // Zrzut całej strony w kawałkach
-    const pageHeight = checks.pageHeight;
-    const sliceH = Math.round(width * (sliceArg ? Number(sliceArg) : width <= 480 ? 2.6 : 1.4));
-    const shots = [];
-    for (let y = 0, n = 0; y < pageHeight; y += sliceH, n++) {
-      const file = path.join(outDir, `${width}-${scheme}-${String(n).padStart(2, "0")}.png`);
-      await page.screenshot({
-        path: file,
-        fullPage: true,
-        clip: { x: 0, y, width, height: Math.min(sliceH, pageHeight - y) },
-      });
-      shots.push(path.relative(process.cwd(), file));
     }
-
-    report.runs.push({ width, scheme, ...checks, consoleErrors: [...new Set(consoleErrors)].slice(0, 10), shots });
-    await context.close();
   }
 }
 

@@ -24,6 +24,41 @@ import badgeFundamentals from "@/assets/2.webp";
 import badgeContent from "@/assets/3.webp";
 
 /* ------------------------------------------------------------------ */
+/* Polska typografia                                                   */
+/* ------------------------------------------------------------------ */
+
+/**
+ * „ - ” -> „ – ” (półpauza) i twarda spacja po jednoliterowych spójnikach/przyimkach
+ * (w, z, i, a, o, u), żeby nie zostawały na końcu linii. Dotyczy tylko tekstów ze spacjami
+ * (adresy i ścieżki obrazów zostają bez zmian).
+ */
+export const fixText = (text: string) =>
+  text.includes(" ")
+    ? text
+        .replace(/ - /g, " – ")
+        .replace(/(^|[\s(„])([wzioauWZIOAU]) /g, "$1$2\u00a0")
+        .replace(/(^|[\s(„])([wzioauWZIOAU]) /g, "$1$2\u00a0")
+    : text;
+
+/** Poprawia typografię wszystkich tekstów w obiekcie (w miejscu) i go zwraca. */
+export function polishTypography<T>(value: T): T {
+  const walk = (node: unknown): unknown => {
+    if (typeof node === "string") return fixText(node);
+    if (Array.isArray(node)) {
+      node.forEach((item, i) => (node[i] = walk(item)));
+      return node;
+    }
+    if (node && typeof node === "object") {
+      for (const key of Object.keys(node)) {
+        (node as Record<string, unknown>)[key] = walk((node as Record<string, unknown>)[key]);
+      }
+    }
+    return node;
+  };
+  return walk(value) as T;
+}
+
+/* ------------------------------------------------------------------ */
 /* Marka i zdjęcia                                                     */
 /* ------------------------------------------------------------------ */
 
@@ -337,8 +372,8 @@ export const references = [
   },
 ];
 
-/** Jedyne opublikowane case study (pełne dane: src/content/caseStudies). */
-export const caseStudy = caseStudies[0];
+/** Jedyne opublikowane case study (pełne dane: src/content/caseStudies), z poprawioną typografią. */
+export const caseStudy = polishTypography(structuredClone(caseStudies[0]));
 export const caseStudyHref = `/wspolprace/${caseStudies[0]?.slug}`;
 
 export const certificates = {
@@ -367,8 +402,8 @@ export const certificates = {
 export const articles = blogPosts.map((post) => ({
   slug: post.slug,
   href: `/blog/${post.slug}`,
-  title: post.title,
-  excerpt: post.excerpt ?? "",
+  title: fixText(post.title),
+  excerpt: fixText(post.excerpt ?? ""),
   date: post.date,
   readTime: post.readTime,
   category: post.category,
@@ -383,5 +418,10 @@ export const footer = {
     { label: "Ustawienia cookies", href: "#cookies" },
   ],
 };
+
+// Typografia dla tekstów kitu (obiekty powyżej poprawiane w miejscu).
+[nav, cta, hero, problem, services, process, about, stats, forWhom, benefits, contact, references, certificates, footer].forEach(
+  (block) => polishTypography(block),
+);
 
 export { blogPosts, caseStudies };

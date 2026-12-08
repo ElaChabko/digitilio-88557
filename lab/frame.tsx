@@ -113,6 +113,26 @@ const isEditable = (target: EventTarget | null) => {
   );
 };
 
+/**
+ * Strzałki w widżetach (zakładki, radio, grupy przełączników, listy) zostają w wariancie,
+ * ale tylko gdy fokus przyszedł z klawiatury (:focus-visible). Po kliknięciu myszą
+ * strzałki dalej głosują – inaczej „→” po kliknięciu zakładki przełączałby zakładkę.
+ */
+const COMPOSITE =
+  '[role="tablist"],[role="radiogroup"],[role="toolbar"],[role="listbox"],[role="menu"],' +
+  '[role="menubar"],[role="tree"],[role="grid"],[role="group"][data-orientation],[data-orientation][dir]';
+
+const isWidgetArrow = (event: KeyboardEvent) => {
+  if (!event.key.startsWith("Arrow")) return false;
+  const el = event.target as HTMLElement | null;
+  if (!el || el === document.body || !el.closest?.(COMPOSITE)) return false;
+  try {
+    return el.matches(":focus-visible");
+  } catch {
+    return false;
+  }
+};
+
 if (embedded) {
   window.addEventListener(
     "keydown",
@@ -121,7 +141,7 @@ if (embedded) {
         if (event.key === "Escape") closeContactStub();
         return;
       }
-      if (!LAB_KEYS.has(event.key) || isEditable(event.target)) return;
+      if (!LAB_KEYS.has(event.key) || isEditable(event.target) || isWidgetArrow(event)) return;
       if (event.metaKey || event.ctrlKey || event.altKey) return;
       event.preventDefault();
       event.stopPropagation();

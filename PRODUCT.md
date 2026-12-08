@@ -64,10 +64,10 @@ Supporting threads that recur in the copy: the outcome is priorities and conscio
 - **References (real, with documents):** Ideo Force (Vice-President of the Board), ID Group, Vaya Medical: quotes on `/wspolprace`, scans in `public/referencje/` (PDF + webp), logos in `public/logos/`. Plus a collective `Ela Referencje.pdf`.
 - **Case study:** Meta Ads for a local podiatry practice, Dec 2025–Jul 2026 (`src/content/caseStudies/meta-ads-lokalny-biznes.ts`): Facebook 443 → 1830, Instagram 99 → 1207, PLN 0.14 per visit, 2335 profile visits, 1M views in July with a budget of about PLN 500.
 - **Projects described on `/en`** (no client names): content and LinkedIn for load-planning software; positioning and messaging for the US market; Meta Ads with ROAS/CPA/GA4 analysis.
-- **Certificates:** `public/certyfikaty/`: HubSpot, TikTok Academy Advanced TikTok Shop Ads, Brand24 AI visibility (Chatbeat), Umiejętności Jutra AI.
+- **Certificates:** LinkedIn Marketing Strategy (verified link on Skilljar), plus files in `public/certyfikaty/`: HubSpot Email Marketing, TikTok Academy Advanced TikTok Shop Ads, Brand24 + Chatbeat AI Visibility / GEO, Google + SGH Umiejętności Jutra AI 2.0. Three LinkedIn Marketing Labs badges (Marketing Strategy, Marketing Fundamentals, Content & Creative Design) sit in `src/assets/1–3.webp`, not currently used on the site.
 - **Figures:** 20+ brands (B2B and B2C projects), 25+ trainings (online and in person), 8+ years of experience. The "8+ years" hint differs between `About.tsx` ("marketing i komunikacja") and `StatsCarousel.tsx` ("strategia i content"); keep it consistent.
 - **Photos of Ela:** `src/assets/hero-portrait.webp`, `src/assets/about-photo-new.webp`.
-- **Articles:** 5 posts in `src/content/blogs/posts/` (e.g. drone-industry communication, LinkedIn and people vs company, 2027 marketing plan).
+- **Articles:** 4 published posts listed in `src/content/blogs/index.ts` (2027 marketing plan, drone-industry communication, LinkedIn and people vs company, new technologies 2026); a fifth file (Meta support automation) is not published.
 - **Absences:** no pricing, no packages, no video, no logos beyond the three above, and no further numbered case studies. Do not invent testimonials, clients, results or prices.
 
 ## Product Principles
