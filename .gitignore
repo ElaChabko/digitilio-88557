@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Impeccable – ustawienia lokalne
+.impeccable/config.local.json
