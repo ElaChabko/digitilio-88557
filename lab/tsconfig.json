@@ -1,0 +1,13 @@
+{
+  "extends": "../tsconfig.app.json",
+  "compilerOptions": {
+    "baseUrl": "..",
+    "types": ["vite/client"],
+    "paths": {
+      "@/*": ["./src/*"],
+      "@lab/*": ["./lab/*"]
+    }
+  },
+  "include": ["../src/vite-env.d.ts", "./**/*.ts", "./**/*.tsx"],
+  "exclude": ["./vite-plugin-lab.ts", "./scripts/**"]
+}

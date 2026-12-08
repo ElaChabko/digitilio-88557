@@ -1,0 +1,11 @@
+/*
+ * Opcjonalny Tailwind dla wariantów: import "@lab/kit/tailwind.css" na górze index.tsx.
+ * Osobna konfiguracja (lab/kit/tailwind.lab.config.ts) skanuje tylko lab/ i src/components/ui,
+ * więc produkcyjny CSS strony się nie zmienia. Kolory shadcn (bg-primary itd.) czytają zmienne
+ * CSS (--primary, --background…), które wariant ustawia sam, w swoim style.css.
+ */
+@config "./tailwind.lab.config.ts";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

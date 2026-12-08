@@ -1,0 +1,22 @@
+[
+  { "id": "light", "topic": "kolor", "text": "Czy wolisz jasną stronę od ciemnej?", "hint": "Tak = głównie jasne tła. Nie = głównie ciemne tła." },
+  { "id": "density", "topic": "układ", "text": "Czy strona może być gęstsza – więcej treści na ekranie, mniej pustego miejsca?" },
+  { "id": "color-amount", "topic": "kolor", "text": "Czy chcesz więcej koloru – całe płaszczyzny w barwie marki, a nie głównie biel z akcentem?" },
+  { "id": "keep-violet", "topic": "kolor", "text": "Czy fiolet powinien zostać kolorem Digitilio?" },
+  { "id": "gradients", "topic": "kolor", "text": "Czy gradienty i poświaty w tle są w porządku?" },
+  { "id": "serif", "topic": "typografia", "text": "Czy nagłówki szeryfowe (klasyczne, „redakcyjne”) pasują do Digitilio?" },
+  { "id": "rounded", "topic": "kształt", "text": "Czy wolisz zaokrąglone kształty od ostrych krawędzi?" },
+  { "id": "photos", "topic": "obraz", "text": "Czy zdjęcia Eli powinny być ważniejsze niż ilustracje i grafiki?" },
+  { "id": "illustrations", "topic": "obraz", "text": "Czy własne ilustracje i grafiki (schematy, diagramy) są mile widziane?" },
+  { "id": "motion", "topic": "ruch", "text": "Czy animacje przy przewijaniu są na plus?" },
+  { "id": "interactive", "topic": "ruch", "text": "Czy elementy interaktywne (zakładki, kalkulator, rozwijane case study) są na plus?" },
+  { "id": "hero-minimal", "topic": "pierwszy ekran", "text": "Czy na pierwszym ekranie ma być mało tekstu – tylko hasło i przycisk?" },
+  { "id": "cta-hero", "topic": "przycisk rozmowy", "text": "Czy przycisk umówienia rozmowy musi być już na pierwszym ekranie?" },
+  { "id": "cta-sticky", "topic": "przycisk rozmowy", "text": "Czy przycisk rozmowy powinien być widoczny cały czas, także podczas przewijania?" },
+  { "id": "references-high", "topic": "dowody", "text": "Czy referencje klientów powinny być wysoko – zaraz pod pierwszym ekranem?" },
+  { "id": "case-on-home", "topic": "dowody", "text": "Czy case study z liczbami (np. 443 → 1830 obserwujących) powinno być na stronie głównej?" },
+  { "id": "stats-big", "topic": "dowody", "text": "Czy liczby o Eli (20+ marek, 25+ szkoleń, 8+ lat) powinny być mocno wyeksponowane?" },
+  { "id": "articles-home", "topic": "treść", "text": "Czy artykuły z bazy wiedzy powinny mieć miejsce na stronie głównej?" },
+  { "id": "bold", "topic": "charakter", "text": "Czy strona może być odważna i nietypowa dla branży, nawet kosztem „bezpieczeństwa”?" },
+  { "id": "mobile-first", "topic": "urządzenia", "text": "Czy projektujemy najpierw pod telefon (mobile first)?", "hint": "Tak = najważniejszy jest widok na telefonie. Nie = najważniejszy jest komputer." }
+]
