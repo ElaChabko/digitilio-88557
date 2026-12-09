@@ -145,8 +145,10 @@ table {
   color: inherit;
 }
 .b3 :focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 3px;
+  /* dwutonowy pierścień: ciemny obrys + jasna obwódka – ≥3:1 na każdej płaszczyźnie, w obu schematach */
+  outline: 3px solid var(--focus, #221640);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #ffffff;
   border-radius: 4px;
 }
 .b3-wrap {
@@ -358,15 +360,9 @@ table {
   position: relative;
   padding-top: clamp(1rem, 3vw, 2.5rem);
   background:
-    radial-gradient(60% 70% at 85% 55%, rgb(106 69 209 / 0.1), transparent 70%),
+    radial-gradient(55% 65% at 82% 60%, rgb(240 180 76 / 0.14), transparent 70%),
+    radial-gradient(45% 55% at 5% 75%, rgb(160 132 245 / 0.16), transparent 70%),
     var(--paper);
-}
-@media (prefers-color-scheme: dark) {
-  .b3-hero {
-    background:
-      radial-gradient(60% 70% at 85% 55%, rgb(154 123 240 / 0.14), transparent 70%),
-      var(--paper);
-  }
 }
 .b3-hero__grid {
   display: grid;
@@ -411,12 +407,15 @@ table {
 }
 .b3-herofig__line {
   fill: none;
-  stroke: var(--fb);
+  stroke: var(--ig);
   stroke-width: 3;
   stroke-linecap: round;
 }
 .b3-dot {
   fill: var(--fb);
+}
+.b3-herofig .b3-dot {
+  fill: var(--ig);
   stroke: var(--paper);
   stroke-width: 3;
 }
@@ -588,7 +587,7 @@ table {
 
 /* ---------- case study (liliowa płaszczyzna) ---------- */
 .b3-case {
-  background: var(--lilac);
+  background: var(--paper);
   padding-block: clamp(4rem, 9vw, 8rem);
 }
 .b3-case__meta {
@@ -952,15 +951,15 @@ table {
 
 /* proces: atramentowa płaszczyzna */
 .b3-process {
-  background: var(--deep);
-  color: var(--deep-ink);
+  background: var(--lilac);
+  color: var(--ink);
 }
 .b3-process .b3-eyebrow {
-  color: #c9b8ff;
+  color: var(--violet-text);
 }
 .b3-process .b3-lede,
 .b3-process .b3-steps p {
-  color: var(--deep-muted);
+  color: var(--muted);
 }
 .b3-steps {
   display: grid;
@@ -971,14 +970,14 @@ table {
 .b3-steps li {
   position: relative;
   padding-top: 1.4rem;
-  border-top: 1px solid rgb(201 184 255 / 0.35);
+  border-top: 1px solid var(--hair-strong);
 }
 .b3-steps__num {
   display: block;
   font-family: var(--serif);
   font-size: 2.4rem;
   line-height: 1;
-  color: #c9b8ff;
+  color: var(--violet-text);
   margin-bottom: 1rem;
   font-variant-numeric: lining-nums;
 }
@@ -1036,37 +1035,6 @@ table {
 .b3-about__copy strong {
   color: var(--ink);
   font-weight: 600;
-}
-/* liczby jako jedno szeryfowe zdanie */
-.b3-figures {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem clamp(2rem, 5vw, 5rem);
-  margin-top: clamp(3rem, 6vw, 5rem);
-  padding-top: clamp(1.75rem, 3vw, 2.5rem);
-  border-top: 1.5px solid var(--ink);
-}
-.b3-figures dd {
-  font-family: var(--serif);
-  font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.8rem);
-  line-height: 1.05;
-  letter-spacing: -0.01em;
-}
-.b3-figures__v {
-  color: var(--violet-text);
-  font-weight: 600;
-  font-variant-numeric: lining-nums;
-}
-.b3-figures__l {
-  font-style: italic;
-}
-.b3-figures__h {
-  display: block;
-  margin-top: 0.4rem;
-  font-family: var(--sans);
-  font-size: 0.9rem;
-  letter-spacing: 0;
-  color: var(--muted);
 }
 .b3-statement {
   margin-top: clamp(2.5rem, 5vw, 4rem);
@@ -1337,5 +1305,122 @@ table {
   .b3 *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* ---------- płaszczyzny atramentowego fioletu: hero i case study ---------- */
+.b3-ink {
+  --paper: #221640;
+  --ink: #f4effe;
+  --muted: #cbc1e8;
+  --violet: #c4b0ff;
+  --violet-hover: #d6c8ff;
+  --violet-text: #cdbcff;
+  --on-violet: #1a1030;
+  --lilac: #2e2158;
+  --hair: rgb(255 255 255 / 0.16);
+  --hair-strong: rgb(255 255 255 / 0.3);
+  --fb: #b49cff;
+  --ig: #f0b44c;
+  --ig-text: #f3c06a;
+  --chart-surface: #2c2058;
+  --grid: #463972;
+  --focus: #f0b44c;
+  background-color: var(--paper);
+  color: var(--ink);
+}
+@media (prefers-color-scheme: dark) {
+  .b3-ink {
+    --paper: #241a4e;
+    --chart-surface: #2f2361;
+  }
+}
+.b3-ink .b3-chart {
+  background: var(--chart-surface);
+}
+.b3-ink .b3-herofig__portrait {
+  filter: drop-shadow(0 24px 40px rgb(0 0 0 / 0.35));
+}
+
+/* ---------- liczby Eli: własne pasmo pod case study ---------- */
+.b3-numbers {
+  background: #f6e6c2;
+  color: #221640;
+  padding-block: clamp(4rem, 2.5rem + 5vw, 7.5rem);
+}
+.b3-numbers__title {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.2rem, 1rem + 0.6vw, 1.6rem);
+}
+.b3-numbers__list {
+  margin-top: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  display: grid;
+  border-top: 1.5px solid rgb(34 22 64 / 0.85);
+}
+.b3-numbers__list > div {
+  display: grid;
+  gap: 0.35rem;
+  padding-block: 1.5rem;
+  border-bottom: 1px solid rgb(34 22 64 / 0.25);
+}
+.b3-numbers__list dt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 1rem;
+}
+.b3-numbers__v {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(4.5rem, 3rem + 6vw, 9rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  font-variant-numeric: lining-nums;
+  color: #4a2ea8;
+}
+.b3-numbers__l {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2.2rem);
+  line-height: 1.1;
+}
+.b3-numbers__list dd {
+  font-size: 1rem;
+  color: #3d3058;
+}
+@media (min-width: 960px) {
+  .b3-numbers__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .b3-numbers__list > div {
+    padding: 1.75rem 2.5rem 0.5rem 0;
+    border-bottom: 0;
+  }
+  .b3-numbers__list > div + div {
+    padding-left: 2.5rem;
+    border-left: 1px solid rgb(34 22 64 / 0.25);
+  }
+  .b3-numbers__list dt {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  .b3-numbers {
+    background: #2e2412;
+    color: #f8ecd2;
+  }
+  .b3-numbers__v {
+    color: #f0b44c;
+  }
+  .b3-numbers__list dd {
+    color: #e2d3b3;
+  }
+  .b3-numbers__list,
+  .b3-numbers__list > div,
+  .b3-numbers__list > div + div {
+    border-color: rgb(248 236 210 / 0.3);
   }
 }

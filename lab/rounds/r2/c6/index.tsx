@@ -252,7 +252,6 @@ export default function Kolaz() {
         <section className="process" id="jak-pracuje" aria-labelledby="c6-process">
           <div className="wrap">
             <div className="head">
-              <p className="kicker">{process.eyebrow}</p>
               <h2 id="c6-process" className="h2">
                 {process.title}
               </h2>
@@ -283,7 +282,6 @@ export default function Kolaz() {
               </span>
             </div>
             <div className="about-copy">
-              <p className="kicker">{about.eyebrow}</p>
               <h2 id="c6-about" className="h2">
                 {about.title}
               </h2>
@@ -313,7 +311,6 @@ export default function Kolaz() {
         <section className="who" aria-labelledby="c6-who">
           <div className="wrap">
             <div className="head">
-              <p className="kicker">{forWhom.eyebrow}</p>
               <h2 id="c6-who" className="h2">
                 {forWhom.title}
               </h2>

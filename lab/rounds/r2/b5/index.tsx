@@ -383,7 +383,7 @@ function DotChart({
 
 function CaseStudy() {
   return (
-    <section className="b5-case" aria-labelledby="b5-case-title">
+    <section className="b5-case b5-plane b5-plane--peri" aria-labelledby="b5-case-title">
       <div className="b5-wrap">
         <header className="b5-case__head">
           <p className="b5-kicker">Case study</p>
@@ -424,6 +424,34 @@ function CaseStudy() {
         <a className="b5-link" href={caseStudyHref}>
           Przeczytaj całe case study
         </a>
+      </div>
+    </section>
+  );
+}
+
+function Numbers() {
+  return (
+    <section className="b5-numbers" aria-labelledby="b5-numbers-title">
+      <div className="b5-wrap">
+        <h2 id="b5-numbers-title" className="b5-numbers__title">
+          {brand.person}, {brand.role}
+        </h2>
+        <ul className="b5-numbers__list">
+          {stats.map((s) => (
+            <li key={s.label} className="b5-numbers__item">
+              <span className="b5-numbers__disc" aria-hidden="true">
+                {s.value}
+              </span>
+              <span className="b5-numbers__text">
+                <strong>
+                  <span className="b5-sr">{s.value} </span>
+                  {s.label}
+                </strong>
+                <span>{s.hint}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -519,7 +547,6 @@ function About() {
           />
         </div>
         <div className="b5-about__copy">
-          <p className="b5-kicker">{about.eyebrow}</p>
           <h2 id="b5-about-title">{about.title}</h2>
           <p>
             {afterName !== null ? (
@@ -536,26 +563,6 @@ function About() {
           ))}
           <p className="b5-about__statement">{about.statement}</p>
 
-          <ul className="b5-stats" aria-label="Doświadczenie w liczbach">
-            {stats.map((s, i) => (
-              <li key={s.label} className={`b5-stat b5-stat--${i}`}>
-                <span
-                  className="b5-stat__disc"
-                  style={{ "--s": Math.sqrt(num(s.value)) } as CSSProperties}
-                  aria-hidden="true"
-                >
-                  {s.value}
-                </span>
-                <span className="b5-stat__text">
-                  <strong>
-                    <span className="b5-sr">{s.value} </span>
-                    {s.label}
-                  </strong>
-                  <span>{s.hint}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
           <button type="button" className="b5-btn" onClick={openContact}>
             {about.cta}
           </button>
@@ -570,7 +577,6 @@ function ForWhom() {
     <section className="b5-section b5-forwhom" aria-labelledby="b5-forwhom-title">
       <div className="b5-wrap">
         <header className="b5-head b5-head--wide">
-          <p className="b5-kicker">{forWhom.eyebrow}</p>
           <h2 id="b5-forwhom-title">{forWhom.title}</h2>
           <p className="b5-lede">{forWhom.lede}</p>
         </header>
@@ -596,7 +602,6 @@ function Benefits() {
     <section className="b5-section b5-plane b5-plane--lavender" aria-labelledby="b5-benefits-title">
       <div className="b5-wrap b5-split">
         <header className="b5-head">
-          <p className="b5-kicker">{benefits.eyebrow}</p>
           <h2 id="b5-benefits-title">{benefits.title}</h2>
           <p className="b5-lede">{benefits.lede}</p>
         </header>
@@ -650,7 +655,6 @@ function Contact({ contactRef }: { contactRef: RefObject<HTMLElement> }) {
         ))}
       </svg>
       <div className="b5-wrap b5-contact__inner">
-        <p className="b5-kicker">{contact.eyebrow}</p>
         <h2 id="b5-contact-title">{contact.title}</h2>
         <p className="b5-contact__lede">{contact.lede}</p>
         <button type="button" className="b5-btn b5-btn--light" onClick={openContact}>
@@ -760,6 +764,7 @@ export default function KropkaWDzien() {
         <Hero heroRef={heroRef} ctaRef={ctaRef} />
         <References />
         <CaseStudy />
+        <Numbers />
         <Problem />
         <Services />
         <Process />

@@ -103,6 +103,21 @@ function Pull({ text, cite, className = "" }: { text: string; cite?: ReactNode; 
   );
 }
 
+/** Zdanie z kitu (nie cytat Klienta): prosty krój, bez cudzysłowu i podpisu. */
+function Statement({ text, className = "" }: { text: string; className?: string }) {
+  const words = text.split(" ");
+  return (
+    <p className={`r-statement ${className}`}>
+      {words.map((w, i) => (
+        <span key={i} className="r-pull__w" style={{ transitionDelay: `${Math.min(i * 45, 1400)}ms` }}>
+          {w}
+          {i < words.length - 1 ? " " : ""}
+        </span>
+      ))}
+    </p>
+  );
+}
+
 function Header() {
   const [open, setOpen] = useState(false);
   return (
@@ -340,14 +355,13 @@ export default function Spreads() {
         {/* 5. ZDANIE – lede z okładki jako wielki cytat */}
         <section className="r-spread r-spread--single pl-lilac" aria-label="Jak pomagam" data-unfold>
           <div className="r-page">
-            <Pull text={hero.lede} className="r-pull--wide" cite={<span>{brand.person}</span>} />
+            <Statement text={hero.lede} className="r-statement--wide" />
           </div>
         </section>
 
         {/* 6. USŁUGI */}
         <section className="r-spread" id="uslugi" aria-labelledby="r-services" data-unfold>
           <div className="r-page pl-plum r-services__head">
-            <p className="r-folio">{services.eyebrow}</p>
             <h2 id="r-services" className="r-h2 r-h2--big">
               {services.title}
             </h2>
@@ -370,8 +384,7 @@ export default function Spreads() {
         <section className="r-spread r-spread--single pl-lav" id="jak-pracuje" aria-labelledby="r-process" data-unfold>
           <div className="r-page">
             <header className="r-process__head">
-              <p className="r-folio">{process.eyebrow}</p>
-              <h2 id="r-process" className="r-h2 r-h2--big">
+                <h2 id="r-process" className="r-h2 r-h2--big">
                 {process.title}
               </h2>
               <p className="r-body">{process.lede}</p>
@@ -393,7 +406,7 @@ export default function Spreads() {
         {/* 8. ZDANIE */}
         <section className="r-spread r-spread--single pl-apricot" aria-label="Strategia w praktyce" data-unfold>
           <div className="r-page">
-            <Pull text={process.closing} className="r-pull--wide" cite={<span>{brand.person}</span>} />
+            <Statement text={process.closing} className="r-statement--wide" />
           </div>
         </section>
 
@@ -409,7 +422,6 @@ export default function Spreads() {
             />
           </div>
           <div className="r-page pl-paper r-about__text">
-            <p className="r-folio">{about.eyebrow}</p>
             <h2 id="r-about" className="r-h2">
               {about.title}
             </h2>
@@ -442,14 +454,13 @@ export default function Spreads() {
                 </div>
               ))}
             </dl>
-            <Pull text={about.statement} className="r-pull--md" />
+            <Statement text={about.statement} />
           </div>
         </section>
 
         {/* 11. DLA KOGO + CO ZYSKUJESZ */}
         <section className="r-spread" aria-labelledby="r-forwhom" data-unfold>
           <div className="r-page pl-paper">
-            <p className="r-folio">{forWhom.eyebrow}</p>
             <h2 id="r-forwhom" className="r-h2">
               {forWhom.title}
             </h2>
@@ -463,7 +474,6 @@ export default function Spreads() {
             </ul>
           </div>
           <div className="r-page pl-peach">
-            <p className="r-folio">{benefits.eyebrow}</p>
             <h2 className="r-h2">{benefits.title}</h2>
             <dl className="r-benefits">
               {benefits.items.map((b) => (
@@ -479,7 +489,7 @@ export default function Spreads() {
         {/* 12. KONTAKT */}
         <section className="r-spread" ref={contactRef} aria-labelledby="r-contact" data-unfold>
           <div className="r-page pl-lilac r-contact__quote">
-            <Pull text={benefits.closing} className="r-pull--md" />
+            <Statement text={benefits.closing} />
           </div>
           <div className="r-page pl-uv r-contact">
             <h2 id="r-contact" className="r-h2 r-h2--big">

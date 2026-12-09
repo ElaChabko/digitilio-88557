@@ -343,7 +343,6 @@ function Services() {
     <section className="chapter chapter--violet" id="uslugi" aria-labelledby="services-title">
       <div className="shell services">
         <div className="head">
-          <p className="label">{services.eyebrow}</p>
           <h2 id="services-title" className="h2">
             {services.title}
           </h2>
@@ -377,7 +376,6 @@ function Process() {
     <section className="chapter" id="jak-pracuje" aria-labelledby="process-title">
       <div className="shell">
         <div className="head head--wide">
-          <p className="label">{process.eyebrow}</p>
           <h2 id="process-title" className="h2">
             {process.title}
           </h2>
@@ -455,7 +453,6 @@ function ForWhom() {
     <section className="chapter chapter--raised" aria-labelledby="who-title">
       <div className="shell">
         <div className="head head--wide">
-          <p className="label">{forWhom.eyebrow}</p>
           <h2 id="who-title" className="h2">
             {forWhom.title}
           </h2>
@@ -463,7 +460,6 @@ function ForWhom() {
         <ul className="who-list">
           {forWhom.situations.map((s) => (
             <li key={s.title}>
-              <p className="who-list__tag">{s.eyebrow}</p>
               <h3>{s.title}</h3>
               <p>{s.description}</p>
             </li>

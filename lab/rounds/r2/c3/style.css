@@ -91,8 +91,10 @@ body {
   margin-inline: auto;
 }
 .c3i :focus-visible {
-  outline: 3px solid var(--vio);
+  /* Dwukolorowy pierścień: biały + atrament – widoczny na każdej płaszczyźnie. */
+  outline: 3px solid #231844;
   outline-offset: 3px;
+  box-shadow: 0 0 0 6px #fff;
 }
 .c3i a {
   color: inherit;
@@ -152,6 +154,11 @@ body {
   font-size: 0.98rem;
   color: var(--vio);
   margin-bottom: 1.2rem;
+}
+@media (prefers-color-scheme: dark) {
+  .c3i .sec-label {
+    color: #b9a3ff;
+  }
 }
 .c3i .lede {
   font-size: clamp(1.08rem, 1rem + 0.3vw, 1.3rem);
@@ -702,6 +709,14 @@ body {
 .c3i .units-ig .u-fb {
   opacity: 0.15;
 }
+/* Na telefonie pole 2335 kropek odpada – zostaje zdanie z liczbami. */
+@media (max-width: 599px) {
+  .c3i .unit-art,
+  .c3i .unit-toggles,
+  .c3i .unit-copy .plate-note {
+    display: none;
+  }
+}
 @media (min-width: 1100px) {
   .c3i .unit-grid {
     grid-template-columns: 1fr 1.5fr;
@@ -1022,7 +1037,7 @@ body {
   background: #6a45e0;
   color: #fff;
   padding: var(--sec) 0;
-  background-image: radial-gradient(50% 80% at 90% 10%, rgb(255 139 77 / 0.35), transparent 70%);
+  background-image: radial-gradient(45% 70% at 95% 95%, rgb(255 139 77 / 0.35), transparent 70%);
 }
 @media (prefers-color-scheme: dark) {
   .c3i .contact {
@@ -1030,7 +1045,7 @@ body {
   }
 }
 .c3i .sec-label--on {
-  color: #e6deff;
+  color: #fff;
 }
 .c3i .contact-title {
   font-size: clamp(2.4rem, 1.5rem + 3.6vw, 6rem);

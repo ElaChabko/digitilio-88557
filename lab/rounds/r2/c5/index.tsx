@@ -22,7 +22,7 @@ import {
   stats,
 } from "@lab/kit";
 import type { CaseStudySection } from "@/content/caseStudies/types";
-import { GrowthSketch, LoopSketch, ProblemSketch, QuoteSketch, SieveSketch, SketchDefs, Underline } from "./art";
+import { GrowthSketch, ListSketch, LoopSketch, ProblemSketch, QuoteSketch, SketchDefs, Underline } from "./art";
 import { StickyCta, useReveal } from "./lib";
 import "./style.css";
 
@@ -37,7 +37,8 @@ const cost = caseStudy?.results.find((r) => r.value.includes("zł"));
 
 /** Słowa do szkicu – kanały i narzędzia wymienione w treściach kitu (problem 01, usługa 03). */
 const sketchWords = ["social media", "reklamy", "strona", "content", "kampanie", "AI"];
-const outcomes: [string, string, string] = ["teraz", "może poczekać", "świadomie zrezygnować"];
+/** Słowo z kroku 2 procesu („Ustalamy priorytety”). */
+const target = "priorytety";
 
 const idx = [0, 1, 2, 3] as const;
 
@@ -101,7 +102,7 @@ export default function Szkicownik() {
               </div>
             </div>
             <figure className="hero-sketch">
-              <SieveSketch words={sketchWords} outcomes={outcomes} />
+              <ListSketch words={sketchWords} target={target} />
             </figure>
           </div>
         </section>
@@ -223,7 +224,6 @@ export default function Szkicownik() {
           <span className="wash wash-vio" aria-hidden="true" />
           <div className="wrap">
             <div className="head">
-              <p className="hand-label hand-label--light">{services.eyebrow}</p>
               <h2 id="c5-services" className="h2">
                 {services.title}
               </h2>
@@ -284,7 +284,6 @@ export default function Szkicownik() {
               <img src={photos.portrait.src} alt={photos.portrait.alt} width={1080} height={1350} loading="lazy" />
             </div>
             <div className="about-copy">
-              <p className="hand-label">{about.eyebrow}</p>
               <h2 id="c5-about" className="h2">
                 {about.title}
               </h2>
@@ -314,7 +313,6 @@ export default function Szkicownik() {
         <section className="who" aria-labelledby="c5-who">
           <div className="wrap">
             <div className="head">
-              <p className="hand-label">{forWhom.eyebrow}</p>
               <h2 id="c5-who" className="h2">
                 {forWhom.title}
               </h2>

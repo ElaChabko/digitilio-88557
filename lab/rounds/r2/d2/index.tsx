@@ -482,8 +482,8 @@ function Explorer() {
             <button
               type="button"
               className="d2-ex__step-btn"
-              onClick={() => setStage(stages[i - 1].id)}
-              disabled={i === 0}
+              onClick={() => i > 0 && setStage(stages[i - 1].id)}
+              aria-disabled={i === 0 || undefined}
             >
               <ArrowLeft aria-hidden="true" />
               Wstecz
@@ -756,7 +756,7 @@ export default function Eksplorator() {
         </section>
 
         {/* PROCES */}
-        <section className="d2-section d2-section--tint" id="jak-pracuje" aria-labelledby="d2-process-title">
+        <section className="d2-section d2-section--plane" id="jak-pracuje" aria-labelledby="d2-process-title">
           <div className="d2-wrap">
             <div className="d2-process__head">
               <p className="d2-label">{process.eyebrow}</p>
@@ -784,7 +784,6 @@ export default function Eksplorator() {
         <section className="d2-section" aria-labelledby="d2-fit-title">
           <div className="d2-wrap d2-split">
             <div>
-              <p className="d2-label">{forWhom.eyebrow}</p>
               <h2 id="d2-fit-title" className="d2-h2">
                 {forWhom.title}
               </h2>
@@ -818,7 +817,6 @@ export default function Eksplorator() {
         {/* KONTAKT */}
         <section className="d2-contact" id="d2-contact" aria-labelledby="d2-contact-title">
           <div className="d2-wrap d2-contact__in">
-            <p className="d2-kicker">{contact.eyebrow}</p>
             <h2 id="d2-contact-title">{contact.title}</h2>
             <p className="d2-contact__lede">{contact.lede}</p>
             <div className="d2-contact__cta">

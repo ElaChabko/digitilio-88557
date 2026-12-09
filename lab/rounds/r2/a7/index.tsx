@@ -41,8 +41,6 @@ const rnd = (i: number, k: number) => {
   return v - Math.floor(v);
 };
 
-const leadWords = hero.titleLead.replace(/\.$/, "").split(" "); // Mniej, przypadkowych, działań
-const accentWords = hero.titleAccent.replace(/\.$/, "").split(" "); // Więcej, dobrych, decyzji, marketingowych
 
 function useFloatingCta() {
   const [show, setShow] = useState(false);
@@ -50,7 +48,10 @@ function useFloatingCta() {
     const watched = Array.from(document.querySelectorAll(".a7 [data-cta-stop]"));
     const seen = new Map<Element, boolean>();
     const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => seen.set(e.target, e.isIntersecting));
+      // przycisk w hero blokuje pływający przycisk, dopóki jest widoczny albo jeszcze poniżej ekranu
+      entries.forEach((e) =>
+        seen.set(e.target, e.isIntersecting || (e.target.hasAttribute("data-cta-hero") && e.boundingClientRect.top > 0)),
+      );
       setShow(![...seen.values()].some(Boolean));
     });
     watched.forEach((el) => io.observe(el));
@@ -63,18 +64,16 @@ function useFloatingCta() {
 /* Litery w ruchu                                                      */
 /* ------------------------------------------------------------------ */
 
-/** Litera chaosu: lekko rozchwiana, przy przewijaniu odlatuje i znika. */
-function ChaosLetter({ ch, i, p }: { ch: string; i: number; p: MotionValue<number> }) {
-  const jx = (rnd(i, 1) - 0.5) * 1.2;
-  const jy = (rnd(i, 2) - 0.5) * 2.4;
-  const jr = (rnd(i, 3) - 0.5) * 22;
-  const fx = (rnd(i, 4) - 0.5) * 90;
-  const fy = -30 - rnd(i, 5) * 70;
-  const fr = (rnd(i, 6) - 0.5) * 220;
-  const x = useTransform(p, [0, 0.42], [`${jx}vw`, `${fx}vw`]);
-  const y = useTransform(p, [0, 0.42], [`${jy}vh`, `${fy}vh`]);
-  const rotate = useTransform(p, [0, 0.42], [jr, fr]);
-  const opacity = useTransform(p, [0.12, 0.4], [1, 0]);
+/** Litera „przypadkowych działań”: w spoczynku stoi równo, przy przewijaniu odlatuje i znika. */
+function ScatterLetter({ ch, i, p }: { ch: string; i: number; p: MotionValue<number> }) {
+  const fx = (rnd(i, 4) - 0.5) * 80;
+  const fy = -25 - rnd(i, 5) * 55;
+  const fr = (rnd(i, 6) - 0.5) * 200;
+  const t0 = 0.04 + rnd(i, 7) * 0.12;
+  const x = useTransform(p, [t0, t0 + 0.32], ["0vw", `${fx}vw`]);
+  const y = useTransform(p, [t0, t0 + 0.32], ["0vh", `${fy}vh`]);
+  const rotate = useTransform(p, [t0, t0 + 0.32], [0, fr]);
+  const opacity = useTransform(p, [t0 + 0.08, t0 + 0.3], [1, 0]);
   return (
     <motion.span className="ltr" style={{ x, y, rotate, opacity }}>
       {ch}
@@ -82,32 +81,41 @@ function ChaosLetter({ ch, i, p }: { ch: string; i: number; p: MotionValue<numbe
   );
 }
 
-/** Litera porządku: przylatuje z rozsypki i siada na swoim miejscu. */
-function OrderLetter({ ch, i, p }: { ch: string; i: number; p: MotionValue<number> }) {
-  const sx = (rnd(i, 7) - 0.5) * 100;
-  const sy = (rnd(i, 8) - 0.5) * 110;
-  const sr = (rnd(i, 9) - 0.5) * 240;
-  const t0 = 0.3 + rnd(i, 10) * 0.12;
-  const t1 = t0 + 0.28;
-  const x = useTransform(p, [t0, t1], [`${sx}vw`, "0vw"]);
-  const y = useTransform(p, [t0, t1], [`${sy}vh`, "0vh"]);
-  const rotate = useTransform(p, [t0, t1], [sr, 0]);
-  const opacity = useTransform(p, [t0, t0 + 0.12], [0, 1]);
+/** Litera obietnicy: przy przewijaniu na moment się rozsuwa i składa z powrotem szerzej. */
+function SettleLetter({ ch, i, p }: { ch: string; i: number; p: MotionValue<number> }) {
+  const dy = (rnd(i, 8) - 0.5) * 0.5;
+  const dr = (rnd(i, 9) - 0.5) * 18;
+  const y = useTransform(p, [0.2, 0.4, 0.62], ["0em", `${dy}em`, "0em"]);
+  const rotate = useTransform(p, [0.2, 0.4, 0.62], [0, dr, 0]);
   return (
-    <motion.span className="ltr" style={{ x, y, rotate, opacity }}>
+    <motion.span className="ltr" style={{ y, rotate }}>
       {ch}
     </motion.span>
   );
 }
 
-function Letters({ word, kind, p, seed }: { word: string; kind: "chaos" | "order"; p: MotionValue<number>; seed: number }) {
-  const L = kind === "chaos" ? ChaosLetter : OrderLetter;
+function Letters({ word, kind, p, seed }: { word: string; kind: "scatter" | "settle"; p: MotionValue<number>; seed: number }) {
+  const L = kind === "scatter" ? ScatterLetter : SettleLetter;
   return (
     <span className="word">
       {Array.from(word).map((ch, i) => (
         <L key={`${ch}${i}`} ch={ch} i={seed + i} p={p} />
       ))}
     </span>
+  );
+}
+
+function Words({ text, kind, p, seed }: { text: string; kind: "scatter" | "settle"; p: MotionValue<number>; seed: number }) {
+  const words = text.split(" ");
+  return (
+    <>
+      {words.map((w, wi) => (
+        <span key={`${w}${wi}`}>
+          <Letters word={w} kind={kind} p={p} seed={seed + wi * 17} />
+          {wi < words.length - 1 ? " " : ""}
+        </span>
+      ))}
+    </>
   );
 }
 
@@ -118,71 +126,47 @@ function Letters({ word, kind, p, seed }: { word: string; kind: "chaos" | "order
 function KineticHero() {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 900px)");
+    const on = () => setWide(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const bg = useTransform(p, [0.1, 0.62], ["#170838", "#4f1ad6"]);
-  const fadeOld = useTransform(p, [0.12, 0.3], [1, 0]);
-  const fadeNew = useTransform(p, [0.3, 0.46], [0, 1]);
-  const riseNew = useTransform(p, [0.3, 0.46], ["3vh", "0vh"]);
-  const lastX = useTransform(p, [0.5, 0.82], ["70vw", "0vw"]);
-  const lastO = useTransform(p, [0.5, 0.62], [0, 1]);
-  const lastW = useTransform(p, [0.5, 0.86], [50, 100]);
-  const lastWdth = useTransform(lastW, (v) => `"wdth" ${v}`);
-  const hint = useTransform(p, [0, 0.12], [1, 0]);
-
-  const [, chaos, chaos2] = leadWords;
-  const [newFirst, ...newRest] = accentWords;
-  const last = newRest[newRest.length - 1];
-  const middle = newRest.slice(0, -1);
+  const bg = useTransform(p, [0, 0.7], ["#5523e2", "#4515c9"]);
+  const accentW = useTransform(p, [0.18, 0.7], wide ? [100, 116] : [84, 84]);
+  const accentFvs = useTransform(accentW, (v) => `"wdth" ${v}`);
+  const accentY = useTransform(p, [0.18, 0.7], ["0vh", wide ? "-6vh" : "-3vh"]);
+  const hint = useTransform(p, [0, 0.08], [1, 0]);
 
   return (
     <section ref={ref} className={`kh${reduce ? " kh--still" : ""}`} id="top" aria-labelledby="a7-title">
-      <h1 id="a7-title" className="sr-only">
-        {hero.titleLead} {hero.titleAccent}
-      </h1>
       <motion.div className="kh__stage" style={reduce ? undefined : { backgroundColor: bg }}>
-        {reduce ? (
-          <div className="kh__type kh__type--still" aria-hidden="true">
-            <p className="kh__old">
-              <s>{hero.titleLead}</s>
-            </p>
-            <p className="row row--1">{newFirst}</p>
-            <p className="row row--2">{middle.join(" ")}</p>
-            <p className="row row--3">{last}.</p>
-          </div>
-        ) : (
-          <div className="kh__type" aria-hidden="true">
-            <div className="row row--1 stack">
-              <motion.span className="layer" style={{ opacity: fadeOld }}>
-                {leadWords[0]}
-              </motion.span>
-              <motion.span className="layer" style={{ opacity: fadeNew, y: riseNew }}>
-                {newFirst}
-              </motion.span>
-            </div>
-            <div className="row row--2 stack">
-              <span className="layer layer--chaos">
-                <Letters word={chaos} kind="chaos" p={p} seed={1} />
+        <h1 id="a7-title" className="kh__type">
+          <span className="sr-only">
+            {hero.titleLead} {hero.titleAccent}
+          </span>
+          {reduce ? (
+            <span aria-hidden="true">
+              <span className="kh__lead">
+                <s>{hero.titleLead}</s>
               </span>
-              <span className="layer">
-                {middle.map((w, wi) => (
-                  <span key={w}>
-                    <Letters word={w} kind="order" p={p} seed={40 + wi * 20} />
-                    {wi < middle.length - 1 ? " " : ""}
-                  </span>
-                ))}
+              <span className="kh__accent">{hero.titleAccent}</span>
+            </span>
+          ) : (
+            <span aria-hidden="true">
+              <span className="kh__lead">
+                <Words text={hero.titleLead} kind="scatter" p={p} seed={1} />
               </span>
-            </div>
-            <div className="row row--3 stack">
-              <span className="layer layer--chaos">
-                <Letters word={`${chaos2}.`} kind="chaos" p={p} seed={20} />
-              </span>
-              <motion.span className="layer" style={{ x: lastX, opacity: lastO, fontVariationSettings: lastWdth }}>
-                {last}.
+              <motion.span className="kh__accent" style={{ fontVariationSettings: accentFvs, y: accentY }}>
+                <Words text={hero.titleAccent} kind="settle" p={p} seed={60} />
               </motion.span>
-            </div>
-          </div>
-        )}
-        <div className="kh__act" data-cta-stop>
+            </span>
+          )}
+        </h1>
+        <div className="kh__act" data-cta-stop data-cta-hero>
           <button className="btn btn--light" onClick={openContact}>
             {hero.cta}
           </button>
@@ -491,7 +475,7 @@ function ForWhom() {
 
 function Contact() {
   return (
-    <section className="plane plane--night plane--contact" id="kontakt" aria-labelledby="a7-contact-title" data-cta-stop>
+    <section className="plane plane--volt plane--contact" id="kontakt" aria-labelledby="a7-contact-title" data-cta-stop>
       <div className="wrap contact">
         <Stretch id="a7-contact-title" className="h-xl h-xl--contact" from={60} to={105}>
           {contact.title}

@@ -157,6 +157,16 @@ a {
 .b5-plane--lavender {
   background: var(--lav);
 }
+.b5-plane--peri {
+  background: #c3c8f7;
+  --muted: #433a5a;
+}
+@media (prefers-color-scheme: dark) {
+  .b5-plane--peri {
+    background: #282563;
+    --muted: #cdc6e6;
+  }
+}
 
 .b5-sr {
   position: absolute;
@@ -181,9 +191,11 @@ a {
   top: 1rem;
 }
 .b5 :focus-visible {
-  outline: 3px solid var(--violet);
-  outline-offset: 3px;
-  border-radius: 0.4rem;
+  /* dwutonowy pierścień: ciemny obrys + jasna obwódka – ≥3:1 na każdej płaszczyźnie, w obu schematach */
+  outline: 3px solid #2b1e3e;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #ffffff;
+  border-radius: 4px;
 }
 
 .b5-kicker {
@@ -968,55 +980,6 @@ a {
     color: var(--cosmic);
   }
 }
-.b5-stats {
-  --su: clamp(1.45rem, 1rem + 1.6vw, 2.5rem);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: 1.75rem clamp(1rem, 0.5rem + 2vw, 2.5rem);
-  margin-block: clamp(2.5rem, 2rem + 2vw, 4rem);
-}
-.b5-stat {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-.b5-stat__disc {
-  display: grid;
-  place-items: center;
-  width: calc(var(--s) * var(--su));
-  aspect-ratio: 1;
-  border-radius: 50%;
-  font-family: "Sora", system-ui, sans-serif;
-  font-weight: 600;
-  font-size: calc(var(--s) * var(--su) * 0.26);
-  letter-spacing: -0.03em;
-  line-height: 1;
-}
-.b5-stat--0 .b5-stat__disc {
-  background: var(--cosmic);
-  color: var(--page);
-}
-.b5-stat--1 .b5-stat__disc {
-  background: var(--violet);
-  color: var(--on-violet);
-}
-.b5-stat--2 .b5-stat__disc {
-  background: var(--lav-deep);
-  color: var(--ink);
-}
-.b5-stat__text {
-  display: grid;
-  font-size: 0.92rem;
-  line-height: 1.35;
-  max-width: 9rem;
-}
-.b5-stat__text strong {
-  font-weight: 600;
-}
-.b5-stat__text > span {
-  color: var(--muted);
-}
 @media (min-width: 960px) {
   .b5-about {
     padding-top: 0;
@@ -1323,5 +1286,75 @@ a {
   }
   .b5 {
     scroll-behavior: auto;
+  }
+}
+
+/* ---------- liczby Eli: trzy równe koła na fioletowej płaszczyźnie ---------- */
+.b5-numbers {
+  background: #6c4bd8;
+  color: #ffffff;
+  padding-block: clamp(4.5rem, 3rem + 5vw, 8rem);
+}
+.b5-numbers__title {
+  font-family: "Sora", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.55rem);
+  color: #f1ecff;
+}
+.b5-numbers__list {
+  margin-top: clamp(2.25rem, 1.5rem + 2vw, 3.5rem);
+  display: grid;
+  gap: 1.75rem;
+}
+.b5-numbers__item {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.b5-numbers__disc {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: clamp(9.5rem, 7rem + 9vw, 15rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #3b1f9e;
+  font-family: "Sora", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: clamp(4rem, 3rem + 3.4vw, 6.25rem);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.b5-numbers__text {
+  display: grid;
+  gap: 0.2rem;
+  line-height: 1.35;
+}
+.b5-numbers__text strong {
+  font-family: "Sora", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.7rem);
+}
+.b5-numbers__text > span {
+  color: #ece6ff;
+}
+@media (min-width: 900px) {
+  .b5-numbers__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(2rem, 4vw, 4rem);
+  }
+  .b5-numbers__item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  .b5-numbers {
+    background: #3b2e8a;
+  }
+  .b5-numbers__disc {
+    background: #efeaff;
+    color: #2d1c7a;
   }
 }

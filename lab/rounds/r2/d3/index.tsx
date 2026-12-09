@@ -15,6 +15,7 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
+  Customized,
   LabelList,
   Line,
   LineChart,
@@ -231,30 +232,6 @@ function circlePath(cx: number, cy: number, rx: number, ry: number) {
   });
 }
 
-function SvgPenRing({
-  cx,
-  cy,
-  rx,
-  ry,
-  cls,
-  delay = 0,
-  on,
-}: {
-  cx: number;
-  cy: number;
-  rx: number;
-  ry: number;
-  cls: string;
-  delay?: number;
-  on: boolean;
-}) {
-  const reduce = useReducedMotion();
-  /* Recharts przerysowuje kropki przy każdym ruchu myszy – już narysowane kółko nie rysuje się od nowa. */
-  const drawnAtMount = useRef(on);
-  const props = drawnAtMount.current ? { initial: false as const, animate: { pathLength: 1, opacity: 1 } } : drawProps(reduce, on, delay);
-  return <motion.path d={circlePath(cx, cy, rx, ry)} className={cls} {...props} />;
-}
-
 /* ------------------------------------------------------------------ */
 /* Małe elementy                                                       */
 /* ------------------------------------------------------------------ */
@@ -329,49 +306,46 @@ function Header() {
 /* ------------------------------------------------------------------ */
 
 function Hero() {
-  const [first, ...struck] = hero.titleLead.replace(/\.$/, "").split(" ");
   return (
     <section className="d3-hero" id="d3-hero" aria-labelledby="d3-hero-title">
       <div className="d3-wrap d3-hero__grid">
         <div className="d3-hero__copy">
           <h1 id="d3-hero-title" className="d3-hero__title">
-            <span className="d3-hero__lead">
-              {first}{" "}
-              {struck.map((w, i) => (
-                <span key={w}>
-                  <Ring shape="strike" pen="red" delay={0.5 + i * 0.35} className="d3-ring--strike">
-                    {w}
-                  </Ring>
-                  {i < struck.length - 1 ? " " : "."}
-                </span>
-              ))}
-            </span>
-            <span className="d3-hero__accent">
-              <Hl pen="violet">{hero.titleAccent}</Hl>
-            </span>
+            <span className="d3-hero__lead">{hero.titleLead}</span>{" "}
+            <span className="d3-hero__accent">{hero.titleAccent}</span>
           </h1>
           <div className="d3-hero__cta">
             <Cta label={hero.cta} />
             <p className="d3-hero__note">{hero.note}</p>
           </div>
         </div>
-        <figure className="d3-print">
-          <span className="d3-print__tape" aria-hidden="true" />
-          <img
-            src={photos.portrait.src}
-            alt={photos.portrait.alt}
-            width={photos.portrait.width}
-            height={photos.portrait.height}
-          />
-          <figcaption className="d3-print__cap">
-            {brand.person}, {brand.role}
-          </figcaption>
-        </figure>
+        <ResultBoard />
       </div>
       <div className="d3-wrap">
         <p className="d3-hero__lede">{hero.lede}</p>
       </div>
     </section>
+  );
+}
+
+/** Wynik case study na ciemnej planszy: wykres wzrostu, po którym przechodzi długopis. */
+function ResultBoard() {
+  return (
+    <div className="d3-board d3-board--hero">
+      <div className="d3-board__top">
+        <p className="d3-board__label">{cs.growth.eyebrow}</p>
+        <AnnoSwitch id="d3-anno-board" className="d3-annoswitch--board" />
+      </div>
+      <GrowthChart />
+      <div className="d3-board__notes">
+        <Note className="d3-note--board">{caseStudy.results[0].description}</Note>
+        <p className="d3-board__fig">
+          <a href="#case-study" className="d3-board__link">
+            Jak do tego doszliśmy
+          </a>
+        </p>
+      </div>
+    </div>
   );
 }
 
@@ -489,19 +463,16 @@ function GrowthDot(props: {
   color: string;
   on: boolean;
 }) {
-  const { cx = 0, cy = 0, value = 0, index = 0, series, color, on } = props;
+  const { cx = 0, cy = 0, value = 0, series, color } = props;
   const k = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16 || 1;
   const above = series === "Facebook";
   const ly = above ? cy - 22 * k : cy + 30 * k;
-  const ringed = series === "Facebook";
-  const w = (String(value).length * 11 + 22) * k;
   return (
     <g>
       <circle cx={cx} cy={cy} r={5.5} fill={color} />
       <text x={cx} y={ly} textAnchor="middle" className="d3-chart__val" fill={color}>
         {pl(value)}
       </text>
-      {ringed && <SvgPenRing cx={cx} cy={ly - 7 * k} rx={w / 2 + 6} ry={19 * k} cls="d3-svgpen d3-svgpen--red" delay={0.3 + index * 0.5} on={on} />}
     </g>
   );
 }
@@ -517,11 +488,45 @@ function ActivePen(props: { cx?: number; cy?: number }) {
   );
 }
 
+
+type ChartPoint = { x: number; y: number };
+type GraphicalItem = { item?: { props?: { dataKey?: string } }; props?: { points?: ChartPoint[] } };
+
+/** Czerwony długopis przechodzi wzdłuż linii Facebooka (443 → 1830) i stawia grot przy 1830. */
+function PenTrace({ formattedGraphicalItems, on }: { formattedGraphicalItems?: GraphicalItem[]; on: boolean }) {
+  const reduce = useReducedMotion();
+  const fb = formattedGraphicalItems?.find((g) => g.item?.props?.dataKey === "Facebook");
+  const pts = fb?.props?.points;
+  if (!pts || pts.length < 2) return null;
+  const [p0, p1] = [pts[0], pts[pts.length - 1]];
+  const off = 16;
+  const dx = p1.x - p0.x;
+  const dy = p1.y - p0.y;
+  const len = Math.hypot(dx, dy) || 1;
+  const [nx, ny] = [dy / len, -dx / len]; // normalna „nad” linią
+  const sx = p0.x + nx * off + dx * 0.06;
+  const sy = p0.y + ny * off + dy * 0.06;
+  const ex = p1.x + nx * off - dx * 0.08;
+  const ey = p1.y + ny * off - dy * 0.08;
+  const wob = 7;
+  const d = `M${sx.toFixed(1)} ${sy.toFixed(1)} C ${(sx + dx * 0.3 + nx * wob).toFixed(1)} ${(sy + dy * 0.3 + ny * wob).toFixed(1)}, ${(sx + dx * 0.6 - nx * wob).toFixed(1)} ${(sy + dy * 0.6 - ny * wob).toFixed(1)}, ${ex.toFixed(1)} ${ey.toFixed(1)}`;
+  const ux = dx / len;
+  const uy = dy / len;
+  const head = `M${(ex - ux * 13 + nx * 8).toFixed(1)} ${(ey - uy * 13 + ny * 8).toFixed(1)} L${ex.toFixed(1)} ${ey.toFixed(1)} L${(ex - ux * 13 - nx * 8).toFixed(1)} ${(ey - uy * 13 - ny * 8).toFixed(1)}`;
+  return (
+    <g aria-hidden="true">
+      <motion.path d={d} className="d3-svgpen d3-svgpen--red d3-svgpen--trace" {...drawProps(reduce, on, 0.5, 0)} />
+      <motion.path d={head} className="d3-svgpen d3-svgpen--red d3-svgpen--trace" {...drawProps(reduce, on, 0.5, 1)} />
+    </g>
+  );
+}
+
 function GrowthChart() {
   const dark = usePrefersDark();
   const c = boardColors(dark);
   const figRef = useRef<HTMLElement>(null);
-  const inView = useInView(figRef, { once: true, margin: "0px 0px -15% 0px" });
+  const inView = useInView(figRef, { once: true, margin: "0px 0px -10% 0px" });
+  const { on: annoOn } = useAnno();
   const [fromLabel, toLabel] = cs.growth.items[0].period.split(" → ");
   const data = [
     { m: fromLabel, Facebook: facts.followers.Facebook.from, Instagram: facts.followers.Instagram.from },
@@ -554,6 +559,7 @@ function GrowthChart() {
               cursor={{ stroke: c.grid, strokeWidth: 1 }}
               content={<ChartTip unit="obserwujących" />}
             />
+            <Customized component={(p: { formattedGraphicalItems?: GraphicalItem[] }) => <PenTrace formattedGraphicalItems={p.formattedGraphicalItems} on={inView && annoOn} />} />
             {channelNames.map((n) => (
               <Line
                 key={n}
@@ -662,7 +668,7 @@ function Figures({ items, ring }: { items: { value: string; label: string }[]; r
           <dt>{s.label}</dt>
           <dd>
             {s.value === ring ? (
-              <Ring pen="red" delay={0.4}>
+              <Ring pen="red" shape="underline" delay={0.4}>
                 {s.value}
               </Ring>
             ) : (
@@ -782,7 +788,7 @@ function Journal() {
             <div>
               <dt>Facebook, lipiec, {cs.d3.items[0].secondaryLabel}</dt>
               <dd>
-                <Ring pen="red" delay={0.3}>
+                <Ring pen="red" shape="underline" delay={0.3}>
                   {pl(fb.cost, 2)} zł
                 </Ring>
               </dd>
@@ -802,7 +808,7 @@ function Journal() {
           <p>{cs.growth.paragraphs[1]}</p>
           <div className="d3-spot">
             <p className="d3-spot__value">
-              <Ring pen="red" delay={0.2}>
+              <Ring pen="red" shape="underline" delay={0.2}>
                 {cs.spotlight.value}
               </Ring>
             </p>
@@ -820,7 +826,7 @@ function Journal() {
                 </span>
                 <span className="d3-local__val">
                   {n === "Instagram" ? (
-                    <Ring pen="red" delay={0.6}>
+                    <Ring pen="red" shape="underline" delay={0.6}>
                       {pl(facts.locality[n].poland, 1)}%
                     </Ring>
                   ) : (
@@ -856,26 +862,6 @@ function CaseStudy() {
             {caseStudy.title}
           </h2>
           <p className="d3-lede">{leadFirst}</p>
-        </div>
-      </div>
-
-      <div className="d3-board">
-        <div className="d3-wrap d3-board__in">
-          <div className="d3-board__top">
-            <p className="d3-board__label">{cs.growth.eyebrow}</p>
-            <AnnoSwitch id="d3-anno-board" className="d3-annoswitch--board" />
-          </div>
-          <div className="d3-board__grid">
-            <GrowthChart />
-            <div className="d3-board__notes">
-              <Mark shape="arrow" pen="red" className="d3-board__arrow d3-board__arrow--x" delay={1.2} />
-              <Mark shape="arrowDown" pen="red" className="d3-board__arrow d3-board__arrow--y" delay={1.2} />
-              <Note className="d3-note--board">{caseStudy.results[0].description}</Note>
-              <p className="d3-board__fig">
-                Instagram: {cs.growth.items[1].from} → {cs.growth.items[1].to}
-              </p>
-            </div>
-          </div>
         </div>
       </div>
 
@@ -929,12 +915,10 @@ function Services() {
           </h2>
           <p className="d3-lede">{services.lede}</p>
           <ol className="d3-svc">
-            {services.items.map((s, i) => (
+            {services.items.map((s) => (
               <li key={s.number}>
                 <span className="d3-svc__num" aria-hidden="true">
-                  <Ring pen="violet" delay={0.15 * i}>
-                    {s.number}
-                  </Ring>
+                  {s.number}
                 </span>
                 <div>
                   <h3>{s.title}</h3>
@@ -1000,12 +984,10 @@ function About() {
   return (
     <section className="d3-section d3-about" id="o-mnie" aria-labelledby="d3-about-title">
       <div className="d3-wrap d3-about__grid">
-        <figure className="d3-print d3-print--about">
-          <span className="d3-print__tape" aria-hidden="true" />
+        <figure className="d3-photo">
           <img src={photos.about.src} alt={photos.about.alt} width={photos.about.width} height={photos.about.height} loading="lazy" />
         </figure>
         <div className="d3-about__copy">
-          <p className="d3-margin d3-margin--inline">{about.eyebrow}</p>
           <h2 id="d3-about-title" className="d3-h2">
             {about.title}
           </h2>
@@ -1027,15 +1009,13 @@ function About() {
         <dl className="d3-stats">
           {stats.map((s, i) => (
             <div key={s.label}>
-              <dd>
-                <Ring pen={i === 1 ? "violet" : "red"} delay={0.2 + i * 0.3}>
-                  {s.value}
-                </Ring>
-              </dd>
-              <dt>
-                {s.label}
-                <span>{s.hint}</span>
+              <dt className="d3-stats__note">
+                <Mark shape="bracket" pen={i === 1 ? "violet" : "red"} className="d3-stats__bracket" delay={0.2 + i * 0.3} />
+                <span className={`d3-note d3-note--${i === 1 ? "violet" : "red"}`}>
+                  {s.label}, {s.hint}
+                </span>
               </dt>
+              <dd>{s.value}</dd>
             </div>
           ))}
         </dl>
@@ -1048,7 +1028,7 @@ function ForWhom() {
   return (
     <section className="d3-section d3-fit" aria-labelledby="d3-fit-title">
       <div className="d3-wrap d3-ledger">
-        <p className="d3-margin">{forWhom.eyebrow}</p>
+        <span aria-hidden="true" />
         <div>
           <h2 id="d3-fit-title" className="d3-h2">
             {forWhom.title}
@@ -1087,7 +1067,6 @@ function Contact() {
   return (
     <section className="d3-contact" id="d3-contact" aria-labelledby="d3-contact-title">
       <div className="d3-wrap d3-contact__in">
-        <p className="d3-margin d3-margin--inline d3-margin--light">{contact.eyebrow}</p>
         <h2 id="d3-contact-title">{contact.title}</h2>
         <p className="d3-contact__lede">{contact.lede}</p>
         <div className="d3-hero__cta">

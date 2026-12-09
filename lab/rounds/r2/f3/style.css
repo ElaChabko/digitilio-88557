@@ -99,7 +99,7 @@ dd {
 .k-plane--rose {
   --bg: #d41f4a;
   --fg: #fff6ee;
-  --muted: #ffdfe5;
+  --muted: #fff3f5;
   --rule: rgb(255 246 238 / 0.35);
 }
 .k-plane--ink {
@@ -164,7 +164,7 @@ dd {
   stroke: currentColor;
 }
 .paper {
-  filter: drop-shadow(0 3px 0 rgb(30 11 69 / 0.2));
+  filter: drop-shadow(0 4px 6px rgb(30 11 69 / 0.22));
 }
 
 body {
@@ -209,8 +209,10 @@ body {
   top: 12px;
 }
 .k :focus-visible {
-  outline: 3px solid currentColor;
-  outline-offset: 4px;
+  /* dwukolorowy pierścień: ciemny obrys + jasna obwódka – ≥3:1 na każdym tle */
+  outline: 3px solid #160830;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #ffffff;
 }
 
 /* ---------- Typografia ---------- */
@@ -288,7 +290,7 @@ body {
   font-size: 4.2em;
   line-height: 0.85;
   padding: 0.04em 0.12em 0 0;
-  color: var(--c-rose);
+  color: #ffb3c4;
 }
 
 /* ---------- Przyciski ---------- */
@@ -305,14 +307,14 @@ body {
   line-height: 1.2;
   text-align: center;
   text-decoration: none;
-  box-shadow: 0 3px 0 rgb(30 11 69 / 0.25);
+  box-shadow: 0 6px 12px -2px rgb(30 11 69 / 0.25);
   transition:
     transform 0.18s ease,
     box-shadow 0.18s ease;
 }
 .k-btn:hover {
   transform: translateY(-2px) rotate(-0.6deg);
-  box-shadow: 0 5px 0 rgb(30 11 69 / 0.25);
+  box-shadow: 0 8px 20px -2px rgb(30 11 69 / 0.25);
 }
 .k-btn--rose {
   background: #d41f4a;
@@ -540,7 +542,7 @@ body {
   height: 26px;
   background: var(--c-rose);
   rotate: -3deg;
-  box-shadow: 0 3px 0 rgb(30 11 69 / 0.2);
+  box-shadow: 0 6px 12px -2px rgb(30 11 69 / 0.2);
 }
 .k-lead blockquote p {
   font-family: var(--display);
@@ -587,7 +589,7 @@ body {
   background: var(--c-cream);
   color: #1e0b45;
   padding: clamp(24px, 3vw, 48px);
-  box-shadow: 0 4px 0 rgb(30 11 69 / 0.14);
+  box-shadow: 0 7px 16px -2px rgb(30 11 69 / 0.14);
   --fg: #1e0b45;
   --muted: #54487a;
 }
@@ -707,7 +709,7 @@ body {
   background: var(--c-cream);
   color: #1e0b45;
   padding: 1.4rem 1.5rem 1.6rem;
-  box-shadow: 0 4px 0 rgb(30 11 69 / 0.22);
+  box-shadow: 0 7px 16px -2px rgb(30 11 69 / 0.22);
 }
 .k-scrap h3 {
   font-family: var(--display);
@@ -799,7 +801,12 @@ body {
   font-family: var(--display);
   font-size: 2.6rem;
   line-height: 1;
-  color: var(--c-rose);
+  color: #b5143b;
+}
+@media (prefers-color-scheme: dark) {
+  .k-steps__n {
+    color: #ff7b98;
+  }
 }
 .k-steps h3 {
   font-family: var(--display);
@@ -845,7 +852,7 @@ body {
   aspect-ratio: 1;
   object-fit: cover;
   rotate: -1.5deg;
-  box-shadow: 0 4px 0 rgb(30 11 69 / 0.25);
+  box-shadow: 0 7px 16px -2px rgb(30 11 69 / 0.25);
 }
 .k-stats {
   display: grid;
@@ -859,19 +866,16 @@ body {
   background: var(--c-cream);
   color: #1e0b45;
   padding: 0.6rem 1.25rem;
-  box-shadow: 0 3px 0 rgb(30 11 69 / 0.25);
+  box-shadow: 0 6px 12px -2px rgb(30 11 69 / 0.25);
 }
 .k-stat--0 {
-  width: 100%;
   rotate: -1deg;
 }
 .k-stat--1 {
-  width: 88%;
-  rotate: 0.6deg;
+  rotate: 0.8deg;
 }
 .k-stat--2 {
-  width: 76%;
-  rotate: -0.4deg;
+  rotate: -0.5deg;
 }
 .k-stat dd {
   order: -1;
@@ -948,7 +952,7 @@ body {
   background: var(--c-cream);
   color: #1e0b45;
   padding: clamp(32px, 5vw, 88px);
-  box-shadow: 0 5px 0 rgb(30 11 69 / 0.25);
+  box-shadow: 0 8px 20px -2px rgb(30 11 69 / 0.25);
   rotate: -0.8deg;
   --muted: #54487a;
 }
@@ -1044,7 +1048,7 @@ body {
   font-size: 1rem;
   line-height: 1.1;
   text-align: center;
-  box-shadow: 0 4px 0 rgb(30 11 69 / 0.3);
+  box-shadow: 0 7px 16px -2px rgb(30 11 69 / 0.3);
   rotate: -10deg;
   opacity: 0;
   scale: 0.6;
@@ -1061,10 +1065,6 @@ body {
 }
 .k-sticker:hover {
   rotate: 0deg;
-}
-.k-sticker:focus-visible {
-  outline: 3px solid #1e0b45;
-  outline-offset: 3px;
 }
 @media (max-width: 699px) {
   .k-sticker {

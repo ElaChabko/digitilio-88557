@@ -125,8 +125,10 @@ button {
   color: inherit;
 }
 .b1 :focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 3px;
+  /* dwutonowy pierścień: ciemny obrys + jasna obwódka – ≥3:1 na każdej płaszczyźnie, w obu schematach */
+  outline: 3px solid var(--focus, #241a3d);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #ffffff;
   border-radius: 4px;
 }
 .b1 h1,
@@ -684,7 +686,22 @@ button {
 
 /* ---------- case study ---------- */
 .b1-case {
-  border-top: 1px solid var(--hair);
+  /* pełna płaszczyzna ametystu */
+  background: #5b3f9e;
+  color: var(--ink);
+  --ink: #ffffff;
+  --muted: #ebe4fb;
+  --hair: rgb(255 255 255 / 0.3);
+  --lilac: #cdbcf6;
+  --amethyst: #efe8ff;
+  --series-a: #ffffff;
+  --series-b: #cdbcf6;
+  --focus: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  .b1-case {
+    background: #3d2a78;
+  }
 }
 .b1-case__head {
   max-width: 50rem;
@@ -1007,38 +1024,6 @@ button {
 .b1-about__copy strong {
   color: var(--ink);
 }
-.b1-stats {
-  margin-top: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
-  padding-block: 2rem;
-  border-top: 1px solid var(--hair);
-  border-bottom: 1px solid var(--hair);
-  font-family: var(--serif);
-  font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.7rem);
-  line-height: 1.25;
-  font-weight: 300;
-}
-.b1-stats > div {
-  display: block;
-}
-.b1-stats dd {
-  display: inline;
-}
-.b1-stats__value {
-  font-weight: 400;
-  color: var(--amethyst);
-  letter-spacing: -0.02em;
-}
-.b1-stats__label {
-  font-style: italic;
-}
-.b1-stats__hint {
-  display: inline-block;
-  margin-left: 0.6rem;
-  font-family: var(--sans);
-  font-size: 0.95rem;
-  color: var(--muted);
-  vertical-align: 0.35em;
-}
 .b1-about__close {
   margin-top: clamp(3rem, 2rem + 3vw, 5rem);
   display: grid;
@@ -1058,11 +1043,6 @@ button {
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
     gap: 5rem;
     align-items: center;
-  }
-  .b1-stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 3.5rem;
   }
   .b1-about__close {
     grid-template-columns: minmax(0, 1fr) auto;
@@ -1182,7 +1162,19 @@ button {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: var(--band);
+  /* głęboki fiolet zamiast lawendy */
+  background: #3a2577;
+  color: var(--ink);
+  --ink: #f6f2ff;
+  --muted: #ddd3f5;
+  --amethyst: #e6dcfa;
+  --amethyst-hover: #ffffff;
+  --btn-ink: #241a3d;
+  --lilac: #7a5cc9;
+  --focus: #e6dcfa;
+  --frost: rgb(255 255 255 / 0.08);
+  --frost-edge: rgb(255 255 255 / 0.2);
+  --frost-shadow: 0 30px 70px -30px rgb(10 4 30 / 0.6);
   padding-block: clamp(5rem, 3rem + 7vw, 10rem);
 }
 .b1-contact::before,
@@ -1375,5 +1367,80 @@ button {
   }
   .b1-timeline__line--h {
     display: block;
+  }
+}
+
+/* ---------- liczby Eli: własne pasmo zaraz po case study ---------- */
+.b1-statsband {
+  background: var(--lilac);
+  color: var(--ink);
+  padding-block: clamp(4rem, 2.5rem + 5vw, 7.5rem);
+}
+.b1-statsband__title {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.2rem, 1rem + 0.6vw, 1.6rem);
+  line-height: 1.3;
+}
+.b1-statsband__list {
+  margin-top: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  display: grid;
+  border-top: 1px solid rgb(36 26 61 / 0.3);
+}
+.b1-statsband__list > div {
+  display: grid;
+  gap: 0.4rem;
+  padding-block: 1.5rem;
+  border-bottom: 1px solid rgb(36 26 61 / 0.3);
+}
+.b1-statsband__list dt {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+}
+.b1-statsband__value {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(4.5rem, 3rem + 6vw, 9.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  font-variant-numeric: lining-nums;
+  font-variation-settings: "opsz" 72;
+}
+.b1-statsband__label {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2.2rem);
+  line-height: 1.1;
+}
+.b1-statsband__list dd {
+  font-size: 1rem;
+  color: var(--ink);
+}
+@media (min-width: 960px) {
+  .b1-statsband__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 0;
+  }
+  .b1-statsband__list > div {
+    padding: 0.5rem 2.5rem 0.5rem 0;
+    border-bottom: 0;
+  }
+  .b1-statsband__list > div + div {
+    padding-left: 2.5rem;
+    border-left: 1px solid rgb(36 26 61 / 0.3);
+  }
+  .b1-statsband__list dt {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  .b1-statsband__list,
+  .b1-statsband__list > div,
+  .b1-statsband__list > div + div {
+    border-color: rgb(239 233 252 / 0.25);
   }
 }

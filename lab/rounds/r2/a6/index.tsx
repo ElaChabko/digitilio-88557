@@ -167,7 +167,7 @@ function References() {
             </a>
           </figure>
           {rest.map((r) => (
-            <figure key={r.id} className="ref glass">
+            <figure key={r.id} className="ref ref--plain">
               <blockquote>
                 <p>„{r.quote}”</p>
               </blockquote>
@@ -212,15 +212,6 @@ function About() {
               height={photos.about.height}
               loading="lazy"
             />
-            <ul className="stats glass" aria-label="Ela Chabko w liczbach">
-              {stats.map((s) => (
-                <li key={s.value}>
-                  <span className="stats__v">{s.value}</span>
-                  <span className="stats__l">{s.label}</span>
-                  <span className="stats__h">{s.hint}</span>
-                </li>
-              ))}
-            </ul>
           </div>
           <div className="about__text">
             <p className="kicker">{about.eyebrow}</p>
@@ -236,6 +227,15 @@ function About() {
             <p className="about__third">{third}</p>
           </div>
         </div>
+        <ul className="statrow" aria-label="Ela Chabko w liczbach">
+          {stats.map((s) => (
+            <li key={s.value}>
+              <span className="statrow__v">{s.value}</span>
+              <span className="statrow__l">{s.label}</span>
+              <span className="statrow__h">{s.hint}</span>
+            </li>
+          ))}
+        </ul>
         <blockquote className="about__statement">
           <p>{about.statement}</p>
         </blockquote>
@@ -280,7 +280,7 @@ function CaseStudy() {
         </div>
 
         {fb && ig && (
-          <figure className="case__chart glass glass--dark">
+          <figure className="case__chart case__chart--plain">
             <svg viewBox="0 0 540 310" role="img" aria-labelledby="a6-chart-t">
               <title id="a6-chart-t">
                 Obserwujący: Facebook od {fb.from} do {fb.to}, Instagram od {ig.from} do {ig.to}, {fb.period}
@@ -389,13 +389,12 @@ function Services() {
       <span className="blob blob--services" aria-hidden="true" />
       <div className="wrap services__in">
         <div className="services__head">
-          <p className="kicker">{services.eyebrow}</p>
           <h2 id="services-title" className="h2">
             {services.title}
           </h2>
           <p className="lede">{services.lede}</p>
         </div>
-        <div className="services__list glass">
+        <div className="services__list pane">
           {services.items.map((s, i) => {
             const [when, ...what] = s.description.split(". ");
             return (
@@ -427,7 +426,6 @@ function Process() {
     <section className="sec process" id="jak-pracuje" aria-labelledby="process-title">
       <div className="wrap">
         <div className="process__head">
-          <p className="kicker">{process.eyebrow}</p>
           <h2 id="process-title" className="h2">
             {process.title}
           </h2>
@@ -460,7 +458,6 @@ function ForWhom() {
       <span className="blob blob--who" aria-hidden="true" />
       <div className="wrap">
         <div className="who__head">
-          <p className="kicker">{forWhom.eyebrow}</p>
           <h2 id="who-title" className="h2">
             {forWhom.title}
           </h2>
@@ -474,7 +471,7 @@ function ForWhom() {
               </li>
             ))}
           </ul>
-          <div className="gains glass">
+          <div className="gains pane pane--warm">
             <h3 className="gains__title">{benefits.title}</h3>
             <ul>
               {benefits.items.map((b) => (

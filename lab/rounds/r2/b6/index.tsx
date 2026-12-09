@@ -22,7 +22,6 @@ import {
   useReducedMotion,
   useScroll,
   useTransform,
-  type MotionValue,
 } from "framer-motion";
 import {
   brand,
@@ -380,50 +379,6 @@ function CaseStudy() {
 /* Problem – rozsypane kształty porządkują się przy przewijaniu        */
 /* ------------------------------------------------------------------ */
 
-const SHAPES = [
-  { from: [40, 60], to: [70, 70], r: 26 },
-  { from: [210, 30], to: [150, 70], r: 14 },
-  { from: [300, 150], to: [220, 70], r: 20 },
-  { from: [120, 170], to: [290, 70], r: 10 },
-  { from: [60, 250], to: [70, 170], r: 16 },
-  { from: [250, 260], to: [150, 170], r: 24 },
-  { from: [170, 110], to: [220, 170], r: 12 },
-  { from: [320, 40], to: [290, 170], r: 18 },
-  { from: [20, 160], to: [70, 260], r: 12 },
-  { from: [190, 300], to: [150, 260], r: 20 },
-  { from: [280, 210], to: [220, 260], r: 15 },
-  { from: [100, 40], to: [290, 260], r: 22 },
-];
-
-function Shape({ p, s, i }: { p: MotionValue<number>; s: (typeof SHAPES)[number]; i: number }) {
-  const cx = useTransform(p, [0, 1], [s.from[0], s.to[0]]);
-  const cy = useTransform(p, [0, 1], [s.from[1], s.to[1]]);
-  const r = useTransform(p, [0, 1], [s.r, 28]);
-  return <motion.circle cx={cx} cy={cy} r={r} className={`b6-shape b6-shape--${i % 3}`} />;
-}
-
-function ProblemArt() {
-  const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center 45%"] });
-  const p = useTransform(scrollYProgress, [0, 1], reduce ? [1, 1] : [0, 1]);
-  return (
-    <div className="b6-problem__art" ref={ref} aria-hidden="true">
-      <svg viewBox="0 0 360 330">
-        <defs>
-          <radialGradient id="b6-shape-g" cx="35%" cy="30%" r="80%">
-            <stop offset="0" stopColor="var(--heather)" />
-            <stop offset="1" stopColor="var(--glow)" />
-          </radialGradient>
-        </defs>
-        {SHAPES.map((s, i) => (
-          <Shape key={i} p={p} s={s} i={i} />
-        ))}
-      </svg>
-    </div>
-  );
-}
-
 function Problem() {
   return (
     <section className="b6-problem" aria-labelledby="b6-problem-title">
@@ -432,7 +387,6 @@ function Problem() {
           <p className="b6-label">{problem.eyebrow}</p>
           <h2 id="b6-problem-title">{problem.title}</h2>
           <p className="b6-lede">{problem.lede}</p>
-          <ProblemArt />
         </div>
         <ul className="b6-problem__list">
           {problem.items.map((item) => (
@@ -460,14 +414,15 @@ function Services() {
           <h2 id="b6-services-title">{services.title}</h2>
           <p className="b6-lede">{hero.lede}</p>
         </div>
-        <div className="b6-services__panel">
+        <ol className="b6-services__rows">
           {services.items.map((s) => (
-            <article key={s.number} className="b6-service">
+            <li key={s.number} className="b6-service">
+              <span className="b6-service__num" aria-hidden="true">{s.number}</span>
               <h3>{s.title}</h3>
               <p>{s.description}</p>
-            </article>
+            </li>
           ))}
-        </div>
+        </ol>
         <p className="b6-services__closing">
           <span>{services.lede}</span> {services.closing}
         </p>
@@ -567,7 +522,6 @@ function About() {
           <img src={photos.about.src} alt={photos.about.alt} width={photos.about.width} height={photos.about.height} loading="lazy" />
         </motion.figure>
         <div className="b6-about__copy">
-          <p className="b6-label">{about.eyebrow}</p>
           <h2 id="b6-about-title">{about.title}</h2>
           <p className="b6-about__p">
             {firstRest !== null ? (
@@ -618,7 +572,6 @@ function ForWhom() {
     <section className="b6-forwhom" aria-labelledby="b6-forwhom-title">
       <div className="b6-wrap">
         <div className="b6-forwhom__head">
-          <p className="b6-label">{forWhom.eyebrow}</p>
           <h2 id="b6-forwhom-title">{forWhom.title}</h2>
           <p className="b6-lede">{forWhom.lede}</p>
         </div>
@@ -645,7 +598,6 @@ function Benefits() {
     <section className="b6-benefits" aria-labelledby="b6-benefits-title">
       <div className="b6-wrap b6-benefits__grid">
         <div className="b6-benefits__head">
-          <p className="b6-label">{benefits.eyebrow}</p>
           <h2 id="b6-benefits-title">{benefits.title}</h2>
           <p className="b6-lede">{benefits.lede}</p>
         </div>
@@ -675,7 +627,6 @@ function Contact({ sectionRef }: { sectionRef: RefObject<HTMLElement> }) {
       <div className="b6-contact__glow" aria-hidden="true" />
       <div className="b6-wrap b6-contact__grid">
         <div className="b6-contact__copy">
-          <p className="b6-label b6-label--on-dark">{contact.eyebrow}</p>
           <h2 id="b6-contact-title">{contact.title}</h2>
           <p className="b6-contact__lede">{contact.lede}</p>
           <div className="b6-contact__cta">

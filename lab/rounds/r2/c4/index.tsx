@@ -221,7 +221,6 @@ export default function MapaJasna() {
         <section className="services" id="uslugi" aria-labelledby="c4-services">
           <div className="wrap">
             <div className="head head--wide">
-              <p className="label">{services.eyebrow}</p>
               <h2 id="c4-services" className="h2">
                 {services.title}
               </h2>
@@ -273,7 +272,6 @@ export default function MapaJasna() {
               <img src={photos.desk.src} alt={photos.desk.alt} width={832} height={1248} loading="lazy" />
             </figure>
             <div className="about-copy">
-              <p className="label">{about.eyebrow}</p>
               <h2 id="c4-about" className="h2">
                 {about.title}
               </h2>
@@ -306,7 +304,6 @@ export default function MapaJasna() {
         <section className="who" aria-labelledby="c4-who">
           <div className="wrap">
             <div className="head head--wide">
-              <p className="label">{forWhom.eyebrow}</p>
               <h2 id="c4-who" className="h2">
                 {forWhom.title}
               </h2>

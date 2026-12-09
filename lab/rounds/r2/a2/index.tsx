@@ -120,7 +120,10 @@ function useFloatingCta() {
     const watched = Array.from(document.querySelectorAll(".a2 [data-cta-stop]"));
     const seen = new Map<Element, boolean>();
     const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => seen.set(e.target, e.isIntersecting));
+      // przycisk w hero blokuje pływający przycisk, dopóki jest widoczny albo jeszcze poniżej ekranu
+      entries.forEach((e) =>
+        seen.set(e.target, e.isIntersecting || (e.target.hasAttribute("data-cta-hero") && e.boundingClientRect.top > 0)),
+      );
       setShow(![...seen.values()].some(Boolean));
     });
     watched.forEach((el) => io.observe(el));
@@ -172,58 +175,68 @@ function Cover() {
   const fbGrowth = caseStudy.results[0];
   return (
     <section className="cover" id="top" aria-labelledby="a2-title">
-      <div className="cover__in">
-        <div className="cover__strap">
+      <div className="galley">
+        <div className="galley__slug" aria-hidden="true">
+          <span className="folio__n">1</span>
           <span>{brand.person}</span>
-          <span>{brand.role}</span>
+          <span className="galley__role">{brand.role}</span>
         </div>
-        <p className="cover__mast" aria-hidden="true">
-          {brand.name}
-        </p>
-        <img className="cover__ela" src={photos.portrait.src} alt={photos.portrait.alt} width={photos.portrait.width} height={photos.portrait.height} />
-        <div className="cover__main">
-          <h1 id="a2-title" className="cover__title">
-            <span className="cover__lead">{hero.titleLead}</span>{" "}
-            {at >= 0 ? (
-              <span>
-                {accent.slice(0, at)}
-                <span className="ringed">
-                  {phrase}
-                  <Ring />
+        <div className="galley__body">
+          <div className="cover__main">
+            <h1 id="a2-title" className="cover__title">
+              <span className="cover__lead">{hero.titleLead}</span>{" "}
+              {at >= 0 ? (
+                <span>
+                  {accent.slice(0, at)}
+                  <span className="ringed">
+                    {phrase}
+                    <Ring />
+                  </span>
+                  {accent.slice(at + phrase.length)}
                 </span>
-                {accent.slice(at + phrase.length)}
-              </span>
-            ) : (
-              <span>{accent}</span>
-            )}
-          </h1>
-          <div className="cover__act" data-cta-stop>
-            <ArrowDown className="cover__arrow" />
-            <button className="btn btn--gold" onClick={openContact}>
-              {hero.cta}
-            </button>
-            <p className="cover__note hand">{hero.note}</p>
+              ) : (
+                <span>{accent}</span>
+              )}
+            </h1>
+            <div className="cover__act" data-cta-stop data-cta-hero>
+              <ArrowDown className="cover__arrow" />
+              <button className="btn btn--ink" onClick={openContact}>
+                {hero.cta}
+              </button>
+              <p className="cover__note hand">{hero.note}</p>
+            </div>
           </div>
+          <ul className="galley__margin" aria-label="Na marginesie">
+            <li>
+              <Tick />
+              <a className="hand" href="#case">
+                {fbGrowth.value} {fbGrowth.label}
+              </a>
+            </li>
+            <li>
+              <Tick />
+              <a className="hand" href="#referencje">
+                Referencje: {references.map((r) => r.company).join(", ")}
+              </a>
+            </li>
+            <li>
+              <Tick />
+              <a className="hand" href="#o-mnie">
+                {stats[0].value} {stats[0].label}, {stats[1].value} {stats[1].label}, {stats[2].value} {stats[2].label}
+              </a>
+            </li>
+          </ul>
         </div>
-        <ul className="cover__lines" aria-label="W tym wydaniu">
-          <li>
-            <a href="#case">
-              <strong>{fbGrowth.value}</strong> {fbGrowth.label}
-            </a>
-          </li>
-          <li>
-            <a href="#referencje">
-              <strong>Referencje</strong> {references.map((r) => r.company).join(", ")}
-            </a>
-          </li>
-          <li>
-            <a href="#o-mnie">
-              <strong>{stats[0].value}</strong> {stats[0].label}, {stats[0].hint}
-            </a>
-          </li>
-        </ul>
       </div>
     </section>
+  );
+}
+
+function Tick() {
+  return (
+    <svg className="pen pen-tick" viewBox="0 0 40 28" aria-hidden="true" data-draw>
+      <path d="M3 14 C 7 17, 10 21, 13 25 C 18 15, 25 7, 37 2" pathLength={1} />
+    </svg>
   );
 }
 
@@ -404,7 +417,7 @@ function Problem() {
 
 function Services() {
   return (
-    <Page id="uslugi" n={6} label={services.eyebrow} tone="white" labelledBy="a2-services-title">
+    <Page id="uslugi" n={6} label="Usługi" tone="white" labelledBy="a2-services-title">
       <div className="split">
         <h2 id="a2-services-title" className="h2">
           {services.title}
@@ -426,7 +439,7 @@ function Services() {
 
 function Process() {
   return (
-    <Page id="jak-pracuje" n={7} label={process.eyebrow} labelledBy="a2-process-title">
+    <Page id="jak-pracuje" n={7} label="Jak pracuję" labelledBy="a2-process-title">
       <div className="split">
         <h2 id="a2-process-title" className="h2">
           {process.title}

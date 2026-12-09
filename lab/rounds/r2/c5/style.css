@@ -97,8 +97,10 @@ body {
   margin-inline: auto;
 }
 .c5s :focus-visible {
-  outline: 3px dashed var(--red);
-  outline-offset: 4px;
+  /* Dwukolorowy pierścień: biały + atrament – widoczny na każdej płaszczyźnie. */
+  outline: 3px solid #2b2150;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px #fff;
 }
 .c5s a {
   color: inherit;

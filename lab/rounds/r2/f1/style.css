@@ -140,8 +140,10 @@ body {
   top: 12px;
 }
 .w :focus-visible {
-  outline: 3px solid var(--focus);
+  /* dwukolorowy pierścień: ciemny obrys + jasna obwódka – ≥3:1 na każdym tle */
+  outline: 3px solid #160830;
   outline-offset: 3px;
+  box-shadow: 0 0 0 3px #ffffff;
 }
 h1,
 h2,
@@ -435,7 +437,7 @@ dd {
 }
 @media (min-width: 1100px) {
   .w-mast {
-    font-size: clamp(9rem, 17.5vw, 30rem);
+    font-size: clamp(8rem, min(17.5vw, 22vh), 26rem);
   }
   .w-hero__portrait {
     right: auto;
@@ -444,8 +446,21 @@ dd {
     height: 96%;
   }
   .w-hero__title {
-    font-size: clamp(4.5rem, 5.6vw, 9.5rem);
-    max-width: 9.2em;
+    font-size: clamp(2.5rem, min(5.6vw, 9vh), 6rem);
+    max-width: 10.5em;
+  }
+}
+/* od 1920: tekst zostaje w kolumnie po lewej, portret i winiety cover lines przesunięte w prawo */
+@media (min-width: 1920px) {
+  .w-hero__portrait {
+    left: 62%;
+  }
+  .w-hero__title {
+    font-size: clamp(4.5rem, 3.6vw, 6rem);
+    max-width: 6.8em;
+  }
+  .w-hero .w-coverlines {
+    right: var(--pad);
   }
 }
 

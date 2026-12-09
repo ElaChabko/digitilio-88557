@@ -140,19 +140,28 @@ export function DotField({
         transition={t}
       />
       {/* Podpisy rzędów (tylko z treści kroku „Ustalamy priorytety”) */}
-      {rowLabels.map((text, r) => (
-        <motion.text
-          key={text}
-          x={58}
-          y={ROW_Y[r] - 22}
-          className={`d6-dots__label d6-dots__label--${r}`}
-          initial={false}
-          animate={{ opacity: state === 5 ? 1 : 0 }}
-          transition={t}
-        >
-          {text}
-        </motion.text>
-      ))}
+      {rowLabels.map((text, r) =>
+        animate ? (
+          <motion.text
+            key={text}
+            x={58}
+            y={ROW_Y[r] - 22}
+            className={`d6-dots__label d6-dots__label--${r}`}
+            initial={false}
+            animate={{ opacity: state === 5 ? 1 : 0 }}
+            transition={t}
+          >
+            {text}
+          </motion.text>
+        ) : (
+          /* Wersja statyczna (ograniczony ruch, telefon): stan końcowy bez animacji. */
+          state === 5 && (
+            <text key={text} x={58} y={ROW_Y[r] - 22} className={`d6-dots__label d6-dots__label--${r}`}>
+              {text}
+            </text>
+          )
+        ),
+      )}
       {Array.from({ length: N }, (_, i) => {
         const p = place(i, state);
         return (

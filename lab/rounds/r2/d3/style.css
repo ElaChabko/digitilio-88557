@@ -325,10 +325,19 @@ body {
 .d3-hero__cta { margin-top: 2.25rem; display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.25rem; }
 .d3-hero__note { margin: 0; font-size: .9375rem; color: var(--d3-muted); }
 .d3-hero__lede { margin-top: 3rem; margin-bottom: 0; max-width: 46rem; font-size: 1.125rem; color: var(--d3-muted); }
-@media (min-width: 900px) {
-  .d3-hero { padding: 5rem 0 5rem; }
-  .d3-hero__grid { grid-template-columns: 1.45fr 0.75fr; gap: 4rem; }
+@media (min-width: 1000px) {
+  .d3-hero { padding: 4.5rem 0 4.5rem; }
+  .d3-hero__grid { grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: clamp(2.5rem, 4vw, 5rem); }
+  .d3-hero__title { font-size: clamp(2.6rem, 1.2rem + 3.2vw, 5rem); }
 }
+/* Plansza z wynikiem w hero */
+.d3-board.d3-board--hero { padding: clamp(1.25rem, 3vw, 2.25rem); box-shadow: var(--d3-shadow); min-width: 0; }
+.d3-board--hero .d3-chart__plot--growth { height: clamp(15rem, 30vw, 22rem); }
+.d3-board--hero .d3-board__notes { padding: 0; margin-top: .75rem; display: grid; gap: .75rem; }
+.d3-board--hero .d3-note--board { font-size: clamp(1.4rem, 1.1rem + .9vw, 1.9rem); line-height: 1.15; max-width: 22ch; }
+.d3-board__fig { margin: 0; }
+.d3-board__link { color: var(--d3-board-ink); font-weight: 600; font-size: .9375rem; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--d3-board-red); }
+.d3-svgpen--trace { stroke-width: 3px; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 
 /* wydruk zdjęcia z taśmą */
 .d3-print {
@@ -602,19 +611,19 @@ body {
 .d3-about { background: var(--d3-plane-2); }
 .d3-about__grid { display: grid; gap: 3.5rem; align-items: start; }
 @media (min-width: 900px) { .d3-about__grid { grid-template-columns: 5fr 7fr; gap: 5rem; } }
-.d3-print--about { transform: rotate(-2deg); width: min(80%, 22rem); padding-bottom: .7rem; }
-@media (min-width: 900px) { .d3-print--about { width: 100%; max-width: 26rem; justify-self: start; margin-top: 1rem; } }
-.d3-print--about img { aspect-ratio: 1; }
+.d3-photo { margin: 0; }
+.d3-photo img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+@media (min-width: 900px) { .d3-photo { max-width: 28rem; margin-top: 1rem; } }
 .d3-about__copy p { max-width: 40rem; margin: 0 0 1rem; }
 .d3-about__copy .d3-h2 { margin-bottom: 1.5rem; }
 .d3-statement { font-size: 1.35rem; font-weight: 600; line-height: 1.4; margin: 2rem 0 2.25rem; }
 .d3-stats { margin: 5rem 0 0; display: grid; gap: 2.5rem; }
 @media (min-width: 768px) { .d3-stats { grid-template-columns: repeat(3, 1fr); gap: 3rem; } }
-.d3-stats > div { display: flex; flex-direction: column; gap: .6rem; }
-.d3-stats dd { margin: 0; font-size: clamp(3.75rem, 2.5rem + 5vw, 6.5rem); font-weight: 800; letter-spacing: -0.045em; line-height: 1; padding-left: .35em; }
-.d3-stats dd .d3-mark path { stroke-width: 3px; }
-.d3-stats dt { font-size: 1.25rem; font-weight: 700; display: flex; flex-direction: column; margin-top: .6rem; }
-.d3-stats dt span { font-size: .9375rem; font-weight: 400; color: var(--d3-muted); }
+.d3-stats > div { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 1rem; }
+.d3-stats dd { grid-column: 1; grid-row: 1; margin: 0; font-size: clamp(3.75rem, 2.5rem + 5vw, 6.5rem); font-weight: 800; letter-spacing: -0.045em; line-height: 1; }
+.d3-stats__note { grid-column: 2; grid-row: 1; position: relative; padding-left: 1.6rem; }
+.d3-stats__bracket { left: 0; top: 50%; width: 1.1rem; height: 4.2rem; transform: translateY(-50%) scaleX(-1); }
+.d3-stats__note .d3-note { margin: 0; font-size: clamp(1.4rem, 1.2rem + .5vw, 1.75rem); line-height: 1.1; transform: rotate(-2deg); display: block; }
 
 /* ------------------------------------------------------------------ */
 /* Dla kogo + co zyskujesz                                              */
@@ -712,3 +721,10 @@ body {
   .d3-footer { padding-bottom: 7.5rem; }
 }
 @media (prefers-reduced-motion: reduce) { .d3-float { transition: opacity .2s; transform: none; } }
+
+/* Fokus: jasny pierścień na ciemnych i fioletowych polach (≥3:1). */
+.d3 .d3-board :focus-visible,
+.d3 .d3-contact :focus-visible,
+.d3 .d3-footer :focus-visible { outline-color: var(--d3-board-violet); }
+.d3 .d3-contact :focus-visible { outline-color: #ffffff; }
+.d3 .d3-board .d3-switch:focus-visible { outline-color: var(--d3-board-violet); }

@@ -132,8 +132,10 @@ body {
   top: 12px;
 }
 .t :focus-visible {
-  outline: 3px solid var(--uv);
+  /* dwukolorowy pierścień: ciemny obrys + jasna obwódka – ≥3:1 na każdym tle */
+  outline: 3px solid #160830;
   outline-offset: 3px;
+  box-shadow: 0 0 0 3px #ffffff;
 }
 
 /* ---------- Typografia ---------- */
@@ -317,18 +319,17 @@ body {
   }
 }
 
-/* ---------- Okładka ---------- */
+/* ---------- Okładka: statyczny plakat na paśmie ultrafioletu ---------- */
 .t-hero {
-  --s: 0;
   position: relative;
   min-height: calc(100svh - 64px);
   display: flex;
   align-items: center;
   padding-block: clamp(24px, 4vh, 64px);
   overflow: hidden;
-  background:
-    linear-gradient(180deg, transparent 55%, var(--paper-2) 100%),
-    var(--paper);
+  background: var(--uv);
+  color: #fff;
+  --muted: #ddd2ff;
 }
 .t-hero__title {
   font-family: var(--display);
@@ -339,29 +340,30 @@ body {
 .t-line {
   display: block;
   white-space: nowrap;
-  animation: t-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-@keyframes t-in {
-  from {
-    opacity: 0;
-    transform: translateX(-8%);
-  }
 }
 .t-less .t-line {
-  font-weight: calc(650 - 500 * var(--s));
-  font-stretch: calc(84% - 22% * var(--s));
-  opacity: calc(1 - 0.55 * var(--s));
+  font-weight: 300;
+  font-stretch: 72%;
+  color: #e6dcff;
 }
 .t-more .t-line {
-  font-weight: calc(820 + 80 * var(--s));
+  font-weight: 900;
   font-stretch: 75%;
-  color: var(--more);
+  color: var(--lime);
 }
 .t-less .t-line:nth-child(2) {
   padding-left: 0.6em;
 }
 .t-more .t-line:nth-child(2) {
   padding-left: 1.2em;
+}
+.t-hero .t-btn--ink {
+  background: var(--lime);
+  color: var(--lime-ink);
+}
+.t-hero .t-btn--ink:hover {
+  background: #dcff6a;
+  color: var(--lime-ink);
 }
 .t-hero__cta {
   display: flex;
@@ -384,10 +386,10 @@ body {
     font-size: min(9vw, 13.4vh);
   }
   .t-less .t-line {
-    font-stretch: calc(100% - 38% * var(--s));
+    font-stretch: 82%;
   }
   .t-more .t-line {
-    font-stretch: calc(88% + 37% * var(--s));
+    font-stretch: 100%;
   }
   .t-less .t-line:nth-child(2) {
     padding-left: 1.4em;
@@ -402,10 +404,29 @@ body {
   padding-bottom: var(--section);
 }
 .t-marquee {
-  background: var(--uv);
-  color: var(--uv-ink);
+  position: relative;
+  background: var(--lime);
+  color: var(--lime-ink);
   overflow: hidden;
   padding-block: 1rem;
+}
+.t-marquee__toggle {
+  position: absolute;
+  z-index: 1;
+  right: var(--pad);
+  top: 50%;
+  translate: 0 -50%;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  background: var(--lime-ink);
+  color: var(--lime);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.t-marquee:hover .t-marquee__track,
+.t-marquee:focus-within .t-marquee__track,
+.t-marquee.is-paused .t-marquee__track {
+  animation-play-state: paused;
 }
 .t-marquee__track {
   display: flex;
@@ -430,7 +451,7 @@ body {
   width: 0.4em;
   height: 0.4em;
   margin-left: 1.2em;
-  background: var(--lime);
+  background: var(--uv);
   vertical-align: 0.15em;
 }
 @keyframes t-marquee {
@@ -501,6 +522,7 @@ body {
 
 /* ---------- Case study ---------- */
 .t-case {
+  --s: 1;
   background: var(--lime);
   color: var(--lime-ink);
   padding-block: var(--section);
@@ -531,9 +553,11 @@ body {
   letter-spacing: -0.03em;
   font-size: clamp(4rem, 15vw, 15rem);
 }
-.t-growth__from {
-  font-weight: 200;
-  font-stretch: 62%;
+.t-growth__from,
+.t-growth__to {
+  /* szerokość i grubość rosną do wartości proporcjonalnej do liczby (--w), gdy sekcja wjeżdża */
+  font-stretch: calc(62% + (var(--w, 62) - 62) * 1% * var(--s));
+  font-weight: calc(250 + (var(--w, 62) - 62) * 10 * var(--s));
 }
 .t-growth__arrow {
   font-weight: 300;
@@ -541,8 +565,6 @@ body {
   font-size: 0.6em;
 }
 .t-growth__to {
-  font-weight: 900;
-  font-stretch: 112%;
   font-variant-numeric: tabular-nums;
 }
 .t-case__foot {
@@ -796,8 +818,8 @@ body {
 .t-stats dd {
   order: -1;
   font-family: var(--display);
-  font-weight: 900;
-  font-stretch: calc(62% + 63% * var(--s));
+  font-weight: calc(300 + (var(--w, 62) - 62) * 9.5 * var(--s));
+  font-stretch: calc(62% + (var(--w, 62) - 62) * 1% * var(--s));
   font-size: clamp(6rem, 28vw, 18rem);
   line-height: 0.85;
   letter-spacing: -0.04em;
@@ -824,6 +846,12 @@ body {
   .t-stats dd {
     font-size: clamp(6rem, 10.5vw, 18rem);
   }
+}
+
+.t-scale-note {
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--muted);
 }
 
 /* ---------- O mnie ---------- */
@@ -964,9 +992,6 @@ body {
 .t-contact .t-note {
   margin-top: 1rem;
 }
-.t-contact :focus-visible {
-  outline-color: var(--lime);
-}
 
 /* ---------- Stopka ---------- */
 .t-footer {
@@ -982,9 +1007,6 @@ body {
 .t-footer a {
   text-underline-offset: 4px;
   text-decoration-color: rgb(239 233 255 / 0.45);
-}
-.t-footer :focus-visible {
-  outline-color: var(--lime);
 }
 .t-footer__logo {
   border-radius: 50%;

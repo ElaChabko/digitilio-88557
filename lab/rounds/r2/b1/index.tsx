@@ -318,6 +318,29 @@ function CaseStudy() {
   );
 }
 
+function Stats() {
+  return (
+    <section className="b1-statsband" aria-labelledby="b1-stats-title">
+      <div className="b1-wrap">
+        <h2 id="b1-stats-title" className="b1-statsband__title">
+          {brand.person}, {brand.role}
+        </h2>
+        <dl className="b1-statsband__list">
+          {stats.map((s) => (
+            <div key={s.label}>
+              <dt>
+                <span className="b1-statsband__value">{s.value}</span>
+                <span className="b1-statsband__label">{s.label}</span>
+              </dt>
+              <dd>{s.hint}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
+
 function Services() {
   const [open, setOpen] = useState(0);
   return (
@@ -426,7 +449,6 @@ function About() {
             />
           </figure>
           <div className="b1-about__copy">
-            <p className="b1-kicker">{about.eyebrow}</p>
             <h2 id="b1-about">{about.title}</h2>
             <p>
               {at >= 0 ? (
@@ -444,18 +466,6 @@ function About() {
             ))}
           </div>
         </div>
-        <dl className="b1-stats" aria-label="Doświadczenie w liczbach">
-          {stats.map((s) => (
-            <div key={s.label}>
-              <dt className="b1-sr">{s.label}</dt>
-              <dd>
-                <span className="b1-stats__value">{s.value}</span>{" "}
-                <span className="b1-stats__label">{s.label}</span>
-                <span className="b1-stats__hint">{s.hint}</span>
-              </dd>
-            </div>
-          ))}
-        </dl>
         <div className="b1-about__close">
           <blockquote className="b1-about__statement">
             <p>{about.statement}</p>
@@ -474,7 +484,6 @@ function ForWhom() {
     <section className="b1-section b1-plane b1-forwhom" aria-labelledby="b1-forwhom">
       <div className="b1-wrap">
         <header className="b1-head b1-head--wide">
-          <p className="b1-kicker">{forWhom.eyebrow}</p>
           <h2 id="b1-forwhom">{forWhom.title}</h2>
           <p className="b1-lede">{forWhom.lede}</p>
         </header>
@@ -501,7 +510,6 @@ function Benefits() {
     <section className="b1-section b1-benefits" aria-labelledby="b1-benefits">
       <div className="b1-wrap">
         <header className="b1-head b1-head--wide">
-          <p className="b1-kicker">{benefits.eyebrow}</p>
           <h2 id="b1-benefits">{benefits.title}</h2>
           <p className="b1-lede">{benefits.lede}</p>
         </header>
@@ -560,7 +568,6 @@ function Contact({ sectionRef }: { sectionRef: React.RefObject<HTMLElement> }) {
             loading="lazy"
           />
           <div className="b1-contact__copy">
-            <p className="b1-kicker">{contact.eyebrow}</p>
             <h2 id="b1-contact">{contact.title}</h2>
             <p className="b1-lede">{contact.lede}</p>
             <div className="b1-cta">
@@ -677,6 +684,7 @@ export default function PrzejrzystoscAmetyst() {
         <References />
         <Problem />
         <CaseStudy />
+        <Stats />
         <Services />
         <Process />
         <About />

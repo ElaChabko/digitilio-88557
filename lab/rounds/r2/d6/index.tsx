@@ -37,7 +37,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } 
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { afterColon, cs, sentence, useFloatingCta } from "./data";
 import { DotField, type DotState } from "./dots";
-import { CaseStage, caseSteps, type CaseStep } from "./stage";
+import { CaseStage, caseBeats, type CaseStep } from "./stage";
 
 /* ------------------------------------------------------------------ */
 /* Tryb: przypięty (szeroko, z ruchem) albo statyczny                   */
@@ -393,7 +393,7 @@ function StoryCase({ pinned }: { pinned: boolean }) {
       </div>
       <div className="d6-wrap d6-scrolly d6-scrolly--case">
         <ol className="d6-scrolly__steps">
-          {caseSteps.map((step, i) => {
+          {caseBeats.map((step, i) => {
             const t = caseText[step];
             return (
               <li key={step} ref={bind(i)} data-step={i} className={`d6-step ${pinned && i === active ? "is-active" : ""}`}>
@@ -409,19 +409,13 @@ function StoryCase({ pinned }: { pinned: boolean }) {
         </ol>
         {pinned && (
           <div className="d6-scrolly__visual">
-            <CaseStage step={caseSteps[active]} animate />
+            <CaseStage step={caseBeats[active]} animate />
             <StoryProgress target={ref} />
           </div>
         )}
       </div>
       <div className="d6-wrap">
         <div className="d6-case__end">
-          <aside className="d6-note" aria-labelledby="d6-note-title">
-            <h3 id="d6-note-title" className="d6-note__title">
-              {cs.note.eyebrow}
-            </h3>
-            <p>{cs.note.paragraphs[0]}</p>
-          </aside>
           <div className="d6-case__final">
             <p className="d6-case__statement">{cs.finale.statement}</p>
             <div className="d6-actions">
@@ -526,7 +520,6 @@ export default function OdChaosuDoPlanu() {
                 loading="lazy"
               />
               <div className="d6-about__copy">
-                <p className="d6-kicker">{about.eyebrow}</p>
                 <h2 id="d6-about-title" className="d6-h2">
                   {about.title}
                 </h2>
@@ -549,7 +542,6 @@ export default function OdChaosuDoPlanu() {
         <section className="d6-section d6-fit" aria-labelledby="d6-fit-title">
           <div className="d6-wrap">
             <div className="d6-fit__head">
-              <p className="d6-kicker">{forWhom.eyebrow}</p>
               <h2 id="d6-fit-title" className="d6-h2">
                 {forWhom.title}
               </h2>
@@ -584,7 +576,6 @@ export default function OdChaosuDoPlanu() {
         <section className="d6-contact" id="d6-kontakt" aria-labelledby="d6-contact-title">
           <div className="d6-wrap d6-contact__grid">
             <div>
-              <p className="d6-kicker d6-kicker--light">{contact.eyebrow}</p>
               <h2 id="d6-contact-title" className="d6-contact__title">
                 {contact.title}
               </h2>

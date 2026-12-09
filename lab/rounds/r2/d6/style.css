@@ -1073,3 +1073,29 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .d6-float { transition: none; }
 }
+
+/* ------------------------------------------------------------------ */
+/* Runda 2, poprawki: kolor w hero, fokus ≥3:1 na każdym polu          */
+/* ------------------------------------------------------------------ */
+
+:root { --d6-focus: #d63a66; }
+@media (prefers-color-scheme: dark) {
+  :root { --d6-focus: #ff8fac; }
+}
+.d6-stage, .d6-story--case .d6-scrolly__visual, .d6-contact { --d6-focus: #ffffff; }
+
+.d6-hero {
+  background:
+    radial-gradient(55% 65% at 85% 35%, rgb(242 85 127 / 0.28), transparent 70%),
+    radial-gradient(60% 70% at 70% 20%, rgb(91 52 232 / 0.30), transparent 70%),
+    radial-gradient(45% 55% at 5% 95%, rgb(255 190 214 / 0.55), transparent 70%),
+    #e7defe;
+}
+@media (prefers-color-scheme: dark) {
+  .d6-hero {
+    background:
+      radial-gradient(55% 65% at 85% 35%, rgb(242 85 127 / 0.2), transparent 70%),
+      radial-gradient(60% 70% at 70% 20%, rgb(91 52 232 / 0.35), transparent 70%),
+      #1a1036;
+  }
+}

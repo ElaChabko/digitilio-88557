@@ -88,9 +88,10 @@ body {
   margin-inline: auto;
 }
 .c6k :focus-visible {
-  outline: 3px solid var(--lime);
+  /* Dwukolorowy pierścień: biały + atrament – widoczny na każdej płaszczyźnie. */
+  outline: 3px solid #1c1034;
   outline-offset: 3px;
-  box-shadow: 0 0 0 6px #1c1034;
+  box-shadow: 0 0 0 6px #fff;
 }
 .c6k a {
   color: inherit;
@@ -152,24 +153,25 @@ body {
   font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.45rem);
   line-height: 1.25;
 }
+/* Etykiety nad nagłówkami: zwykły tekst, bez tła (najwyżej trzy na stronie). */
 .c6k .kicker {
-  display: inline-block;
   justify-self: start;
-  width: fit-content;
   font-weight: 700;
-  font-size: 1rem;
-  background: var(--lime);
-  color: #1c1034;
-  padding: 0.15rem 0.6rem;
-  margin-bottom: 1.2rem;
-  rotate: -1.5deg;
+  font-size: 1.02rem;
+  color: var(--vio);
+  margin-bottom: 1rem;
+}
+@media (prefers-color-scheme: dark) {
+  .c6k .kicker {
+    color: #c3b2ff;
+  }
 }
 .c6k .kicker--lime {
-  background: var(--lime);
-}
-.c6k .kicker--ink {
-  background: #1c1034;
   color: var(--lime);
+}
+.c6k .kicker--ink,
+.c6k .case .kicker {
+  color: #1c1034;
 }
 .c6k .lede {
   font-size: clamp(1.06rem, 1rem + 0.3vw, 1.3rem);
@@ -427,8 +429,12 @@ body {
   .c6k .hero-grid {
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   }
+  .c6k .hero-copy {
+    position: relative;
+    z-index: 1;
+  }
   .c6k .h1-main {
-    font-size: min(6.6vw, 9.6rem);
+    font-size: min(6.1vw, 7rem);
   }
 }
 @media (max-width: 959px) {
@@ -536,10 +542,6 @@ body {
   padding: var(--sec) 0;
   background: var(--lime);
   color: #1c1034;
-}
-.c6k .case .kicker {
-  background: #1c1034;
-  color: var(--lime);
 }
 .c6k .case-head {
   display: grid;

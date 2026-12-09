@@ -6,7 +6,7 @@
  * Jedna mocna rzecz: nagłówek, który przy przewijaniu dosłownie robi to, co mówi –
  * „przypadkowe działania” chudną i bledną, „dobre decyzje” rosną.
  */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Menu, X } from "lucide-react";
 import {
   about,
@@ -86,44 +86,11 @@ function useScrollVar(ref: React.RefObject<HTMLElement>, mode: "out" | "in") {
   }, [ref, mode]);
 }
 
-/** Licznik: odlicza do wartości, gdy wejdzie w widok. Czytniki dostają od razu pełną liczbę. */
-function Count({ value }: { value: string }) {
-  const target = Number(value.replace(/\s/g, ""));
-  const ref = useRef<HTMLSpanElement>(null);
-  const [shown, setShown] = useState(value);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || reduced() || !Number.isFinite(target)) return;
-    setShown("0");
-    let raf = 0;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (!e.isIntersecting) return;
-        io.disconnect();
-        const t0 = performance.now();
-        const tick = (t: number) => {
-          const k = Math.min(1, (t - t0) / 1400);
-          const eased = 1 - Math.pow(1 - k, 3);
-          setShown(String(Math.round(target * eased)));
-          if (k < 1) raf = requestAnimationFrame(tick);
-        };
-        raf = requestAnimationFrame(tick);
-      },
-      { rootMargin: "0px 0px -10% 0px" },
-    );
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      cancelAnimationFrame(raf);
-    };
-  }, [target]);
-  return (
-    <span ref={ref} className="t-count">
-      <span aria-hidden="true">{shown}</span>
-      <span className="t-sr">{value}</span>
-    </span>
-  );
-}
+/** Docelowa szerokość kroju (font-stretch, 62–125%) proporcjonalna do liczby: większa liczba = szersza. */
+const toNum = (v: string) => Number(v.replace(/[^\d]/g, ""));
+const stretchFor = (v: string, max: number) => Math.round(62 + 63 * (toNum(v) / max));
+const growthMax = Math.max(...(growth?.items.map((g) => toNum(g.to)) ?? [1]));
+const statsMax = Math.max(...stats.map((x) => toNum(x.value)));
 
 function Header({ showCta }: { showCta: boolean }) {
   const [open, setOpen] = useState(false);
@@ -218,12 +185,12 @@ function Services() {
 }
 
 export default function Kinetic() {
-  const heroRef = useRef<HTMLElement>(null);
   const problemRef = useRef<HTMLElement>(null);
   const statsRef = useRef<HTMLElement>(null);
+  const caseRef = useRef<HTMLElement>(null);
   const contactRef = useRef<HTMLElement>(null);
   const footerRef = useRef<HTMLElement>(null);
-  useScrollVar(heroRef, "out");
+  useScrollVar(caseRef, "in");
   useScrollVar(problemRef, "in");
   useScrollVar(statsRef, "in");
 
@@ -241,6 +208,7 @@ export default function Kinetic() {
     return () => io.disconnect();
   }, []);
 
+  const [marqueePaused, setMarqueePaused] = useState(false);
   const [firstPara, ...restParas] = about.paragraphs;
   const companies = references.map((r) => r.company);
 
@@ -253,19 +221,19 @@ export default function Kinetic() {
 
       <main id="main">
         {/* OKŁADKA: tekst robi to, co mówi */}
-        <section className="t-hero" ref={heroRef} aria-labelledby="t-title">
+        <section className="t-hero" aria-labelledby="t-title">
           <div className="t-wrap">
             <h1 id="t-title" className="t-hero__title">
               <span className="t-less">
                 {leadLines.map((l, i) => (
-                  <span key={l} className="t-line" style={{ animationDelay: `${i * 90}ms` }}>
+                  <span key={l} className="t-line" >
                     {l}{" "}
                   </span>
                 ))}
               </span>{" "}
               <span className="t-more">
                 {accentLines.map((l, i) => (
-                  <span key={l} className="t-line" style={{ animationDelay: `${300 + i * 90}ms` }}>
+                  <span key={l} className="t-line" >
                     {l}{" "}
                   </span>
                 ))}
@@ -282,8 +250,16 @@ export default function Kinetic() {
 
         {/* REFERENCJE */}
         <section className="t-refs" id="referencje" aria-labelledby="t-refs">
-          <div className="t-marquee" aria-hidden="true">
-            <div className="t-marquee__track">
+          <div className={`t-marquee${marqueePaused ? " is-paused" : ""}`}>
+            <button
+              type="button"
+              className="t-marquee__toggle"
+              aria-pressed={marqueePaused}
+              onClick={() => setMarqueePaused((v) => !v)}
+            >
+              {marqueePaused ? "Wznów przewijanie" : "Zatrzymaj przewijanie"}
+            </button>
+            <div className="t-marquee__track" aria-hidden="true">
               {[0, 1, 2, 3].map((k) => (
                 <span key={k}>
                   {companies.map((c) => (
@@ -325,7 +301,7 @@ export default function Kinetic() {
 
         {/* CASE STUDY – limonka */}
         {caseStudy && (
-          <section className="t-case" id="case-study" aria-labelledby="t-case">
+          <section className="t-case" id="case-study" ref={caseRef} aria-labelledby="t-case">
             <div className="t-wrap">
               <p className="t-label">Case study, {caseStudy.period}</p>
               {growth && (
@@ -334,12 +310,14 @@ export default function Kinetic() {
                     <li key={g.name}>
                       <span className="t-growth__name">{g.name}, obserwujący</span>
                       <span className="t-growth__row">
-                        <span className="t-growth__from">{g.from}</span>
+                        <span className="t-growth__from" style={{ "--w": stretchFor(g.from, growthMax) } as CSSProperties}>
+                          {g.from}
+                        </span>
                         <span className="t-growth__arrow" aria-label="do">
                           →
                         </span>
-                        <span className="t-growth__to">
-                          <Count value={g.to} />
+                        <span className="t-growth__to" style={{ "--w": stretchFor(g.to, growthMax) } as CSSProperties}>
+                          {g.to}
                         </span>
                       </span>
                     </li>
@@ -390,7 +368,6 @@ export default function Kinetic() {
         {/* USŁUGI: tytuły rozciągają się po wybraniu */}
         <section className="t-services" id="uslugi" aria-labelledby="t-services">
           <div className="t-wrap">
-            <p className="t-label">{services.eyebrow}</p>
             <h2 id="t-services" className="t-h2">
               {services.title}
             </h2>
@@ -405,7 +382,6 @@ export default function Kinetic() {
         {/* PROCES */}
         <section className="t-process" id="jak-pracuje" aria-labelledby="t-process">
           <div className="t-wrap">
-            <p className="t-label">{process.eyebrow}</p>
             <h2 id="t-process" className="t-h2">
               {process.title}
             </h2>
@@ -436,10 +412,11 @@ export default function Kinetic() {
                   {s.label}
                   <span>{s.hint}</span>
                 </dt>
-                <dd>{s.value}</dd>
+                <dd style={{ "--w": stretchFor(s.value, statsMax) } as CSSProperties}>{s.value}</dd>
               </div>
             ))}
           </dl>
+          <p className="t-wrap t-scale-note">Szerokość liczb rośnie razem z ich wartością.</p>
         </section>
 
         {/* O MNIE */}
@@ -455,8 +432,7 @@ export default function Kinetic() {
               />
             </figure>
             <div>
-              <p className="t-label">{about.eyebrow}</p>
-              <h2 id="t-about" className="t-h2">
+                <h2 id="t-about" className="t-h2">
                 {about.title}
               </h2>
               <p className="t-body">
@@ -479,7 +455,6 @@ export default function Kinetic() {
         {/* DLA KOGO + CO ZYSKUJESZ */}
         <section className="t-who" aria-labelledby="t-who">
           <div className="t-wrap">
-            <p className="t-label">{forWhom.eyebrow}</p>
             <h2 id="t-who" className="t-h2">
               {forWhom.title}
             </h2>

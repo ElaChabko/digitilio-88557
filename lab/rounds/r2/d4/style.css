@@ -823,3 +823,71 @@ body {
   .d4-float__long { display: inline; }
   .d4-float__short { display: none; }
 }
+
+/* ------------------------------------------------------------------ */
+/* Runda 2, poprawki: okładka z Ryc. 1, krótszy reportaż, cyfry w sansie */
+/* ------------------------------------------------------------------ */
+
+.d4-cover {
+  background:
+    radial-gradient(70% 60% at 100% 0%, rgb(255 255 255 / 0.55), transparent 60%),
+    var(--d4-lav);
+  color: var(--d4-ink);
+  --d4-focus: #4a1f73;
+}
+.d4-cover__strap { color: var(--d4-muted); border-bottom-color: var(--d4-rule); }
+.d4-cover__lead { font-style: normal; font-weight: 400; color: var(--d4-muted); }
+.d4-cover__cta > span { color: var(--d4-muted); }
+.d4-cover__fig {
+  background: var(--d4-paper);
+  color: var(--d4-ink);
+  padding: clamp(1.1rem, 2.5vw, 2rem);
+  box-shadow: 0 30px 60px -40px rgb(36 17 54 / 0.45);
+  min-width: 0;
+  align-self: center;
+}
+.d4-cover__fig .d4-fig { border-top-color: var(--d4-saffron); border-top-width: 3px; }
+.d4-cover__fig .d4-slope { max-width: none; }
+@media (min-width: 1080px) {
+  .d4-cover__grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(2.5rem, 4vw, 5rem); padding-block: clamp(2rem, 4vw, 4rem); }
+  .d4-cover__title { font-size: min(4.6vw, 7.4rem); }
+  .d4-cover__text { padding-right: 0; }
+}
+@media (max-width: 1079px) {
+  .d4-cover { padding-bottom: 3rem; }
+}
+@media (prefers-color-scheme: dark) {
+  .d4-cover {
+    background: radial-gradient(70% 60% at 100% 0%, rgb(201 168 255 / 0.16), transparent 60%), var(--d4-plum-deep);
+    color: var(--d4-plum-ink);
+    --d4-focus: #d2b6ff;
+  }
+  .d4-cover__strap, .d4-cover__lead, .d4-cover__cta > span { color: var(--d4-plum-muted); }
+  .d4-cover__strap { border-bottom-color: rgb(255 255 255 / 0.2); }
+}
+
+/* Wynik: trzy liczby w rzędzie na śliwkowym pasku */
+.d4-results { display: grid; gap: 1.5rem; margin: 1.5rem 0 2.5rem; }
+@media (min-width: 900px) { .d4-results { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; } }
+.d4-results .d4-bignum { margin: 0; }
+.d4-bignum__v--saffron { color: var(--d4-saffron); }
+.d4-link--onplum { color: var(--d4-plum-ink); text-decoration-color: var(--d4-saffron); }
+.d4-spread { padding-block: clamp(3.5rem, 7vw, 7rem); }
+
+/* Cyfry: Bodoni ma włosowe kreski (443 czytało się jak 113) – liczby w Libre Franklin. */
+.d4 .d4-bignum__v, .d4 .d4-spot__v, .d4 .d4-stats dd, .d4 .d4-factbox__figs dd, .d4 .d4-steps__n, .d4 .d4-toc__n, .d4 .d4-decision__n {
+  font-family: var(--d4-sans);
+  font-style: normal;
+  font-weight: 650;
+  font-variation-settings: normal;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.03em;
+}
+.d4 .d4-bignum__v { font-size: clamp(2.6rem, 1.6rem + 3.5vw, 5.2rem); line-height: 1; }
+.d4 .d4-slope__val { font-family: var(--d4-sans); font-weight: 600; font-size: 22px; }
+.d4 .d4-slope__val--big { font-size: 30px; font-weight: 700; }
+.d4-cover__fig, .d4-story__row { position: relative; overflow: clip; }
+table.d4-sr { display: block; }
+.d4 .d4-results .d4-bignum__v { font-size: clamp(2.2rem, 1.3rem + 2.4vw, 4.2rem); white-space: nowrap; }
+.d4-cover__lead { font-weight: 500; }
+.d4 .d4-num { font-family: var(--d4-sans); font-weight: 600; font-variation-settings: normal; font-variant-numeric: lining-nums; letter-spacing: -0.04em; font-size: 0.92em; }

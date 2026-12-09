@@ -1,4 +1,4 @@
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useRef, useState } from "react";
 import {
   about,
   benefits,
@@ -34,51 +34,28 @@ const result = (needle: string) => caseStudy?.results.find((r) => r.value.includ
 const cost = result("zł");
 const visits = result("2335");
 
-/** Plansza referencji: jeden cytat na ekranie, logotypy jako zakładki. */
+/** Plansza referencji: wszystkie trzy cytaty naraz, plakatowym krojem. */
 function Quotes() {
-  const [active, setActive] = useState(0);
-  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
-  const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
-    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-    e.preventDefault();
-    const next = (active + (e.key === "ArrowRight" ? 1 : references.length - 1)) % references.length;
-    setActive(next);
-    tabs.current[next]?.focus();
-  };
-  const ref = references[active];
   return (
-    <div className="quotes">
-      <div className="quote-tabs" role="tablist" aria-label="Referencje Klientów" onKeyDown={onKey}>
-        {references.map((r, i) => (
-          <button
-            key={r.id}
-            ref={(el) => (tabs.current[i] = el)}
-            type="button"
-            role="tab"
-            id={`c2-tab-${r.id}`}
-            aria-selected={i === active}
-            aria-controls="c2-quote-panel"
-            tabIndex={i === active ? 0 : -1}
-            className="quote-tab"
-            onClick={() => setActive(i)}
-          >
-            <img src={r.logo} alt={r.company} />
-          </button>
-        ))}
-      </div>
-      <div className="quote-panel" role="tabpanel" id="c2-quote-panel" aria-labelledby={`c2-tab-${ref.id}`} key={ref.id}>
-        <blockquote>
-          <p className="quote-text">„{ref.quote}”</p>
-        </blockquote>
-        <p className="quote-who">
-          <strong>{ref.author}</strong>
-          <span>{ref.position}</span>
-        </p>
-        <a className="link" href={ref.letterImage} target="_blank" rel="noreferrer">
-          Zobacz list referencyjny
-        </a>
-      </div>
-    </div>
+    <ul className="quotes">
+      {references.map((r) => (
+        <li key={r.id} className="quote">
+          <span className="quote-logo">
+            <img src={r.logo} alt={r.company} loading="lazy" />
+          </span>
+          <blockquote>
+            <p className="quote-text">„{r.quote}”</p>
+          </blockquote>
+          <p className="quote-who">
+            <strong>{r.author}</strong>
+            <span>{r.position}</span>
+          </p>
+          <a className="link" href={r.letterImage} target="_blank" rel="noreferrer">
+            Zobacz list referencyjny
+          </a>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -220,7 +197,6 @@ export default function Plansze() {
         {/* 5. Biel fioletu: usługi */}
         <section className="plate p-pale services" id="uslugi" aria-labelledby="c2-services" data-reveal>
           <div className="wrap">
-            <p className="plate-label">{services.eyebrow}</p>
             <h2 id="c2-services" className="big">
               {services.title}
             </h2>
@@ -270,7 +246,6 @@ export default function Plansze() {
         <section className="plate p-lav about" id="o-mnie" aria-labelledby="c2-about" data-reveal>
           <div className="wrap about-grid">
             <div className="about-copy">
-              <p className="plate-label">{about.eyebrow}</p>
               <h2 id="c2-about" className="big">
                 {about.title}
               </h2>
@@ -306,7 +281,6 @@ export default function Plansze() {
         {/* 9. Biel: dla kogo */}
         <section className="plate p-white who" aria-labelledby="c2-who" data-reveal>
           <div className="wrap">
-            <p className="plate-label">{forWhom.eyebrow}</p>
             <h2 id="c2-who" className="big">
               {forWhom.title}
             </h2>

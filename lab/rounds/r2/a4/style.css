@@ -87,9 +87,11 @@ body {
 .a4 dd {
   text-wrap: pretty;
 }
+/* dwutonowy pierścień: bursztyn + nocna obwódka – ≥3:1 na nocy, na jasnych żetonach i na bursztynowych przyciskach */
 .a4 :focus-visible {
-  outline: 2px solid var(--lamp);
+  outline: 3px solid var(--lamp);
   outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--night);
   border-radius: 4px;
 }
 .a4 ::selection {
@@ -386,7 +388,7 @@ body {
   font-size: clamp(2.6rem, 1rem + 4.6vw, 7.4rem);
   line-height: 0.98;
   letter-spacing: -0.015em;
-  max-width: 12.5ch;
+  max-width: 15ch;
 }
 .a4 .hero__shade,
 .a4 .hero__lit {
@@ -1353,8 +1355,12 @@ body {
   line-height: 1.02;
   max-width: 18ch;
 }
+.a4 .closing .label {
+  color: #f6d6a0;
+}
 .a4 .closing .lede {
   margin-inline: auto;
+  color: var(--text);
 }
 .a4 .closing .btn {
   margin-top: 2.5rem;

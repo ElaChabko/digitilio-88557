@@ -280,7 +280,6 @@ export default function Cutout() {
       <section className="k-plane k-plane--paper" id="uslugi" aria-labelledby="k-services">
         <div className="k-wrap k-section">
           <header className="k-head">
-            <p className="k-label">{services.eyebrow}</p>
             <h2 id="k-services" className="k-h2">
               {services.title}
             </h2>
@@ -304,7 +303,6 @@ export default function Cutout() {
       <section className="k-plane k-plane--lav" id="jak-pracuje" aria-labelledby="k-process">
         <div className="k-wrap k-section">
           <header className="k-head">
-            <p className="k-label">{process.eyebrow}</p>
             <h2 id="k-process" className="k-h2">
               {process.title}
             </h2>
@@ -352,7 +350,6 @@ export default function Cutout() {
             </dl>
           </div>
           <div className="k-about__text">
-            <p className="k-label">{about.eyebrow}</p>
             <h2 id="k-about" className="k-h2">
               {about.title}
             </h2>
@@ -377,7 +374,6 @@ export default function Cutout() {
       <section className="k-plane k-plane--paper" aria-labelledby="k-forwhom">
         <div className="k-wrap k-section">
           <header className="k-head">
-            <p className="k-label">{forWhom.eyebrow}</p>
             <h2 id="k-forwhom" className="k-h2">
               {forWhom.title}
             </h2>

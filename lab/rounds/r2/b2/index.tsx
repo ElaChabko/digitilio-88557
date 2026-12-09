@@ -391,17 +391,16 @@ function About() {
           />
         </figure>
         <div className="b2r-about__copy">
-          <p className="b2r-kicker">{about.eyebrow}</p>
           <h2 id="b2r-about-title">{about.title}</h2>
-          <p className="b2r-about__stats" aria-label="Ela Chabko w liczbach">
-            {stats.map((s, i) => (
-              <span key={s.label} className="b2r-stat">
-                <span className="b2r-stat__value">{s.value}</span> {s.label}
-                {i < stats.length - 1 ? "," : "."}
+          <ul className="b2r-about__stats" aria-label="Ela Chabko w liczbach">
+            {stats.map((s) => (
+              <li key={s.label} className="b2r-stat">
+                <span className="b2r-stat__value">{s.value}</span>
+                <span className="b2r-stat__label">{s.label}</span>
                 <span className="b2r-stat__hint">{s.hint}</span>
-              </span>
+              </li>
             ))}
-          </p>
+          </ul>
           <div className="b2r-about__text">
             <p>
               {firstRest !== null ? (
@@ -434,7 +433,6 @@ function ForWhom() {
     <Band tone="lilac" className="b2r-whom" labelledBy="b2r-whom-title">
       <div className="b2r-wrap">
         <header className="b2r-head b2r-head--wide">
-          <p className="b2r-kicker">{forWhom.eyebrow}</p>
           <h2 id="b2r-whom-title">{forWhom.title}</h2>
           <p className="b2r-lede">{forWhom.lede}</p>
         </header>
@@ -457,7 +455,6 @@ function Benefits() {
     <Band tone="paper" className="b2r-benefits" labelledBy="b2r-benefits-title">
       <div className="b2r-wrap b2r-split">
         <header className="b2r-head">
-          <p className="b2r-kicker">{benefits.eyebrow}</p>
           <h2 id="b2r-benefits-title">{benefits.title}</h2>
           <p className="b2r-lede">{benefits.lede}</p>
         </header>
@@ -483,7 +480,6 @@ function Contact({ sectionRef }: { sectionRef: React.RefObject<HTMLDivElement> }
       <Band tone="violet" id="kontakt" className="b2r-contact" labelledBy="b2r-contact-title">
         <div className="b2r-wrap b2r-contact__grid">
           <div className="b2r-contact__copy">
-            <p className="b2r-kicker">{contact.eyebrow}</p>
             <h2 id="b2r-contact-title">{contact.title}</h2>
             <p className="b2r-lede">{contact.lede}</p>
             <div className="b2r-cta">

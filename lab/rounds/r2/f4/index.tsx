@@ -247,11 +247,6 @@ export default function Aurora() {
       <a className="z-skip" href="#main">
         Przejdź do treści
       </a>
-      <div className="z-sky" aria-hidden="true">
-        <span className="z-sky__b z-sky__b--1" />
-        <span className="z-sky__b z-sky__b--2" />
-        <span className="z-sky__b z-sky__b--3" />
-      </div>
 
       <Header />
 
@@ -332,20 +327,12 @@ export default function Aurora() {
                   {growth.items.map((g, gi) => (
                     <div className="z-orbs__pair" key={g.name}>
                       <svg viewBox="0 0 200 110" role="img" aria-label={`${g.name}: z ${g.from} do ${g.to} obserwujących`}>
-                        <defs>
-                          <radialGradient id={`z-og-${gi}`} cx="35%" cy="30%" r="75%">
-                            <stop offset="0%" stopColor="#ffe3d3" />
-                            <stop offset="45%" stopColor="#e7a2f5" />
-                            <stop offset="100%" stopColor="#7c4dea" />
-                          </radialGradient>
-                        </defs>
                         <circle className="z-orbs__from" cx="40" cy={104 - radius(g.from)} r={radius(g.from)} />
                         <circle
                           className="z-orbs__to"
                           cx={136}
                           cy={104 - radius(g.to)}
                           r={radius(g.to)}
-                          fill={`url(#z-og-${gi})`}
                           style={{ "--d": `${gi * 180}ms` } as CSSProperties}
                         />
                       </svg>
@@ -401,8 +388,7 @@ export default function Aurora() {
         <section className="z-section z-wash z-wash--cool" id="uslugi" aria-labelledby="z-services">
           <div className="z-wrap z-split">
             <div>
-              <p className="z-kicker">{services.eyebrow}</p>
-              <h2 id="z-services" className="z-h2">
+                <h2 id="z-services" className="z-h2">
                 {services.title}
               </h2>
               <p className="z-body">{hero.lede}</p>
@@ -419,8 +405,7 @@ export default function Aurora() {
         <section className="z-section z-process" id="jak-pracuje" ref={processRef} aria-labelledby="z-process">
           <div className="z-wrap">
             <div className="z-center">
-              <p className="z-kicker">{process.eyebrow}</p>
-              <h2 id="z-process" className="z-h2 z-h2--center">
+                <h2 id="z-process" className="z-h2 z-h2--center">
                 {process.title}
               </h2>
               <p className="z-body z-body--center">{process.lede}</p>
@@ -472,8 +457,7 @@ export default function Aurora() {
               />
             </figure>
             <div>
-              <p className="z-kicker">{about.eyebrow}</p>
-              <h2 id="z-about" className="z-h2">
+                <h2 id="z-about" className="z-h2">
                 {about.title}
               </h2>
               <p className="z-body">
@@ -508,8 +492,7 @@ export default function Aurora() {
         <section className="z-section" aria-labelledby="z-forwhom">
           <div className="z-wrap">
             <div className="z-center">
-              <p className="z-kicker">{forWhom.eyebrow}</p>
-              <h2 id="z-forwhom" className="z-h2 z-h2--center">
+                <h2 id="z-forwhom" className="z-h2 z-h2--center">
                 {forWhom.title}
               </h2>
             </div>

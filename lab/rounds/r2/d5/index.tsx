@@ -453,10 +453,10 @@ export default function PrzyJednymStole() {
             </div>
             <figure className="d5-hero__photo">
               <img
-                src={photos.portrait.src}
-                alt={photos.portrait.alt}
-                width={photos.portrait.width}
-                height={photos.portrait.height}
+                src={photos.desk.src}
+                alt={photos.desk.alt}
+                width={photos.desk.width}
+                height={photos.desk.height}
               />
               <figcaption>
                 <strong>{brand.person}</strong>
@@ -464,7 +464,6 @@ export default function PrzyJednymStole() {
               </figcaption>
             </figure>
           </div>
-          <div className="d5-table" aria-hidden="true" />
         </section>
 
         {/* REFERENCJE */}
@@ -502,7 +501,6 @@ export default function PrzyJednymStole() {
         <section className="d5-section d5-fit" aria-labelledby="d5-fit-title">
           <div className="d5-wrap">
             <div className="d5-head">
-              <p className="d5-kicker">{forWhom.eyebrow}</p>
               <h2 id="d5-fit-title" className="d5-h2">
                 {forWhom.title}
               </h2>
@@ -562,7 +560,6 @@ export default function PrzyJednymStole() {
               </dl>
             </div>
             <div className="d5-about__copy">
-              <p className="d5-kicker">{about.eyebrow}</p>
               <h2 id="d5-about-title" className="d5-h2">
                 {about.title}
               </h2>
@@ -614,7 +611,6 @@ export default function PrzyJednymStole() {
         <section className="d5-section d5-gain" aria-labelledby="d5-gain-title">
           <div className="d5-wrap d5-gain__grid">
             <div className="d5-head">
-              <p className="d5-kicker">{benefits.eyebrow}</p>
               <h2 id="d5-gain-title" className="d5-h2">
                 {benefits.title}
               </h2>
@@ -637,7 +633,6 @@ export default function PrzyJednymStole() {
         <section className="d5-contact" id="kontakt" aria-labelledby="d5-contact-title">
           <div className="d5-wrap d5-contact__grid">
             <div className="d5-contact__copy">
-              <p className="d5-kicker">{contact.eyebrow}</p>
               <h2 id="d5-contact-title" className="d5-h2">
                 {contact.title}
               </h2>
@@ -649,10 +644,10 @@ export default function PrzyJednymStole() {
             </div>
             <div className="d5-contact__photo">
               <img
-                src={photos.desk.src}
-                alt={photos.desk.alt}
-                width={photos.desk.width}
-                height={photos.desk.height}
+                src={photos.portrait.src}
+                alt={photos.portrait.alt}
+                width={photos.portrait.width}
+                height={photos.portrait.height}
                 loading="lazy"
               />
             </div>

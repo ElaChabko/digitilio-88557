@@ -333,7 +333,6 @@ export default function AmethystIssue() {
       <section className="w-section w-plane" id="uslugi" aria-labelledby="w-services">
         <div className="w-wrap">
           <header className="w-head" data-reveal>
-            <p className="w-kicker">{services.eyebrow}</p>
             <h2 id="w-services" className="w-h2">
               {services.title}
             </h2>
@@ -357,7 +356,6 @@ export default function AmethystIssue() {
       <section className="w-section" id="jak-pracuje" aria-labelledby="w-process">
         <div className="w-wrap">
           <header className="w-head" data-reveal>
-            <p className="w-kicker">{process.eyebrow}</p>
             <h2 id="w-process" className="w-h2">
               {process.title}
             </h2>
@@ -410,7 +408,6 @@ export default function AmethystIssue() {
             </figure>
           </div>
           <div className="w-about__text">
-            <p className="w-kicker">{about.eyebrow}</p>
             <h2 id="w-about" className="w-h2">
               {about.title}
             </h2>
@@ -435,7 +432,6 @@ export default function AmethystIssue() {
       <section className="w-section w-forwhom" aria-labelledby="w-forwhom">
         <div className="w-wrap">
           <header className="w-head" data-reveal>
-            <p className="w-kicker">{forWhom.eyebrow}</p>
             <h2 id="w-forwhom" className="w-h2">
               {forWhom.title}
             </h2>

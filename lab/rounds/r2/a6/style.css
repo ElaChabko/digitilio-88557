@@ -128,9 +128,11 @@ body {
 .a6 dd {
   text-wrap: pretty;
 }
+/* dwutonowy pierścień: głęboki fiolet + biała obwódka – ≥3:1 na mgle, szkle i fioletowych planach */
 .a6 :focus-visible {
-  outline: 2.5px solid var(--violet);
+  outline: 3px solid #3a2170;
   outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
   border-radius: 6px;
 }
 .a6 ::selection {
@@ -290,9 +292,7 @@ body {
     0 16px 40px -14px rgb(255 191 146 / 0.9),
     0 0 0 6px rgb(255 228 207 / 0.35);
 }
-.a6 .btn--light:focus-visible {
-  outline-color: #ffe4cf;
-}
+
 
 .sec {
   position: relative;
@@ -514,7 +514,7 @@ body {
 }
 .lamp__core {
   inset: 12% 18% 30% 18%;
-  background: radial-gradient(circle at 50% 42%, #fff8f0 0%, rgb(255 216 184 / 0.95) 26%, rgb(255 201 163 / 0.55) 52%, transparent 72%);
+  background: radial-gradient(circle at 50% 40%, #fff4e2 0%, rgb(255 200 140 / 0.95) 24%, rgb(255 170 105 / 0.6) 50%, transparent 72%);
   opacity: var(--glow-strength);
   animation: a6-breathe 9s ease-in-out infinite alternate;
 }
@@ -524,7 +524,7 @@ body {
 }
 .lamp__peach {
   inset: 0 0 50% 52%;
-  background: radial-gradient(circle, rgb(255 201 163 / 0.7), transparent 70%);
+  background: radial-gradient(circle, rgb(255 178 110 / 0.75), transparent 70%);
 }
 @media (prefers-color-scheme: dark) {
   .lamp__core {
@@ -1008,10 +1008,7 @@ body {
   grid-column: 1 / -1;
   justify-self: start;
 }
-.case .link:focus-visible,
-.case .btn:focus-visible {
-  outline-color: #ffe4cf;
-}
+
 
 @media (max-width: 600px) {
   .c-from {
@@ -1648,4 +1645,83 @@ body {
   .a6 *::after {
     transition-duration: 0.01ms !important;
   }
+}
+
+/* liczby Eli: własny rząd w ciepłym świetle lampy */
+.statrow {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: clamp(4rem, 8vw, 7rem);
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  border-block: 1px solid var(--hairline);
+}
+.statrow::before {
+  content: "";
+  position: absolute;
+  inset: -20% -5%;
+  z-index: -1;
+  background:
+    radial-gradient(40% 70% at 20% 50%, rgb(255 201 163 / 0.55), transparent 70%),
+    radial-gradient(40% 70% at 80% 50%, rgb(255 180 120 / 0.3), transparent 70%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+.statrow li {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+}
+.statrow__v {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-variation-settings: "SOFT" 100;
+  font-size: clamp(3.6rem, 2rem + 6vw, 8rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--violet);
+}
+.statrow__l {
+  font-weight: 600;
+  font-size: 1.15rem;
+}
+.statrow__h {
+  color: var(--ink-2);
+  font-size: 0.92rem;
+}
+@media (max-width: 640px) {
+  .statrow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+  .statrow li {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 1.25rem;
+    align-items: center;
+  }
+  .statrow__v {
+    grid-row: span 2;
+    min-width: 5.5rem;
+  }
+}
+.pane {
+  background: var(--mist-2);
+  border: 1px solid var(--hairline);
+}
+.pane--warm {
+  background:
+    radial-gradient(70% 90% at 0% 0%, rgb(255 201 163 / 0.45), transparent 70%),
+    var(--mist-2);
+}
+.ref--plain {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--hairline);
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.case__chart--plain {
+  background: rgb(255 255 255 / 0.06);
+  border: 1px solid rgb(255 255 255 / 0.14);
 }

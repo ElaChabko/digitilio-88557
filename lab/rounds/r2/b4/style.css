@@ -142,8 +142,10 @@ button {
 }
 
 .b4 :focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 3px;
+  /* dwutonowy pierścień: ciemny obrys + jasna obwódka – ≥3:1 na każdej płaszczyźnie, w obu schematach */
+  outline: 3px solid var(--focus, #2b1328);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #ffffff;
   border-radius: 4px;
 }
 .b4-wrap {
@@ -417,8 +419,10 @@ button {
   margin-inline: auto;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  border-radius: 38% 46% 30% 42% / 26% 30% 24% 32%;
-  rotate: -2deg;
+  /* prosty kadr z ręcznie przyciętą krawędzią (jak wycinanka gałązki), bez łuku */
+  border-radius: 0;
+  clip-path: polygon(1.5% 2.5%, 98.5% 0, 100% 96%, 97% 100%, 0 98.5%);
+  rotate: -1.5deg;
   background: #8d8fc4;
 }
 .b4-hero__photo img {
@@ -922,18 +926,18 @@ button {
   display: flex;
   flex-direction: column;
 }
-.b4-steps__art {
-  height: clamp(7rem, 8vw + 2rem, 10rem);
-  width: auto;
-  max-width: 100%;
-  align-self: flex-start;
-  margin-bottom: 1.25rem;
+.b4-steps li {
+  padding-top: 1.25rem;
+  border-top: 1.5px solid var(--kicker);
 }
 .b4-steps__num {
   font-family: "Fraunces", Georgia, serif;
-  font-style: italic;
-  font-size: 1.15rem;
+  font-weight: 340;
+  font-size: clamp(2.6rem, 2rem + 2vw, 3.6rem);
+  line-height: 1;
+  font-variation-settings: "SOFT" 100, "WONK" 1;
   color: var(--kicker);
+  margin-bottom: 0.9rem;
 }
 .b4-steps h3 {
   margin-top: 0.2rem;
@@ -1099,10 +1103,17 @@ button {
   color: var(--heading);
 }
 .b4-stats__line strong {
-  font-weight: 600;
+  display: block;
+  font-weight: 560;
+  font-size: clamp(4rem, 2.8rem + 4.4vw, 7.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
 }
 .b4-stats__line em {
+  display: block;
+  margin-top: 0.3rem;
   font-weight: 350;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2.2rem);
 }
 .b4-stats__hint {
   margin-top: 0.35rem;

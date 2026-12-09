@@ -281,7 +281,6 @@ export default function SitoFiolet() {
               <img src={photos.portrait.src} alt={photos.portrait.alt} width={1080} height={1350} loading="lazy" />
             </div>
             <div className="about-copy">
-              <p className="label label--on-dark">{about.eyebrow}</p>
               <h2 id="c1v-about" className="h2">
                 {about.title}
               </h2>
@@ -311,7 +310,6 @@ export default function SitoFiolet() {
         <section className="who" aria-labelledby="c1v-who">
           <div className="wrap">
             <div className="head">
-              <p className="label">{forWhom.eyebrow}</p>
               <h2 id="c1v-who" className="h2">
                 {forWhom.title}
               </h2>

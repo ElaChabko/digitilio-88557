@@ -1161,3 +1161,49 @@ body {
   .d5-float img { width: 2.9rem; height: 2.9rem; }
   .d5-footer { padding-bottom: calc(2.5rem + 4.5rem + env(safe-area-inset-bottom)); }
 }
+
+/* ------------------------------------------------------------------ */
+/* Runda 2, poprawki: hero na morelowym „stole” ze zdjęciem przy biurku */
+/* ------------------------------------------------------------------ */
+
+.d5-hero {
+  background: var(--d5-apricot);
+  color: var(--d5-apricot-ink);
+  padding-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  overflow: hidden;
+}
+.d5-hero::before {
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(40rem 28rem at 88% 8%, rgb(220 203 255 / 0.75), transparent 70%),
+    radial-gradient(30rem 22rem at 0% 100%, rgb(255 182 138 / 0.9), transparent 70%);
+}
+.d5-hero h1, .d5-hero__lead { color: var(--d5-apricot-ink); }
+.d5-hero__lead { opacity: 0.78; }
+.d5-hero__cta > span { color: var(--d5-apricot-ink); opacity: 0.85; }
+.d5-hero__photo img {
+  aspect-ratio: 4 / 5;
+  object-position: 50% 20%; /* ucina dół kadru (znak w prawym dolnym rogu) */
+  border-radius: 32px 32px 32px 120px;
+  background: var(--d5-apricot-deep);
+  box-shadow: 0 30px 60px -30px rgb(90 40 30 / 0.45);
+}
+@media (min-width: 900px) {
+  .d5-hero__grid { align-items: center; }
+  .d5-hero__copy { padding-bottom: 0; }
+}
+@media (prefers-color-scheme: dark) {
+  .d5-hero::before {
+    background:
+      radial-gradient(40rem 28rem at 88% 8%, rgb(107 63 224 / 0.35), transparent 70%),
+      radial-gradient(30rem 22rem at 0% 100%, rgb(255 158 122 / 0.18), transparent 70%);
+  }
+}
+
+/* Referencje już nie na morelowym (hero jest morelowe) */
+.d5-refs { background: var(--d5-bg); color: var(--d5-ink); padding-top: clamp(4rem, 7vw, 6.5rem); }
+
+/* Kontrast i fokus na fioletowym polu i ciemnej stopce */
+:root { --d5-plane-muted: #f1ebff; }
+.d5-case, .d5-footer { --d5-focus: #ffffff; }

@@ -184,8 +184,8 @@ export function ElevationProfile({
         <path key={f} d={`M0 ${base - 270 * f} H${W}`} className="grid-line" />
       ))}
       {items.map((it, i) => {
-        const x0 = i * seg + 30;
-        const x1 = x0 + seg - 90;
+        const x0 = i * seg + 84;
+        const x1 = x0 + seg - 140;
         const y0 = base - it.from * k;
         const y1 = base - it.to * k;
         // Tylko dwa prawdziwe punkty (początek i koniec okresu) – łączy je prosty stok.
@@ -198,7 +198,8 @@ export function ElevationProfile({
             <text x={x1} y={y1 - 42} textAnchor="middle" className="spot">
               {it.toLabel}
             </text>
-            <text x={x0 + 12} y={y0 + 34} className="spot spot--low">
+            {/* Wartość początkowa po lewej stronie punktu startu, z dala od nazwy kanału pod osią. */}
+            <text x={x0 - 12} y={y0 + 9} textAnchor="end" className="spot spot--low">
               {it.fromLabel}
             </text>
             <text x={x0} y={base + 32} className="hill-name">

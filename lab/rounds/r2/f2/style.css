@@ -65,7 +65,7 @@ dd {
   --sans: "Roboto", "Helvetica Neue", Arial, sans-serif;
   --pad: clamp(24px, 6vw, 150px);
   --gap: clamp(72px, 9vw, 180px);
-  font-size: clamp(16px, 0.25vw + 13px, 20px);
+  font-size: clamp(17px, 0.22vw + 14px, 20px);
 }
 .pl-uv {
   --bg: #3b1b8e;
@@ -231,8 +231,10 @@ body {
   top: 12px;
 }
 .r :focus-visible {
-  outline: 3px solid currentColor;
-  outline-offset: 4px;
+  /* dwukolorowy pierścień: ciemny obrys + jasna obwódka – ≥3:1 na każdym tle */
+  outline: 3px solid #160830;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #ffffff;
 }
 
 /* ---------- Przyciski ---------- */
@@ -530,6 +532,29 @@ body {
 }
 [data-unfold]:not(.is-open) .r-pull__w {
   opacity: 0.14;
+}
+
+/* zdania z kitu: prosty krój, bez cudzysłowu – inaczej niż cytaty z referencji */
+.r-statement {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-optical-sizing: auto;
+  font-size: clamp(1.9rem, 3.4vw, 4.4rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  max-width: 22ch;
+  padding-top: 1.25rem;
+  border-top: 6px solid var(--accent);
+}
+.r-statement--wide {
+  font-size: clamp(2.2rem, 5vw, 7rem);
+  max-width: 20ch;
+  margin-left: clamp(0px, 10vw, 320px);
+  margin-right: auto;
+}
+.r-stats + .r-statement {
+  align-self: flex-start;
+  margin-left: max(0px, calc((100% - 1500px) / 2));
 }
 
 /* ---------- Okładka ---------- */
@@ -1036,10 +1061,6 @@ body {
   opacity: 1;
   translate: 0 0;
   pointer-events: auto;
-}
-.r-dock:focus-visible {
-  outline: 3px solid #26104a;
-  outline-offset: 3px;
 }
 
 /* ---------- Ruch: strony rozchylają się od grzbietu ---------- */

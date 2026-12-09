@@ -119,7 +119,10 @@ function useFloatingCta() {
     const watched = Array.from(document.querySelectorAll(".a1 [data-cta-stop]"));
     const seen = new Map<Element, boolean>();
     const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => seen.set(e.target, e.isIntersecting));
+      // przycisk w hero blokuje pływający przycisk, dopóki jest widoczny albo jeszcze poniżej ekranu
+      entries.forEach((e) =>
+        seen.set(e.target, e.isIntersecting || (e.target.hasAttribute("data-cta-hero") && e.boundingClientRect.top > 0)),
+      );
       setShow(![...seen.values()].some(Boolean));
     });
     watched.forEach((el) => io.observe(el));
@@ -184,7 +187,7 @@ function Hero() {
         </span>{" "}
         <span className="hero__accent">{hero.titleAccent}</span>
       </h1>
-      <div className="hero__act" data-cta-stop>
+      <div className="hero__act" data-cta-stop data-cta-hero>
         <button className="btn btn--ink" onClick={openContact}>
           {hero.cta}
           <svg className="btn__ring" viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true">
@@ -409,7 +412,6 @@ function Process() {
 function ForWhom() {
   return (
     <section className="sheet" aria-labelledby="a1-who-title">
-      <p className="hand kicker">{forWhom.eyebrow}</p>
       <h2 id="a1-who-title" className="h2 h2--wide">
         {forWhom.title}
       </h2>

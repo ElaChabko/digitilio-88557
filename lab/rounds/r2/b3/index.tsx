@@ -98,7 +98,7 @@ function Logo() {
 function Nav() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="b3-nav">
+    <header className="b3-nav b3-ink">
       <div className="b3-wrap b3-nav__row">
         <Logo />
         <button
@@ -157,8 +157,8 @@ function HeroFigure() {
         <svg viewBox="0 0 600 600" className="b3-herofig__chart" aria-hidden="true">
           <defs>
             <linearGradient id="b3-wash" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="var(--fb)" stopOpacity="0.16" />
-              <stop offset="1" stopColor="var(--fb)" stopOpacity="0.02" />
+              <stop offset="0" stopColor="var(--ig)" stopOpacity="0.22" />
+              <stop offset="1" stopColor="var(--ig)" stopOpacity="0.02" />
             </linearGradient>
           </defs>
           <path d={area} fill="url(#b3-wash)" />
@@ -203,7 +203,7 @@ function HeroFigure() {
 
 function Hero({ ctaRef }: { ctaRef: RefObject<HTMLDivElement> }) {
   return (
-    <section className="b3-hero" id="top" aria-labelledby="b3-hero-title">
+    <section className="b3-hero b3-ink" id="top" aria-labelledby="b3-hero-title">
       <div className="b3-wrap b3-hero__grid">
         <div className="b3-hero__copy">
           <h1 id="b3-hero-title">
@@ -455,7 +455,7 @@ function VisitsChart() {
 function Proof() {
   if (!caseStudy) return null;
   return (
-    <section className="b3-case" id="case-study" aria-labelledby="b3-case-title">
+    <section className="b3-case b3-ink" id="case-study" aria-labelledby="b3-case-title">
       <div className="b3-wrap">
         <header className="b3-case__head">
           <p className="b3-case__meta">
@@ -498,6 +498,29 @@ function Proof() {
 /* ------------------------------------------------------------------ */
 /* Problem, usługi, proces                                             */
 /* ------------------------------------------------------------------ */
+
+function Numbers() {
+  return (
+    <section className="b3-numbers" aria-labelledby="b3-numbers-title">
+      <div className="b3-wrap">
+        <h2 id="b3-numbers-title" className="b3-numbers__title">
+          {brand.person}, {brand.role}
+        </h2>
+        <dl className="b3-numbers__list">
+          {stats.map((s) => (
+            <div key={s.label}>
+              <dt>
+                <span className="b3-numbers__v">{s.value}</span>
+                <span className="b3-numbers__l">{s.label}</span>
+              </dt>
+              <dd>{s.hint}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
 
 function Problem() {
   return (
@@ -595,7 +618,6 @@ function About() {
             />
           </figure>
           <div className="b3-about__copy">
-            <p className="b3-eyebrow">{about.eyebrow}</p>
             <h2 id="b3-about">{about.title}</h2>
             <p>
               {at >= 0 ? (
@@ -613,18 +635,6 @@ function About() {
             ))}
           </div>
         </div>
-        <dl className="b3-figures" aria-label="Liczby">
-          {stats.map((s) => (
-            <div key={s.label}>
-              <dt className="b3-sr">{s.label}</dt>
-              <dd>
-                <span className="b3-figures__v">{s.value}</span>{" "}
-                <span className="b3-figures__l">{s.label}</span>
-                <span className="b3-figures__h">{s.hint}</span>
-              </dd>
-            </div>
-          ))}
-        </dl>
         <blockquote className="b3-statement">
           <p>{about.statement}</p>
         </blockquote>
@@ -642,7 +652,6 @@ function ForWhom() {
     <section className="b3-section b3-forwhom" aria-labelledby="b3-forwhom">
       <div className="b3-wrap b3-forwhom__grid">
         <div>
-          <p className="b3-eyebrow">{forWhom.eyebrow}</p>
           <h2 id="b3-forwhom">{forWhom.title}</h2>
           <p className="b3-lede">{forWhom.lede}</p>
           <ul className="b3-mini">
@@ -655,7 +664,6 @@ function ForWhom() {
           </ul>
         </div>
         <div className="b3-benefits">
-          <p className="b3-eyebrow">{benefits.eyebrow}</p>
           <h2>{benefits.title}</h2>
           <dl>
             {benefits.items.map((b) => (
@@ -681,7 +689,6 @@ function Contact({ sectionRef }: { sectionRef: RefObject<HTMLElement> }) {
     <section className="b3-contact" id="kontakt" ref={sectionRef} aria-labelledby="b3-contact">
       <div className="b3-wrap b3-contact__grid">
         <div className="b3-contact__copy">
-          <p className="b3-eyebrow b3-eyebrow--inv">{contact.eyebrow}</p>
           <h2 id="b3-contact">{contact.title}</h2>
           <p>{contact.lede}</p>
           <div className="b3-cta">
@@ -791,6 +798,7 @@ export default function OsobaIDowod() {
         <Hero ctaRef={ctaRef} />
         <References />
         <Proof />
+        <Numbers />
         <Problem />
         <Services />
         <Process />

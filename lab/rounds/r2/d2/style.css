@@ -347,6 +347,12 @@ body {
 
 .d2-section { padding-block: 5rem; background: var(--d2-paper); }
 .d2-section--tint { background: var(--d2-tint); }
+/* Proces na pełnym polu liliowym (jak hero). */
+.d2-section--plane { background: var(--d2-lilac); color: var(--d2-lilac-ink); --d2-muted: #2c1d58; }
+.d2-section--plane .d2-process li { border-top-color: currentColor; }
+@media (prefers-color-scheme: dark) {
+  .d2-section--plane { --d2-muted: #d6cbff; }
+}
 @media (min-width: 1024px) { .d2-section { padding-block: 8.5rem; } }
 
 .d2-split { display: grid; gap: 2.5rem; }
@@ -706,10 +712,11 @@ body {
   cursor: pointer;
 }
 .d2-ex__step-btn svg { width: 1.1rem; height: 1.1rem; }
-.d2-ex__step-btn:hover:not(:disabled) { background: rgb(255 255 255 / 0.12); }
-.d2-ex__step-btn:disabled { opacity: 0.4; cursor: default; }
+.d2-ex__step-btn:hover:not([aria-disabled]) { background: rgb(255 255 255 / 0.12); }
+.d2-ex__step-btn[aria-disabled] { opacity: 0.45; cursor: default; }
+.d2 .d2-ex__step-btn:focus-visible { outline: 3px solid var(--d2-lime); outline-offset: 3px; opacity: 1; }
 .d2-ex__step-btn--next { background: var(--d2-on-violet); color: var(--d2-violet); border-color: var(--d2-on-violet); }
-.d2-ex__step-btn--next:hover:not(:disabled) { background: var(--d2-lime); color: var(--d2-lime-ink); border-color: var(--d2-lime); }
+.d2-ex__step-btn--next:hover:not([aria-disabled]) { background: var(--d2-lime); color: var(--d2-lime-ink); border-color: var(--d2-lime); }
 
 .d2-explorer__foot {
   display: grid;

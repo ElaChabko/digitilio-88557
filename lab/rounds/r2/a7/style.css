@@ -34,7 +34,7 @@ html {
 }
 body {
   margin: 0;
-  background: #170838;
+  background: #5523e2;
 }
 .a7 {
   font-family: var(--body);
@@ -67,9 +67,11 @@ body {
   border: 0;
   cursor: pointer;
 }
+/* dwutonowy pierścień: nocny fiolet + biała obwódka – ≥3:1 na papierze, lawendzie i ultrafiolecie */
 .a7 :focus-visible {
-  outline: 3px solid var(--pink);
-  outline-offset: 4px;
+  outline: 3px solid var(--night);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
 }
 .a7 h1,
 .a7 h2,
@@ -238,8 +240,8 @@ body {
 
 .kh {
   position: relative;
-  height: 230svh;
-  background: var(--night);
+  height: 200svh;
+  background: #4515c9;
 }
 .kh--still {
   height: auto;
@@ -254,26 +256,21 @@ body {
   flex-direction: column;
   justify-content: center;
   padding: 5.5rem max(clamp(1.25rem, 4.5vw, 6rem), calc((100% - 88rem) / 2)) 3rem;
-  background: var(--night);
+  background: #5523e2;
   color: #fff;
 }
 .kh--still .kh__stage {
   position: relative;
   height: auto;
   min-height: 100svh;
-  background: var(--volt);
 }
 .kh__type {
+  position: relative;
+  z-index: 1;
   font-family: var(--display);
   font-weight: 800;
-  line-height: 0.9;
+  line-height: 0.92;
   letter-spacing: -0.02em;
-}
-.stack {
-  display: grid;
-}
-.stack > .layer {
-  grid-area: 1 / 1;
 }
 .word {
   display: inline-block;
@@ -283,47 +280,36 @@ body {
   display: inline-block;
   will-change: transform;
 }
-.row--1 {
-  font-size: clamp(2.3rem, 9vw, 8.5rem);
-  font-variation-settings: "wdth" 130;
+.kh__lead {
+  display: block;
+  font-size: clamp(1.5rem, 6.2vw, 4.2rem);
+  font-weight: 700;
+  font-variation-settings: "wdth" 100;
   color: var(--lav);
+  margin-bottom: 0.35em;
 }
-.row--2 {
-  font-size: clamp(2.7rem, 12.6vw, 14rem);
-  font-variation-settings: "wdth" 100;
-  margin-top: 0.06em;
+.kh__lead s {
+  text-decoration-color: var(--pink);
+  text-decoration-thickness: 0.1em;
 }
-.row--3 {
-  font-size: clamp(1.9rem, 8.6vw, 12rem);
-  font-variation-settings: "wdth" 100;
-  margin-top: 0.06em;
-}
-.layer--chaos {
-  color: #a995ee;
-  font-variation-settings: "wdth" 72;
+.kh__accent {
+  display: block;
+  font-size: clamp(2rem, 10vw, 9rem);
+  font-variation-settings: "wdth" 84;
+  max-width: 11em;
 }
 @media (min-width: 900px) {
-  .row--2 {
-    font-size: min(9.6vw, 9.4rem);
+  .kh__lead {
+    font-size: min(4vw, 6.5vh, 4.4rem);
   }
-  .row--3 {
-    font-size: min(8.8vw, 8.8rem);
+  .kh__accent {
+    font-size: min(8vw, 12.5vh, 8rem);
+    font-variation-settings: "wdth" 100;
   }
-  .row--1 {
-    font-size: min(7vw, 7rem);
-  }
-}
-.kh__old {
-  font-size: clamp(1.2rem, 3vw, 2.4rem);
-  font-weight: 600;
-  color: var(--lav);
-  margin-bottom: 1rem;
-}
-.kh__old s {
-  text-decoration-color: var(--pink);
-  text-decoration-thickness: 0.12em;
 }
 .kh__act {
+  position: relative;
+  z-index: 5;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -343,7 +329,7 @@ body {
   left: 50%;
   transform: translateX(-50%);
   font-size: 0.85rem;
-  color: var(--lav);
+  color: var(--lav-2);
 }
 .kh__hint::after {
   content: "";
@@ -743,8 +729,9 @@ body {
 
 .plane--contact {
   background:
-    radial-gradient(60% 60% at 50% 100%, rgb(122 70 255 / 0.55), transparent 70%),
-    var(--night);
+    radial-gradient(60% 60% at 50% 100%, rgb(255 122 184 / 0.28), transparent 70%),
+    radial-gradient(50% 60% at 50% 0%, rgb(150 110 255 / 0.5), transparent 70%),
+    var(--volt);
 }
 .contact {
   text-align: center;
@@ -775,7 +762,7 @@ body {
 /* ---------- stopka ---------- */
 
 .foot {
-  background: #0f0526;
+  background: #2b0e86;
   color: var(--lav-2);
   font-size: 0.92rem;
   padding: clamp(3.5rem, 6vw, 5rem) 0 6rem;

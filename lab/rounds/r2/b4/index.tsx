@@ -28,7 +28,7 @@ import {
   footer,
   openContact,
 } from "@lab/kit";
-import { PlumBranch, Magnifier, Sieve, Notebook, Loop, Teacups, PlumMark, draw } from "./Illustrations";
+import { PlumBranch, Teacups, PlumMark, draw } from "./Illustrations";
 import "./style.css";
 
 /* ---------------- dane case study (tylko z kitu) ---------------- */
@@ -381,8 +381,6 @@ function Services() {
 
 /* ---------------- proces ---------------- */
 
-const stepArt = [Magnifier, Sieve, Notebook, Loop];
-
 function Process() {
   return (
     <section className="b4-process" id="jak-pracuje" aria-labelledby="b4-process-title">
@@ -393,11 +391,9 @@ function Process() {
           <p className="b4-lede">{process.lede}</p>
         </header>
         <ol className="b4-steps">
-          {process.steps.map((step, i) => {
-            const Art = stepArt[i];
+          {process.steps.map((step) => {
             return (
               <li key={step.number}>
-                <Art className="b4-steps__art" />
                 <span className="b4-steps__num" aria-hidden="true">
                   {step.number}
                 </span>
@@ -426,7 +422,6 @@ function About() {
           <img src={photos.desk.src} alt={photos.desk.alt} width={photos.desk.width} height={photos.desk.height} loading="lazy" />
         </figure>
         <div className="b4-about__text">
-          <p className="b4-kicker">{about.eyebrow}</p>
           <h2 id="b4-about-title">{about.title}</h2>
           <p>
             {beforeName}
@@ -466,7 +461,6 @@ function ForWhom() {
       <div className="b4-wrap">
         <div className="b4-split">
           <header className="b4-head">
-            <p className="b4-kicker">{forWhom.eyebrow}</p>
             <h2 id="b4-forwhom-title">{forWhom.title}</h2>
             <p className="b4-lede">{forWhom.lede}</p>
           </header>
@@ -510,7 +504,6 @@ function Contact({ sectionRef }: { sectionRef: RefObject<HTMLElement> }) {
       <div className="b4-wrap b4-contact__grid">
         <Teacups className="b4-contact__art" />
         <div className="b4-contact__text">
-          <p className="b4-kicker">{contact.eyebrow}</p>
           <h2 id="b4-contact-title">{contact.title}</h2>
           <p className="b4-contact__lede">{contact.lede}</p>
           <button type="button" className="b4-btn b4-btn--apricot" onClick={openContact}>

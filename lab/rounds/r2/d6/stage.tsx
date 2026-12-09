@@ -198,6 +198,8 @@ function Spotlight({ animate }: { animate: boolean }) {
 
 export const caseSteps = ["start", "d1", "d2", "d3", "growth", "spot"] as const;
 export type CaseStep = (typeof caseSteps)[number];
+/** Na stronie głównej trzy kroki: punkt wyjścia, porównanie kanałów, rezultat. */
+export const caseBeats: readonly CaseStep[] = ["start", "d3", "growth"];
 
 function Visual({ step, animate }: { step: CaseStep; animate: boolean }) {
   switch (step) {

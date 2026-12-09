@@ -346,7 +346,6 @@ export default function PlakatZDanymi() {
         <section className="process" id="jak-pracuje" aria-labelledby="c3-process">
           <div className="wrap">
             <div className="head">
-              <p className="sec-label">{process.eyebrow}</p>
               <h2 id="c3-process" className="h2">
                 {process.title}
               </h2>
@@ -374,7 +373,6 @@ export default function PlakatZDanymi() {
               <img src={photos.about.src} alt={photos.about.alt} width={1080} height={1080} loading="lazy" />
             </figure>
             <div className="about-copy">
-              <p className="sec-label">{about.eyebrow}</p>
               <h2 id="c3-about" className="h2">
                 {about.title}
               </h2>
@@ -405,7 +403,6 @@ export default function PlakatZDanymi() {
         <section className="who" aria-labelledby="c3-who">
           <div className="wrap who-grid">
             <div>
-              <p className="sec-label">{forWhom.eyebrow}</p>
               <h2 id="c3-who" className="h2">
                 {forWhom.title}
               </h2>

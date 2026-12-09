@@ -122,12 +122,13 @@ function Hero({ ctaRef }: { ctaRef: React.RefObject<HTMLDivElement> }) {
 
   return (
     <section className="hero" id="top" ref={sectionRef} aria-labelledby="hero-title">
-      <div className="hero__photo">
+      <div className="hero__figure">
+        <span className="hero__beam" aria-hidden="true" />
         <img
-          src={photos.desk.src}
-          alt={photos.desk.alt}
-          width={photos.desk.width}
-          height={photos.desk.height}
+          src={photos.portrait.src}
+          alt={photos.portrait.alt}
+          width={photos.portrait.width}
+          height={photos.portrait.height}
         />
       </div>
 
@@ -236,12 +237,12 @@ function CaseStudy() {
                 <line className="slope__axis" x1="420" y1="22" x2="420" y2="304" />
                 <path
                   className="slope__line slope__line--fb"
-                  d={`M96 ${yOf(443)} C 230 ${yOf(443)}, 290 ${yOf(1830)}, 420 ${yOf(1830)}`}
+                  d={`M96 ${yOf(443)} L 420 ${yOf(1830)}`}
                   pathLength={1}
                 />
                 <path
                   className="slope__line slope__line--ig"
-                  d={`M96 ${yOf(99)} C 230 ${yOf(99)}, 290 ${yOf(1207)}, 420 ${yOf(1207)}`}
+                  d={`M96 ${yOf(99)} L 420 ${yOf(1207)}`}
                   pathLength={1}
                 />
                 <circle className="slope__dot slope__dot--fb" cx="96" cy={yOf(443)} r="5" />
@@ -349,7 +350,6 @@ function Services() {
     <section className="services" id="uslugi" aria-labelledby="services-title">
       <div className="wrap">
         <div className="services__head">
-          <p className="kicker">{services.eyebrow}</p>
           <h2 id="services-title" className="h2">
             {services.title}
           </h2>
@@ -388,7 +388,6 @@ function Process() {
   return (
     <section className="process wrap" id="jak-pracuje" aria-labelledby="process-title">
       <div className="process__head">
-        <p className="kicker">{process.eyebrow}</p>
         <h2 id="process-title" className="h2">
           {process.title}
         </h2>
@@ -480,7 +479,6 @@ function ForWhom() {
     <section className="who" aria-labelledby="who-title">
       <div className="wrap">
         <div className="who__head">
-          <p className="kicker">{forWhom.eyebrow}</p>
           <h2 id="who-title" className="h2">
             {forWhom.title}
           </h2>
@@ -488,7 +486,6 @@ function ForWhom() {
         <ul className="who__list">
           {forWhom.situations.map((s) => (
             <li key={s.title}>
-              <p className="who__tag">{s.eyebrow}</p>
               <h3>{s.title}</h3>
               <p>{s.description}</p>
             </li>
@@ -591,7 +588,7 @@ function FloatingCta({
     const end = [contactRef.current, footerRef.current].filter(Boolean) as Element[];
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) {
-        if (e.target === heroCta.current) setHeroVisible(e.isIntersecting);
+        if (e.target === heroCta.current) setHeroVisible(e.isIntersecting || e.boundingClientRect.top > 0);
         else seen.set(e.target, e.isIntersecting);
       }
       setEndVisible([...seen.values()].some(Boolean));

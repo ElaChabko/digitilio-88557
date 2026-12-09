@@ -126,8 +126,10 @@ button {
   color: inherit;
 }
 .b2r :focus-visible {
-  outline: 3px solid var(--focus, var(--uv));
-  outline-offset: 3px;
+  /* dwutonowy pierścień: ciemny obrys + jasna obwódka – ≥3:1 na każdej płaszczyźnie, w obu schematach */
+  outline: 3px solid var(--focus, #1c1233);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #ffffff;
   border-radius: 4px;
 }
 
@@ -871,29 +873,35 @@ button {
   max-width: 46rem;
 }
 .b2r-about__stats {
-  margin-top: 2.5rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.4rem 2rem;
-  font-family: var(--serif);
-  font-size: clamp(1.9rem, 1.3rem + 2vw, 3.3rem);
-  line-height: 1.05;
-}
-.b2r-stat__value {
-  color: var(--lime);
-}
-.b2r-stat__hint {
-  font-family: var(--sans);
-  font-size: 0.95rem;
-  line-height: 1.4;
-  margin-top: 0.35rem;
-  color: var(--muted);
+  margin-top: 2.75rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem clamp(1rem, 3vw, 2.5rem);
+  padding-block: 1.75rem;
+  border-block: 1px solid var(--rule);
 }
 .b2r-stat {
-  display: inline-block;
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+}
+.b2r-stat__value {
+  font-family: var(--serif);
+  font-size: clamp(3.1rem, 1.6rem + 5vw, 6.5rem);
+  line-height: 0.95;
+  color: var(--lime);
+  font-variant-numeric: lining-nums;
+}
+.b2r-stat__label {
+  font-family: var(--serif);
+  font-size: clamp(1.1rem, 0.95rem + 0.6vw, 1.6rem);
+  line-height: 1.15;
+  color: var(--fg);
 }
 .b2r-stat__hint {
-  display: block;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: var(--muted);
 }
 .b2r-about__text {
   margin-top: 2.5rem;

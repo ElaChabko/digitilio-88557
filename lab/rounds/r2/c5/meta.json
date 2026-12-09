@@ -1,7 +1,7 @@
 {
   "id": "c5",
   "name": "Szkicownik strategii",
-  "direction": "Strona jak szkicownik konsultantki: ołówek i marker na papierze w kropki, odręcznie narysowane sito i pętla procesu, fioletowe i czerwone dopiski przy prawdziwych liczbach, plamy koloru z postrzępionym brzegiem.",
+  "direction": "Strona jak szkicownik konsultantki: ołówek i marker na papierze w kropki, odręczna lista działań zebrana w jeden priorytet i pętla procesu, fioletowe i czerwone dopiski przy prawdziwych liczbach, plamy koloru z postrzępionym brzegiem.",
   "designer": "C",
   "skills": ["canvas-design", "frontend-design"],
   "kind": "hybrid",

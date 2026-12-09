@@ -57,7 +57,7 @@ import { afterColon, channelNames, cs, facts, pl, sentence, usePrefersDark, useF
 const palette = (dark: boolean) =>
   dark
     ? { Facebook: "#4FD1C1", Instagram: "#B99CFF", grid: "#3a2c58", ink: "#f3eeff", muted: "#c4b6e4" }
-    : { Facebook: "#0A7D74", Instagram: "#6A3FD8", grid: "#ddd3f3", ink: "#1f1238", muted: "#5a4c70" };
+    : { Facebook: "#086A62", Instagram: "#6A3FD8", grid: "#ddd3f3", ink: "#1f1238", muted: "#5a4c70" };
 
 /* ------------------------------------------------------------------ */
 /* Małe elementy                                                       */
@@ -167,30 +167,29 @@ function GrowthChart({ focus }: { focus: Channel | null }) {
   );
 }
 
-function ResultBoard() {
+function HeroBoard() {
   const [focus, setFocus] = useState<Channel | null>(null);
   const c = palette(usePrefersDark());
   return (
-    <div className="d1-growth">
-      <div className="d1-growth__head">
-        <p className="d1-growth__kicker">{cs.growth.items[0].period}</p>
-        <h3 className="d1-growth__title">{sentence(afterColon(cs.growth.title))}</h3>
-      </div>
+    <div className="d1-board">
+      <p className="d1-board__cap">
+        <strong>Obserwujący</strong> <span>{cs.growth.items[0].period}</span>
+      </p>
       <GrowthChart focus={focus} />
-      <ul className="d1-growth__legend" aria-label="Obserwujący według kanału">
+      <ul className="d1-board__legend" aria-label="Obserwujący według kanału">
         {cs.growth.items.map((i) => (
           <li key={i.name}>
             <button
               type="button"
-              className="d1-growth__chan"
+              className="d1-board__chan"
               aria-pressed={focus === i.name}
               onClick={() => setFocus(focus === i.name ? null : (i.name as Channel))}
               onMouseEnter={() => setFocus(i.name as Channel)}
               onMouseLeave={() => setFocus(null)}
             >
-              <span className="d1-growth__swatch" style={{ background: c[i.name as Channel] }} aria-hidden="true" />
-              <span className="d1-growth__name">{i.name}</span>
-              <span className="d1-growth__vals">
+              <span className="d1-board__swatch" style={{ background: c[i.name as Channel] }} aria-hidden="true" />
+              <span className="d1-board__name">{i.name}</span>
+              <span className="d1-board__vals">
                 {i.from} <span aria-hidden="true">→</span>
                 <span className="d1-sr">do</span> <strong>{i.to}</strong>
               </span>
@@ -198,14 +197,9 @@ function ResultBoard() {
           </li>
         ))}
       </ul>
-      <dl className="d1-results">
-        {caseStudy.results.slice(1).map((r) => (
-          <div key={r.label}>
-            <dt>{r.label}</dt>
-            <dd>{r.value}</dd>
-          </div>
-        ))}
-      </dl>
+      <a href="#case-study" className="d1-board__more">
+        Jak do tego doszliśmy
+      </a>
     </div>
   );
 }
@@ -527,7 +521,6 @@ function FloatingCta() {
 export default function DziennikJasny() {
   const [firstAbout, secondAbout] = about.paragraphs;
   const [nameLead, nameRest] = firstAbout.split(brand.person);
-  const proof = caseStudy.results[0];
 
   return (
     <div className="d1" id="top">
@@ -550,18 +543,7 @@ export default function DziennikJasny() {
                 <span className="d1-hero__note">{hero.note}</span>
               </div>
             </div>
-            <figure className="d1-hero__photo">
-              <img
-                src={photos.portrait.src}
-                alt={photos.portrait.alt}
-                width={photos.portrait.width}
-                height={photos.portrait.height}
-              />
-              <figcaption className="d1-hero__proof">
-                <span className="d1-hero__proofval">{proof.value}</span>
-                <span className="d1-hero__prooflabel">{proof.label}</span>
-              </figcaption>
-            </figure>
+            <HeroBoard />
           </div>
         </section>
 
@@ -588,7 +570,17 @@ export default function DziennikJasny() {
               <p className="d1-lede">{caseStudy.lead.split(". ")[0]}.</p>
             </div>
 
-            <ResultBoard />
+            <div className="d1-growth">
+              <h3 className="d1-growth__title">{sentence(afterColon(cs.growth.title))}</h3>
+              <dl className="d1-results">
+                {caseStudy.results.map((r) => (
+                  <div key={r.label}>
+                    <dt>{r.label}</dt>
+                    <dd>{r.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
 
             <div className="d1-case__log">
               <div className="d1-case__loghead">
@@ -639,7 +631,6 @@ export default function DziennikJasny() {
               />
             </div>
             <div className="d1-about__copy">
-              <p className="d1-label d1-label--onplane">{about.eyebrow}</p>
               <h2 id="d1-about-title" className="d1-h2">
                 {about.title}
               </h2>
@@ -725,7 +716,6 @@ export default function DziennikJasny() {
         {/* DLA KOGO + CO ZYSKUJESZ */}
         <section className="d1-section d1-fit" aria-labelledby="d1-fit-title">
           <div className="d1-wrap">
-            <p className="d1-label">{forWhom.eyebrow}</p>
             <h2 id="d1-fit-title" className="d1-h2 d1-h2--wide">
               {forWhom.title}
             </h2>
@@ -757,7 +747,6 @@ export default function DziennikJasny() {
         {/* KONTAKT */}
         <section className="d1-contact" id="kontakt" aria-labelledby="d1-contact-title">
           <div className="d1-wrap d1-contact__in">
-            <p className="d1-label d1-label--onplane">{contact.eyebrow}</p>
             <h2 id="d1-contact-title">{contact.title}</h2>
             <p className="d1-contact__lede">{contact.lede}</p>
             <div className="d1-contact__cta">

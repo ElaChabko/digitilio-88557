@@ -83,7 +83,6 @@ function MarkPath({ d, index, count, progress, still }: { d: string; index: numb
 
 const LOOP = "M72 7 C 30 1, 3 20, 6 42 C 9 67, 47 77, 80 72 C 110 67, 119 46, 112 28 C 105 11, 79 4, 50 9";
 const TICK = "M3 14 C 7 17, 10 21, 13 25 C 18 15, 25 7, 37 2";
-const QUERY = ["M6 12 C 5 3, 24 1, 24 11 C 24 19, 14 19, 15 28", "M15 36 l 0.6 0.9"];
 const UNDER = "M3 9 C 80 3, 200 13, 397 5";
 const STRIKE = "M3 13 C 60 9, 120 14, 200 9 S 330 10, 397 6";
 
@@ -95,7 +94,10 @@ function useFloatingCta() {
     const watched = Array.from(document.querySelectorAll(".a3 [data-cta-stop]"));
     const seen = new Map<Element, boolean>();
     const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => seen.set(e.target, e.isIntersecting));
+      // przycisk w hero blokuje pływający przycisk, dopóki jest widoczny albo jeszcze poniżej ekranu
+      entries.forEach((e) =>
+        seen.set(e.target, e.isIntersecting || (e.target.hasAttribute("data-cta-hero") && e.boundingClientRect.top > 0)),
+      );
       setShow(![...seen.values()].some(Boolean));
     });
     watched.forEach((el) => io.observe(el));
@@ -142,7 +144,7 @@ function Hero() {
   const [first, ...struck] = hero.titleLead.replace(/\.$/, "").split(" ");
   return (
     <section className="plane plane--uv plane--hero" id="top" aria-labelledby="a3-hero-title">
-      <div className="sheet sheet--hero">
+      <div className="hero">
         <h1 id="a3-hero-title" className="hero__title">
           <span className="hero__lead">
             {first}{" "}
@@ -160,8 +162,8 @@ function Hero() {
           </span>{" "}
           <span className="hero__accent">{hero.titleAccent}</span>
         </h1>
-        <div className="hero__act" data-cta-stop>
-          <button className="btn btn--uv" onClick={openContact}>
+        <div className="hero__act" data-cta-stop data-cta-hero>
+          <button className="btn btn--white" onClick={openContact}>
             {hero.cta}
           </button>
           <p className="hero__note">{hero.note}</p>
@@ -239,38 +241,45 @@ function CaseStudy() {
   );
 }
 
+function Stats() {
+  return (
+    <section className="stats-band" aria-labelledby="a3-stats-title">
+      <h2 id="a3-stats-title" className="sr-only">
+        {brand.person} w liczbach
+      </h2>
+      <ul className="stats">
+        {stats.map((s, i) => (
+          <li key={s.value} className={`stat stat--${i}`}>
+            <span className="stat__v">
+              {s.value}
+              <Mark className="stat__under" paths={[UNDER]} viewBox="0 0 400 14" offset={["start 80%", "start 30%"]} />
+            </span>
+            <span className="stat__l">{s.label}</span>
+            <span className="stat__h">{s.hint}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function About() {
   const [firstP] = about.paragraphs;
   const nameAt = firstP.indexOf(brand.person);
   return (
-    <section className="plane plane--uv" id="o-mnie" aria-labelledby="a3-about-title">
-      <div className="about">
-        <ul className="stats">
-          {stats.map((s) => (
-            <li key={s.value}>
-              <span className="stats__v">
-                {s.value}
-                <Mark className="ring ring--white" paths={[LOOP]} viewBox="0 0 120 80" offset={["start 85%", "start 45%"]} />
-              </span>
-              <span className="stats__l">{s.label}</span>
-              <span className="stats__h">{s.hint}</span>
-            </li>
-          ))}
-        </ul>
-        <div className="about__card">
-          <figure className="sheet sheet--photo">
-            <img src={photos.about.src} alt={photos.about.alt} width={photos.about.width} height={photos.about.height} loading="lazy" />
-          </figure>
-          <div className="about__text">
-            <h2 id="a3-about-title" className="big">
-              {about.title}
-            </h2>
-            <p>
-              {firstP.slice(0, nameAt)}
-              <strong>{brand.person}</strong>
-              {firstP.slice(nameAt + brand.person.length)}
-            </p>
-          </div>
+    <section className="plane plane--deep" id="o-mnie" aria-labelledby="a3-about-title">
+      <div className="about__card">
+        <img className="about__photo" src={photos.about.src} alt={photos.about.alt} width={photos.about.width} height={photos.about.height} loading="lazy" />
+        <div className="about__text">
+          <h2 id="a3-about-title" className="big">
+            {about.title}
+          </h2>
+          <p>
+            {firstP.slice(0, nameAt)}
+            <strong>{brand.person}</strong>
+            {firstP.slice(nameAt + brand.person.length)}
+          </p>
+          <p className="about__statement">{about.statement}</p>
         </div>
       </div>
     </section>
@@ -280,14 +289,13 @@ function About() {
 function Problem() {
   return (
     <section className="plane plane--lilac" aria-labelledby="a3-problem-title">
-      <div className="sheet sheet--wide">
+      <div className="flat">
         <h2 id="a3-problem-title" className="big big--ink">
           {problem.title}
         </h2>
         <ul className="queries">
           {problem.items.map((p) => (
             <li key={p.title}>
-              <Mark className="query" paths={QUERY} viewBox="0 0 30 40" stretch={false} offset={["start 90%", "start 50%"]} />
               <h3>{p.title}</h3>
               <p>{p.description}</p>
             </li>
@@ -337,7 +345,6 @@ function Process() {
             </li>
           ))}
         </ol>
-        <Mark className="loopback" paths={["M970 8 C 995 60, 900 74, 500 70 C 140 66, 40 62, 28 18", "M10 36 L 28 12 L 48 34"]} viewBox="0 0 1000 80" offset={["start 95%", "start 50%"]} />
         <p className="process__closing">{process.closing}</p>
       </div>
     </section>
@@ -351,7 +358,7 @@ function Benefits() {
   const firstSentenceEnd = closing.indexOf(".") + 1;
   return (
     <section className="plane plane--lilac" aria-labelledby="a3-benefits-title">
-      <div className="sheet sheet--wide">
+      <div className="flat">
         <h2 id="a3-benefits-title" className="big big--ink benefits__claim">
           {at > 0 ? (
             <>
@@ -375,7 +382,6 @@ function Benefits() {
         <ul className="gains">
           {benefits.items.map((b) => (
             <li key={b.title}>
-              <Mark className="tick" paths={[TICK]} viewBox="0 0 40 28" stretch={false} offset={["start 90%", "start 60%"]} />
               <h3>{b.title}</h3>
               <p>{b.description}</p>
             </li>
@@ -466,6 +472,7 @@ export default function Arkusze() {
         <Hero />
         <References />
         <CaseStudy />
+        <Stats />
         <About />
         <Problem />
         <Services />

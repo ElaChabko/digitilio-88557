@@ -96,8 +96,10 @@ body {
   margin-inline: auto;
 }
 .c1v :focus-visible {
-  outline: 3px solid var(--focus);
+  /* Dwukolorowy pierścień: biały + atrament – widoczny na każdej płaszczyźnie. */
+  outline: 3px solid #22134d;
   outline-offset: 3px;
+  box-shadow: 0 0 0 6px #fff;
 }
 .c1v a {
   color: inherit;
@@ -346,12 +348,7 @@ body {
   font-weight: 600;
   font-size: clamp(1.2rem, 1rem + 1vw, 2.2rem);
   line-height: 1.1;
-  color: var(--lil);
-}
-@media (prefers-color-scheme: dark) {
-  .c1v .h1-lead {
-    color: #d2c6ff;
-  }
+  color: #ddd3fb;
 }
 .c1v .h1-main {
   font-size: clamp(3.3rem, 1.4rem + 7.4vw, 10rem);

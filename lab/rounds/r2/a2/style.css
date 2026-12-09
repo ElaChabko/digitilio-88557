@@ -15,7 +15,8 @@
   --ink: #241047;
   --ink-2: #4f3f73;
   --gold: #f5ad1b;
-  --gold-ink: #9a5800;
+  --gold-ink: #8a4f00;
+  --mark: #e08a00;
   --serif: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
   --sans: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
   --hand: "Caveat", "Segoe Print", cursive;
@@ -75,9 +76,11 @@ body {
   border: 0;
   cursor: pointer;
 }
+/* dwutonowy pierścień: fiolet atramentu + biała obwódka – ≥3:1 na papierze i na fiolecie */
 .a2 :focus-visible {
-  outline: 3px solid var(--gold);
-  outline-offset: 4px;
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
 }
 .a2 h1,
 .a2 h2,
@@ -139,7 +142,7 @@ body {
 }
 .pen path {
   fill: none;
-  stroke: var(--gold);
+  stroke: var(--mark);
   stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -273,84 +276,63 @@ body {
   }
 }
 
-/* ---------- okładka ---------- */
+/* ---------- okładka = szpalta korekty ---------- */
 
 .cover {
   position: relative;
   background:
-    radial-gradient(48% 60% at 74% 58%, rgb(140 100 230 / 0.55), transparent 70%),
-    radial-gradient(40% 40% at 10% 100%, rgb(245 173 27 / 0.12), transparent 70%),
+    radial-gradient(50% 70% at 85% 0%, rgb(140 100 230 / 0.6), transparent 70%),
+    radial-gradient(40% 50% at 0% 100%, rgb(245 173 27 / 0.16), transparent 70%),
     var(--violet);
-  color: #fff;
-  overflow: hidden;
+  padding: clamp(0.5rem, 2vw, 1.5rem) clamp(0.75rem, 3vw, 3rem) clamp(3rem, 6vw, 5rem);
 }
-.cover__in {
+.galley {
   position: relative;
-  width: min(100% - 2.5rem, 90rem);
+  width: min(100%, 86rem);
   margin-inline: auto;
-  min-height: min(calc(100svh - 4.4rem), 62rem);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-rows: auto auto 1fr;
-  padding-bottom: clamp(2rem, 4vw, 3.5rem);
+  background: #fdfbff;
+  color: var(--ink);
+  box-shadow: 0 2px 3px rgb(20 6 50 / 0.15), 0 50px 90px -40px rgb(10 0 40 / 0.7);
+  padding: clamp(1.1rem, 3vw, 2.5rem) clamp(1.25rem, 5vw, 5rem) clamp(2.25rem, 5vh, 4.5rem);
 }
-.cover__strap {
-  grid-column: 1 / -1;
+.galley__slug {
   display: flex;
-  justify-content: space-between;
+  align-items: baseline;
   gap: 1rem;
-  border-top: 2px solid var(--lilac);
-  border-bottom: 1px solid rgb(205 185 245 / 0.5);
-  padding: 0.5rem 0;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: 0.4rem 0;
+  font-size: 0.85rem;
   font-family: var(--serif);
   font-style: italic;
-  font-size: 0.95rem;
-  color: var(--lilac);
 }
-.cover__mast {
-  grid-column: 1 / -1;
-  position: relative;
-  z-index: 1;
-  font-family: var(--serif);
-  font-weight: 800;
-  font-optical-sizing: auto;
-  font-size: min(17.5vw, 21rem);
-  line-height: 0.82;
-  letter-spacing: -0.035em;
-  color: var(--lilac);
-  margin: 0.1em 0 0 -0.04em;
+.galley__role {
+  margin-left: auto;
+  text-align: right;
 }
-.cover__ela {
-  position: absolute;
-  z-index: 2;
-  left: 47%;
-  bottom: 0;
-  height: 92%;
-  width: auto;
-  max-width: none !important;
-  filter: drop-shadow(0 30px 50px rgb(20 6 50 / 0.45));
+.galley__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, 17rem);
+  gap: 2rem clamp(2rem, 5vw, 5rem);
+  align-items: end;
+  margin-top: clamp(1.75rem, 5vh, 3.5rem);
 }
 .cover__main {
-  grid-column: 1;
-  grid-row: 3;
   position: relative;
-  z-index: 3;
-  align-self: end;
-  padding-top: 2.5rem;
 }
 .cover__title {
   font-family: var(--serif);
   font-weight: 500;
-  font-size: clamp(2.15rem, 1rem + 3.6vw, 5.4rem);
+  font-size: clamp(2.1rem, min(10.5vw, 9.2vh), 8.5rem);
   letter-spacing: -0.02em;
   line-height: 1.02;
-  max-width: 13ch;
+  max-width: 17ch;
 }
 .cover__lead {
   display: block;
   font-style: italic;
-  color: var(--lilac);
   font-weight: 400;
+  color: var(--ink-2);
 }
 .ringed {
   position: relative;
@@ -372,87 +354,62 @@ body {
   flex-wrap: wrap;
   align-items: center;
   gap: 1rem 1.5rem;
-  margin-top: clamp(2.5rem, 5vw, 4rem);
+  margin-top: clamp(2rem, 5vh, 3.5rem);
 }
 .cover__act .btn {
   font-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
 }
 .cover__arrow {
   position: absolute;
-  width: 4rem;
+  width: 3.6rem;
   height: auto;
   left: clamp(9rem, 14vw, 14rem);
-  top: -4.2rem;
+  top: -3.6rem;
 }
 .cover__arrow path {
   transition-delay: 1.3s !important;
 }
 .cover__note {
-  font-size: 1.45rem;
-  color: var(--gold);
+  font-size: 1.5rem;
+  color: var(--gold-ink);
 }
-.cover__lines {
-  grid-column: 2;
-  grid-row: 3;
-  position: relative;
-  z-index: 3;
-  align-self: end;
-  justify-self: end;
+.galley__margin {
   display: grid;
-  gap: 0.9rem;
-  max-width: 13rem;
-  text-align: right;
-  font-family: var(--serif);
-  font-size: 1rem;
-  line-height: 1.3;
-  color: #fff;
-  text-shadow: 0 1px 12px rgb(30 10 70 / 0.6);
+  gap: 1.6rem;
+  border-left: 1px dashed rgb(36 16 71 / 0.35);
+  padding-left: 1.5rem;
+  padding-bottom: 0.5rem;
 }
-.cover__lines a {
+.galley__margin li {
+  display: grid;
+  grid-template-columns: 1.8rem minmax(0, 1fr);
+  gap: 0.5rem;
+  align-items: start;
+}
+.galley__margin a {
+  font-size: 1.45rem;
+  line-height: 1.15;
+  color: var(--gold-ink);
   text-decoration: none;
+  transform: rotate(-1.5deg);
+  transform-origin: left;
 }
-.cover__lines a:hover {
+.galley__margin a:hover {
   text-decoration: underline;
 }
-.cover__lines strong {
-  display: block;
-  font-size: 1.6rem;
-  font-weight: 700;
-  color: var(--gold);
-}
-
-@media (max-width: 1599px) {
-  .cover__lines {
-    display: none !important;
-  }
+.pen-tick {
+  width: 1.7rem;
+  height: auto;
+  margin-top: 0.3rem;
 }
 @media (max-width: 900px) {
-  .cover__in {
+  .galley__body {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto auto 1fr;
-    min-height: 0;
-    padding-bottom: 0;
   }
-  .cover__strap span + span {
-    text-align: right;
+  .galley__margin {
+    display: none;
   }
-  .cover__mast {
-    font-size: 20.5vw;
-  }
-  .cover__main {
-    grid-row: 3;
-    padding-top: 1.75rem;
-  }
-  .cover__ela {
-    position: relative;
-    grid-row: 4;
-    left: auto !important;
-    height: auto;
-    width: 92% !important;
-    max-width: 26rem !important;
-    margin: -1rem -8% 0 auto;
-  }
-  .cover__lines {
+  .galley__role {
     display: none;
   }
   .cover__arrow {
@@ -1324,4 +1281,39 @@ body {
   .float-cta__short {
     display: inline;
   }
+}
+
+.page--violet .pen path {
+  stroke: var(--gold);
+}
+.btn--ink {
+  background: var(--violet);
+  color: #fff;
+}
+.btn--ink:hover {
+  background: var(--violet-2);
+}
+
+/* liczby w kroju bezszeryfowym: włoskowate cyfry Bodoni myliły 4 z 1 */
+.a2 :is(.feature__from, .feature__to, .feature__facts dt, .factbox dt, .bars__val strong, .steps__n) {
+  font-family: var(--sans) !important;
+  font-style: normal !important;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-variation-settings: normal !important;
+  letter-spacing: -0.04em;
+}
+.a2 .feature__to {
+  font-weight: 800;
+}
+.a2 .feature__from {
+  font-weight: 600;
+}
+.a2 .factbox dt,
+.a2 .feature__facts dt,
+.a2 .steps__n {
+  font-weight: 800;
+}
+.a2 .bars__val strong {
+  font-weight: 700;
+  font-size: 1.5rem;
 }

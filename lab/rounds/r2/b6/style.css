@@ -75,7 +75,7 @@ button {
   --surface: #fff;
   --night: #17131f;
   --on-violet: #fff;
-  --on-violet-muted: hsl(266 60% 92% / 0.86);
+  --on-violet-muted: hsl(266 70% 95%);
   --btn-bg: var(--ink);
   --btn-fg: #fff;
   --ring: hsl(263 60% 45%);
@@ -134,9 +134,11 @@ button {
   color: inherit;
 }
 .b6 :focus-visible {
+  /* dwutonowy pierścień: ciemny obrys + jasna obwódka – ≥3:1 na każdej płaszczyźnie, w obu schematach */
   outline: 3px solid var(--ring);
-  outline-offset: 3px;
-  border-radius: 6px;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #ffffff;
+  border-radius: 4px;
 }
 
 .b6-wrap {
@@ -470,15 +472,11 @@ button {
 .b6-hero__accent {
   display: block;
   margin-top: 0.08em;
-  background: linear-gradient(100deg, hsl(263 40% 30%) 0%, hsl(263 50% 48%) 55%, hsl(270 42% 62%) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  padding-bottom: 0.08em;
+  color: hsl(263 50% 42%);
 }
 @media (prefers-color-scheme: dark) {
   .b6-hero__accent {
-    background-image: linear-gradient(100deg, hsl(266 80% 86%) 0%, hsl(266 70% 76%) 55%, hsl(235 80% 82%) 100%);
+    color: hsl(266 80% 82%);
   }
 }
 .b6-hero__cta {
@@ -943,19 +941,6 @@ button {
     gap: clamp(3rem, 7vw, 7rem);
   }
 }
-.b6-problem__art {
-  margin-top: 2.5rem;
-  width: min(100%, 22rem);
-}
-.b6-shape {
-  fill: url(#b6-shape-g);
-}
-.b6-shape--1 {
-  opacity: 0.65;
-}
-.b6-shape--2 {
-  opacity: 0.35;
-}
 .b6-problem__list {
   display: grid;
   align-content: start;
@@ -1000,64 +985,51 @@ button {
 .b6-services__head {
   max-width: 46rem;
 }
-.b6-services__panel {
+.b6-services__rows {
   margin-top: clamp(3rem, 5vw, 4.5rem);
-  display: grid;
-  border-radius: 36px;
-  background: var(--surface);
-  box-shadow: 0 40px 80px -50px hsl(263 50% 30% / 0.45);
-  overflow: hidden;
-}
-@media (min-width: 760px) {
-  .b6-services__panel {
-    grid-template-columns: 1fr 1fr;
-  }
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid hsl(263 33% 35% / 0.28);
 }
 .b6-service {
-  position: relative;
-  padding: clamp(1.75rem, 3.5vw, 3rem);
-  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 0.4rem 1rem;
+  padding-block: clamp(1.5rem, 3vw, 2.25rem);
+  border-bottom: 1px solid hsl(263 33% 35% / 0.28);
 }
-.b6-service:first-child {
-  border-top: 0;
-}
-@media (min-width: 760px) {
-  .b6-service:nth-child(2) {
-    border-top: 0;
-  }
-  .b6-service:nth-child(odd) {
-    border-right: 1px solid var(--line);
-  }
+.b6-service__num {
+  grid-row: span 2;
+  font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem);
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
 }
 .b6-service h3 {
-  font-size: clamp(1.25rem, 1rem + 0.8vw, 1.65rem);
-  margin-bottom: 0.75rem;
-  max-width: 18ch;
+  font-size: clamp(1.25rem, 1rem + 0.9vw, 1.85rem);
+  line-height: 1.25;
+  text-wrap: balance;
 }
 .b6-service p {
   color: var(--muted);
+  max-width: 60ch;
 }
-.b6-service::before {
-  content: "";
-  display: block;
-  width: 2.75rem;
-  height: 2.75rem;
-  margin-bottom: 1.5rem;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, var(--heather), var(--glow));
-  box-shadow: 0 10px 24px -8px hsl(263 60% 50% / 0.55);
+@media (min-width: 900px) {
+  .b6-service {
+    grid-template-columns: 5rem minmax(0, 5fr) minmax(0, 6fr);
+    gap: 2.5rem;
+    align-items: baseline;
+  }
+  .b6-service__num {
+    grid-row: auto;
+  }
 }
-.b6-service:nth-child(2)::before {
-  border-radius: 14px;
-  background: linear-gradient(135deg, var(--peri), var(--glow));
-}
-.b6-service:nth-child(3)::before {
-  border-radius: 50% 50% 14px 50%;
-  background: linear-gradient(135deg, var(--heather), var(--peri));
-}
-.b6-service:nth-child(4)::before {
-  border-radius: 50%;
-  background: conic-gradient(from 200deg, var(--glow), var(--heather), var(--peri), var(--glow));
+@media (prefers-color-scheme: dark) {
+  .b6-services__rows,
+  .b6-service {
+    border-color: hsl(266 30% 40% / 0.5);
+  }
 }
 .b6-services__closing {
   margin-top: 2.5rem;
@@ -1381,9 +1353,9 @@ button {
   border-radius: 40px;
   color: var(--on-violet);
   background:
-    radial-gradient(60% 120% at 0% 100%, hsl(235 80% 70% / 0.55), transparent 60%),
-    radial-gradient(60% 120% at 100% 0%, hsl(270 70% 75% / 0.6), transparent 60%),
-    linear-gradient(135deg, hsl(263 40% 30%), hsl(263 50% 44%));
+    radial-gradient(60% 120% at 0% 100%, hsl(235 80% 62% / 0.3), transparent 60%),
+    radial-gradient(60% 120% at 100% 0%, hsl(270 70% 70% / 0.3), transparent 60%),
+    linear-gradient(135deg, hsl(263 45% 24%), hsl(263 50% 36%));
 }
 .b6-callout__title {
   font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem);
@@ -1658,4 +1630,12 @@ button {
   .b6-btn {
     transition: none;
   }
+}
+
+/* pierścień fokusu na ciemnych i fioletowych płaszczyznach */
+.b6-case,
+.b6-callout,
+.b6-contact,
+.b6-footer {
+  --ring: hsl(266 90% 86%);
 }

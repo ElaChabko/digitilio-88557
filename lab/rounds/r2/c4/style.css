@@ -50,7 +50,7 @@ body {
   --ink-2: #54487f;
   --vio: #6b4ee6;
   --rose: #e0457b;
-  --rose-ink: #b8235a;
+  --rose-ink: #9e1b4c;
   --contour: #cbbfef;
   --b0: #6b4ee6;
   --b1: #8f74ea;
@@ -101,8 +101,10 @@ body {
   margin-inline: auto;
 }
 .c4m :focus-visible {
-  outline: 3px solid var(--rose);
+  /* Dwukolorowy pierścień: biały + atrament – widoczny na każdej płaszczyźnie. */
+  outline: 3px solid #2a1d5c;
   outline-offset: 3px;
+  box-shadow: 0 0 0 6px #fff;
 }
 .c4m a {
   color: inherit;
@@ -171,7 +173,10 @@ body {
   margin-bottom: 1rem;
 }
 .c4m .label--light {
-  color: #ff9cbf;
+  color: #ffd0e1;
+}
+.c4m .contact .label--light {
+  color: #fff;
 }
 .c4m .lede {
   font-size: clamp(1.06rem, 1rem + 0.3vw, 1.28rem);

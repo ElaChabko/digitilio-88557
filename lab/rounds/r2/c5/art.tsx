@@ -87,63 +87,40 @@ function Svg({ vb, className, children }: { vb: string; className: string; child
 }
 
 /**
- * Hero: szkic sita. Na górze słowa z kitu (kanały z opisu problemu) i bazgroły,
- * sito, pod nim trzy decyzje.
+ * Hero: strona z notatnika. Po lewej odręczna lista działań (słowa z kitu) z pustymi
+ * kratkami, nawias zbiera je w jedno, strzałka prowadzi do zakreślonego słowa
+ * „priorytety” (z kroku 2 procesu). Bez skreślania konkretnych kanałów – to nie jest porada.
  */
-export function SieveSketch({ words, outcomes }: { words: string[]; outcomes: [string, string, string] }) {
-  const pos: [number, number, number][] = [
-    [90, 70, -8],
-    [330, 52, 5],
-    [180, 150, 4],
-    [420, 140, -6],
-    [70, 220, 3],
-    [300, 228, -3],
-  ];
+export function ListSketch({ words, target }: { words: string[]; target: string }) {
+  const top = 70;
+  const gap = 66;
+  const rows = words.slice(0, 6);
+  const bottom = top + (rows.length - 1) * gap;
+  const mid = (top + bottom) / 2;
   return (
-    <Svg vb="0 0 560 640" className="sieve">
-      {words.slice(0, 6).map((w, i) => (
-        <text
-          key={w}
-          x={pos[i][0]}
-          y={pos[i][1]}
-          transform={`rotate(${pos[i][2]} ${pos[i][0]} ${pos[i][1]})`}
-          className="sk-word"
-        >
-          {w}
-        </text>
-      ))}
-      <path d={scribble(250, 110, 60, 40, 5, 10)} className="sk-pencil" />
-      <path d={scribble(470, 220, 50, 40, 7, 9)} className="sk-pencil" />
-      {/* lejek-sito */}
-      <path d={rLine(30, 290, 530, 290, 11)} className="sk-ink" />
-      <path d={rLine(30, 290, 200, 380, 12)} className="sk-ink" />
-      <path d={rLine(530, 290, 360, 380, 13)} className="sk-ink" />
-      <path d={rLine(200, 380, 360, 380, 14)} className="sk-ink" />
-      {[60, 110, 160, 210, 260, 310, 360, 410, 460, 500].map((x, i) => (
-        <path key={x} d={rLine(x, 300, x + (280 - x) * 0.32, 372, 20 + i, 1.4)} className="sk-hatch" />
-      ))}
-      {/* trzy wyjścia */}
-      <path d={rArrow(230, 392, 110, 470, 31)} className="sk-vio" />
-      <path d={rArrow(280, 392, 280, 474, 32, 0)} className="sk-vio" />
-      <path d={rArrow(330, 392, 450, 470, 33, -0.18)} className="sk-vio" />
-      <path d={rEllipse(110, 540, 92, 58, 41)} className="sk-red" />
-      <text x="110" y="548" className="sk-out" textAnchor="middle">
-        {outcomes[0]}
+    <Svg vb="0 0 600 560" className="sieve list-sketch">
+      {rows.map((w, i) => {
+        const y = top + i * gap;
+        return (
+          <g key={w}>
+            <path d={`${rLine(30, y - 18, 54, y - 18, 300 + i, 1.4)} ${rLine(54, y - 18, 54, y + 6, 310 + i, 1.4)} ${rLine(54, y + 6, 30, y + 6, 320 + i, 1.4)} ${rLine(30, y + 6, 30, y - 18, 330 + i, 1.4)}`} className="sk-pencil-thin" />
+            <text x="72" y={y + 4} className="sk-word" transform={`rotate(${(i % 3) - 1} 72 ${y})`}>
+              {w}
+            </text>
+          </g>
+        );
+      })}
+      {/* nawias zbierający listę */}
+      <path
+        d={`M262 ${top - 26} C292 ${top - 20} 286 ${mid - 30} 300 ${mid - 8} C306 ${mid} 314 ${mid} 322 ${mid} C314 ${mid} 306 ${mid} 300 ${mid + 8} C286 ${mid + 30} 292 ${bottom + 20} 262 ${bottom + 26}`}
+        className="sk-ink"
+      />
+      <path d={rArrow(334, mid, 392, mid, 340, 0.12)} className="sk-vio" />
+      <path d={rEllipse(488, mid, 100, 58, 350)} className="sk-red" />
+      <text x="488" y={mid + 10} textAnchor="middle" className="sk-out">
+        {target}
       </text>
-      <path d={rEllipse(280, 540, 66, 40, 42)} className="sk-pencil-thin" />
-      <text x="280" y="532" className="sk-out sk-out--sm" textAnchor="middle">
-        <tspan x="280">{outcomes[1].split(" ")[0]}</tspan>
-        <tspan x="280" dy="26">
-          {outcomes[1].split(" ").slice(1).join(" ")}
-        </tspan>
-      </text>
-      <text x="450" y="532" className="sk-out sk-out--sm sk-out--muted" textAnchor="middle">
-        <tspan x="450">{outcomes[2].split(" ")[0]}</tspan>
-        <tspan x="450" dy="26">
-          {outcomes[2].split(" ").slice(1).join(" ")}
-        </tspan>
-      </text>
-      <path d={rLine(388, 512, 512, 556, 51, 1.6)} className="sk-red-thin" />
+      <path d={rLine(410, mid + 78, 566, mid + 72, 360, 1.6)} className="sk-vio" />
     </Svg>
   );
 }

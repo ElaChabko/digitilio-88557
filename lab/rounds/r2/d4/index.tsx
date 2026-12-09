@@ -7,8 +7,7 @@
 import "@lab/kit/tailwind.css";
 import "./style.css";
 
-import { useRef, useState, type ReactNode } from "react";
-import { useMotionValueEvent, useReducedMotion, useScroll } from "framer-motion";
+import { useState, type ReactNode } from "react";
 import { FileText, Menu } from "lucide-react";
 import {
   Bar,
@@ -80,10 +79,10 @@ function Btn({ label, tone = "plum" }: { label: string; tone?: "plum" | "saffron
 }
 
 /** Pasek nad działem: nazwa działu po lewej, pagina po prawej. */
-function RunningHead({ section, folio, tone }: { section: string; folio: number; tone?: "onplum" }) {
+function RunningHead({ section, folio, tone }: { section?: string; folio: number; tone?: "onplum" }) {
   return (
     <div className={`d4-running ${tone === "onplum" ? "d4-running--onplum" : ""}`}>
-      <span>{section}</span>
+      <span>{section ?? ""}</span>
       <span className="d4-running__folio">s. {folio}</span>
     </div>
   );
@@ -99,6 +98,19 @@ function Figure({ n, title, children, source }: { n: number; title: string; chil
       {children}
       {source && <p className="d4-fig__source">{source}</p>}
     </figure>
+  );
+}
+
+/** Cyfry w tytułach składamy w sansie (włosowe kreski Bodoni zmieniały 443 w „113”). */
+function withSansNumbers(text: string) {
+  return text.split(/(\d[\d\u00a0\u202f]*)/).map((part, i) =>
+    /^\d/.test(part) ? (
+      <span key={i} className="d4-num">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
   );
 }
 
@@ -349,105 +361,6 @@ function MonthsChart() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Ryc. 3 – lipiec: skąd są odbiorcy                                    */
-/* ------------------------------------------------------------------ */
-
-function LocalityChart() {
-  const [sel, setSel] = useState<Channel>("Facebook");
-  return (
-    <Figure n={3} title="Odbiorcy w lipcu: udział Polski i Zgorzelca w społeczności">
-      <div className="d4-loc" role="group" aria-label="Wybierz kanał, aby zobaczyć źródło danych">
-        {channelNames.map((ch) => {
-          const l = facts.locality[ch];
-          return (
-            <button
-              key={ch}
-              type="button"
-              className="d4-loc__row"
-              aria-pressed={sel === ch}
-              onClick={() => setSel(ch)}
-              onMouseEnter={() => setSel(ch)}
-            >
-              <span className="d4-loc__name">{ch}</span>
-              <span className="d4-loc__track" aria-hidden="true">
-                <span className="d4-loc__pl" style={{ width: `${l.poland}%` }}>
-                  <span className="d4-loc__town" style={{ width: `${(l.town / l.poland) * 100}%` }} />
-                </span>
-              </span>
-              <span className="d4-loc__nums">
-                <span>
-                  <strong>{pl(l.poland, 1)}%</strong> z Polski
-                </span>
-                <span>
-                  <strong>{pl(l.town, 1)}%</strong> Zgorzelec
-                </span>
-              </span>
-            </button>
-          );
-        })}
-      </div>
-      <ul className="d4-legend d4-legend--loc" aria-hidden="true">
-        <li>
-          <span className="d4-loc__key d4-loc__key--town" />
-          Zgorzelec
-        </li>
-        <li>
-          <span className="d4-loc__key d4-loc__key--pl" />
-          Polska
-        </li>
-        <li>
-          <span className="d4-loc__key d4-loc__key--rest" />
-          pozostali
-        </li>
-      </ul>
-      <p className="d4-fig__quote" aria-live="polite">
-        <span className="d4-fig__quote-ch">{sel}.</span> {facts.locality[sel].sentence}
-      </p>
-    </Figure>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* Ryc. 4 – osiem kroków projektu, podświetlane przy przewijaniu         */
-/* ------------------------------------------------------------------ */
-
-function FlowTimeline() {
-  const ref = useRef<HTMLOListElement>(null);
-  const reduce = useReducedMotion();
-  const steps = cs.summary.flow;
-  const [lit, setLit] = useState(reduce ? steps.length : 0);
-  const [hover, setHover] = useState<number | null>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 85%", "end 45%"] });
-  useMotionValueEvent(scrollYProgress, "change", (p) => {
-    if (!reduce) setLit(Math.max(1, Math.ceil(p * steps.length)));
-  });
-
-  return (
-    <Figure n={4} title={cs.summary.intro ?? cs.summary.title}>
-      <ol className="d4-flow" ref={ref} onMouseLeave={() => setHover(null)}>
-        {steps.map((s, i) => {
-          const on = hover !== null ? i <= hover : i < lit;
-          return (
-            <li
-              key={s.label}
-              className="d4-flow__step"
-              data-on={on || undefined}
-              data-current={(hover !== null ? i === hover : i === lit - 1) || undefined}
-              onMouseEnter={() => setHover(i)}
-            >
-              <span className="d4-flow__dot" aria-hidden="true">
-                {i + 1}
-              </span>
-              <span className="d4-flow__label">{s.label}</span>
-            </li>
-          );
-        })}
-      </ol>
-    </Figure>
-  );
-}
-
-/* ------------------------------------------------------------------ */
 /* Referencje                                                          */
 /* ------------------------------------------------------------------ */
 
@@ -534,14 +447,14 @@ function References() {
 /* ------------------------------------------------------------------ */
 
 function Feature() {
-  const { start, d1, d2, d3, growth, spotlight, note, channels, summary, finale } = cs;
+  const { d3, growth, spotlight } = cs;
   return (
     <article className="d4-feature" id="case-study" aria-labelledby="d4-case-title">
       <div className="d4-wrap">
         <RunningHead section="Case study" folio={3} />
         <header className="d4-feature__head">
           <h2 id="d4-case-title" className="d4-feature__title">
-            {caseStudy.title}
+            {withSansNumbers(caseStudy.title)}
           </h2>
           <dl className="d4-standfirst">
             <div>
@@ -552,163 +465,44 @@ function Feature() {
               <dt>Branża</dt>
               <dd>{caseStudy.industry}</dd>
             </div>
-            <div>
-              <dt>Zakres</dt>
-              <dd>{caseStudy.scope}</dd>
-            </div>
           </dl>
         </header>
 
         <div className="d4-story">
-          <p className="d4-lead">{caseStudy.lead}</p>
-
           <div className="d4-story__row">
-            <div className="d4-cols">
-              <h3 className="d4-crosshead">{start.title}</h3>
-              <p>{start.paragraphs[0]}</p>
-              <p>{start.paragraphs[1]}</p>
-              <p>{start.paragraphs[2]}</p>
+            <div className="d4-cols d4-cols--single">
+              <p className="d4-lead">{caseStudy.lead}</p>
+              <p>{d3.intro[2]}</p>
+              <p>{d3.paragraphs[3]}</p>
             </div>
-            <SlopeChart />
+            <MonthsChart />
           </div>
-
-          <aside className="d4-factbox" aria-label="Pierwszy, niepełny miesiąc kampanii">
-            <p className="d4-factbox__text">{start.paragraphs[3]}</p>
-            <dl className="d4-factbox__figs">
-              {start.stats?.map((s) => (
-                <div key={s.label}>
-                  <dd>
-                    {s.value.replace(/\+$/, "")}
-                    {s.value.endsWith("+") && <span className="d4-stats__plus">+</span>}
-                  </dd>
-                  <dt>{s.label}</dt>
-                </div>
-              ))}
-            </dl>
-          </aside>
-
-          <section className="d4-decision" aria-labelledby="d4-dec1">
-            <header className="d4-decision__head">
-              <p className="d4-decision__n" aria-hidden="true">
-              {d1.number}
-            </p>
-            <h3 id="d4-dec1" className="d4-crosshead d4-crosshead--big">
-              {sentence(afterColon(d1.title))}
-            </h3>
-            </header>
-            <div className="d4-cols">
-              <p>{d1.paragraphs[0]}</p>
-              <p>{d1.paragraphs[2]}</p>
-            </div>
-            {d1.flow && (
-              <ol className="d4-path" aria-label="Ścieżka kampanii">
-                {d1.flow.map((f) => (
-                  <li key={f.label}>{f.label}</li>
-                ))}
-              </ol>
-            )}
-            {d1.statement && <PullQuote>{d1.statement}</PullQuote>}
-          </section>
-
-          <section className="d4-decision" aria-labelledby="d4-dec2">
-            <header className="d4-decision__head">
-              <p className="d4-decision__n" aria-hidden="true">
-              {d2.number}
-            </p>
-            <h3 id="d4-dec2" className="d4-crosshead d4-crosshead--big">
-              {sentence(afterColon(d2.title))}
-            </h3>
-            </header>
-            <div className="d4-cols">
-              <p>{d2.paragraphs[0]}</p>
-              <p>{d2.paragraphs[2]}</p>
-            </div>
-            <PullQuote>{d2.paragraphs[1]}</PullQuote>
-          </section>
-
-          <section className="d4-decision d4-decision--chart" aria-labelledby="d4-dec3">
-            <header className="d4-decision__head">
-              <p className="d4-decision__n" aria-hidden="true">
-              {d3.number}
-            </p>
-            <h3 id="d4-dec3" className="d4-crosshead d4-crosshead--big">
-              {sentence(afterColon(d3.title))}
-            </h3>
-            </header>
-            <div className="d4-story__row">
-              <div className="d4-cols d4-cols--single">
-                <p>{d3.intro[0]}</p>
-                <p>{d3.intro[1]}</p>
-                <p>{d3.paragraphs[2]}</p>
-                <p>{d3.paragraphs[3]}</p>
-              </div>
-              <MonthsChart />
-            </div>
-            {d3.statement && <PullQuote>{d3.statement}</PullQuote>}
-          </section>
+          {d3.statement && <PullQuote>{d3.statement}</PullQuote>}
         </div>
       </div>
 
-      {/* Rozkładówka na śliwkowym polu: rezultat */}
+      {/* Śliwkowy pasek z wynikiem */}
       <div className="d4-spread">
         <div className="d4-wrap">
           <RunningHead section={growth.eyebrow ?? "Rezultat"} folio={4} tone="onplum" />
-          <h3 className="d4-spread__title">{sentence(afterColon(growth.title))}</h3>
-          <div className="d4-spread__grid">
-            <div className="d4-spread__big">
-              {growth.items.map((g) => (
-                <p key={g.name} className="d4-bignum">
-                  <span className="d4-bignum__v">
-                    {g.from} <span aria-hidden="true">→</span>
-                    <span className="d4-sr"> do </span> {g.to}
-                  </span>
-                  <span className="d4-bignum__l">obserwujących, {g.name}</span>
-                </p>
-              ))}
-              <div className="d4-spot">
-                <p className="d4-spot__v">{spotlight.value}</p>
-                <p className="d4-spot__l">{spotlight.label}</p>
-                {spotlight.statement && <PullQuote tone="onplum">{spotlight.statement}</PullQuote>}
-              </div>
-            </div>
-            <div className="d4-spread__figs">
-              <LocalityChart />
-              <div className="d4-channels">
-                <p className="d4-channels__intro">{channels.intro}</p>
-                {channels.channels.map((ch) => (
-                  <div key={ch.name} className="d4-channels__item">
-                    <h4>{ch.name}</h4>
-                    <p>{ch.description}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="d4-wrap">
-        <div className="d4-close">
-          <div className="d4-close__flow">
-            <h3 className="d4-crosshead">{summary.title}</h3>
-            <p className="d4-close__opening">{summary.opening}</p>
-            <FlowTimeline />
-          </div>
-          <aside className="d4-note" aria-labelledby="d4-note-title">
-            <h4 id="d4-note-title" className="d4-note__title">
-              {note.eyebrow}
-            </h4>
-            {note.paragraphs.map((p) => (
-              <p key={p.slice(0, 24)}>{p}</p>
+          <div className="d4-results">
+            {growth.items.map((g) => (
+              <p key={g.name} className="d4-bignum">
+                <span className="d4-bignum__v">
+                  {g.from} <span aria-hidden="true">→</span>
+                  <span className="d4-sr"> do </span> {g.to}
+                </span>
+                <span className="d4-bignum__l">obserwujących, {g.name}</span>
+              </p>
             ))}
-          </aside>
-        </div>
-        <div className="d4-feature__end">
-          <p className="d4-feature__final">{finale.statement}</p>
-          <div className="d4-feature__actions">
-            <Btn label={finale.ctaButton ?? cta.primaryAlt} />
-            <a href={caseStudyHref} className="d4-link">
-              Przeczytaj całe case study
+            <p className="d4-bignum">
+              <span className="d4-bignum__v d4-bignum__v--saffron">{spotlight.value}</span>
+              <span className="d4-bignum__l">{spotlight.label}</span>
+            </p>
+          </div>
+          <div className="d4-feature__actions d4-feature__actions--onplum">
+            <a href={caseStudyHref} className="d4-link d4-link--onplum">
+              Czytaj całe case study
             </a>
           </div>
         </div>
@@ -807,18 +601,13 @@ export default function ReportazZDanymi() {
                 <span className="d4-cover__accent">{hero.titleAccent}</span>
               </h1>
               <div className="d4-cover__cta">
-                <Btn label={hero.cta} tone="saffron" />
+                <Btn label={hero.cta} tone="plum" />
                 <span>{hero.note}</span>
               </div>
             </div>
-            <figure className="d4-cover__photo">
-              <img
-                src={photos.portrait.src}
-                alt={photos.portrait.alt}
-                width={photos.portrait.width}
-                height={photos.portrait.height}
-              />
-            </figure>
+            <div className="d4-cover__fig">
+              <SlopeChart />
+            </div>
           </div>
         </section>
 
@@ -905,7 +694,7 @@ export default function ReportazZDanymi() {
         {/* O MNIE – profil */}
         <section className="d4-section d4-profile" id="o-mnie" aria-labelledby="d4-about-title">
           <div className="d4-wrap">
-            <RunningHead section={about.eyebrow} folio={8} />
+            <RunningHead folio={8} />
             <div className="d4-profile__grid">
               <figure className="d4-profile__photo">
                 <img
@@ -970,7 +759,7 @@ export default function ReportazZDanymi() {
         {/* DLA KOGO + CO ZYSKUJESZ */}
         <section className="d4-section d4-fit" aria-labelledby="d4-fit-title">
           <div className="d4-wrap">
-            <RunningHead section={forWhom.eyebrow} folio={9} />
+            <RunningHead folio={9} />
             <h2 id="d4-fit-title" className="d4-h2">
               {forWhom.title}
             </h2>
@@ -1005,7 +794,7 @@ export default function ReportazZDanymi() {
         {/* KONTAKT – ostatnia strona */}
         <section className="d4-back" id="kontakt" aria-labelledby="d4-contact-title">
           <div className="d4-wrap">
-            <RunningHead section={contact.eyebrow} folio={10} tone="onplum" />
+            <RunningHead folio={10} tone="onplum" />
             <div className="d4-back__grid">
               <h2 id="d4-contact-title" className="d4-back__title">
                 {contact.title}

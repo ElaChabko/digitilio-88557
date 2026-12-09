@@ -92,9 +92,11 @@ body {
   background: none;
   border: 0;
 }
+/* dwutonowy pierścień: atrament + biała obwódka – ≥3:1 na papierze, lawendzie i fiolecie */
 .a1 :focus-visible {
-  outline: 3px solid var(--red);
-  outline-offset: 4px;
+  outline: 3px solid var(--ink-deep);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
   border-radius: 3px;
 }
 .a1 h1,
@@ -390,6 +392,18 @@ body {
   justify-content: center;
   padding-block: clamp(2.5rem, 8vw, 7rem);
 }
+@media (min-width: 900px) {
+  .hero {
+    min-height: 0;
+    padding-block: clamp(2rem, 5vh, 4.5rem);
+  }
+  .hero__sign {
+    margin-bottom: clamp(1rem, 2.5vh, 2rem) !important;
+  }
+  .hero__act {
+    margin-top: clamp(1.75rem, 4vh, 3rem) !important;
+  }
+}
 .hero__sign {
   font-size: clamp(1.2rem, 1rem + 0.6vw, 1.6rem);
   color: var(--ink-2);
@@ -398,11 +412,11 @@ body {
   margin-bottom: clamp(1.25rem, 3vw, 2.5rem);
 }
 .hero__title {
-  font-size: clamp(2rem, 8.9vw - 0.1rem, 7.2rem);
+  font-size: clamp(2rem, min(8.9vw - 0.1rem, 9.6vh), 7.2rem);
   font-weight: 800 !important;
   letter-spacing: -0.04em !important;
   line-height: 1.02 !important;
-  max-width: 13ch;
+  max-width: 16ch;
 }
 .hero__lead {
   display: block;

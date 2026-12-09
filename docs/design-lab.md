@@ -108,4 +108,17 @@ otwarta w labie (wybór rundy na ekranie startowym).
 Porzucone: r1 a2, f1, f3. `meta.json` w rundzie 2 ma pola `kind` (refined / hybrid / second-chance / new)
 i `family` (z których wariantów rundy 1 pochodzi) – `npm run lab:votes` grupuje po nich wyniki.
 
+### Recenzja rundy 2 przed wystawieniem (2026-12-09)
+
+Wyniki recenzenta (/32): c1 27, c2 27, a1 26, b2 26, c3 26, a4 25, a6 25, b4 25, f2 25, a2 24, b1 24,
+c4 24, c5 24, c6 24, d1 24, d2 24, f1 24, f3 24, a5 23, b3 23, b5 23, d3 23, d5 23, d6 23, f5 23,
+f4 22, a3 21, b6 21, d4 20, a7 19. Top 5 recenzenta: c1, c2, b2, a1, c3.
+Wszystkie 30: brak poziomego scrolla, brak zmyślonych treści, znak wodny wycięty, przyklejony przycisk działa.
+Bliźniaki i kto się przesuwa: a1↔a3 (a3), a4↔a5 (a5), a7↔f5 (f5), f1↔a2↔d4 (a2, d4), d1↔d2↔d5 (d1, d5),
+b1↔b3 (b3), a1↔d3 (d3), c1↔c5 (c5). Powtarzające się: kontrast pierścieni fokusu na kolorowych planach,
+CTA pod linią zgięcia na desktopie (A), słabo wyeksponowane liczby (B), za gęste case study (d4).
+Decyzja globalna: nadtytuły z kitu najwyżej przy 3 sekcjach, zwykłym tekstem.
+Uwaga: projektanci A i D w pierwszym przebiegu użyli pomocniczych sub-agentów (A: a4–a6, D: d2–d6),
+zanim dotarła informacja o limicie 5 agentów; poprawki robią już sami.
+
 _Wyniki rundy 2: do uzupełnienia po głosowaniu._

@@ -78,7 +78,13 @@ dd {
   --a4: #93c5fd;
   --a5: #c4b5fd;
   --a-op: 0.75;
-  --focus: #6d28d9;
+  --plane-warm: #ffeee4;
+  --plane-cool: #e6ecff;
+  --plane-rose: #f6e6ff;
+  --plane-case: #ece3ff;
+  --disc-1: #ffc9a8;
+  --disc-2: #bcd3ff;
+  --disc-3: #e9c2ff;
 
   --display: "Syne", "Avenir Next", system-ui, sans-serif;
   --sans: "Manrope", "Helvetica Neue", Arial, sans-serif;
@@ -103,7 +109,13 @@ dd {
     --a4: #3b82f6;
     --a5: #6d28d9;
     --a-op: 0.42;
-    --focus: #e9d5ff;
+    --plane-warm: #22112e;
+    --plane-cool: #121a3c;
+    --plane-rose: #23103a;
+    --plane-case: #1b1040;
+    --disc-1: #ffc9a8;
+    --disc-2: #bcd3ff;
+    --disc-3: #e9c2ff;
   }
 }
 
@@ -150,49 +162,10 @@ body {
   top: 12px;
 }
 .z :focus-visible {
-  outline: 3px solid var(--focus);
+  /* dwukolorowy pierścień: ciemny obrys + jasna obwódka – ≥3:1 na każdym tle */
+  outline: 3px solid #160830;
   outline-offset: 3px;
-}
-
-/* ---------- Niebo całej strony ---------- */
-.z-sky {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  overflow: hidden;
-}
-.z-sky__b {
-  position: absolute;
-  width: 70vmax;
-  height: 70vmax;
-  border-radius: 50%;
-  opacity: calc(var(--a-op) * 0.8);
-  animation: z-drift 22s ease-in-out infinite alternate;
-}
-.z-sky__b--1 {
-  left: -25vmax;
-  top: 10vh;
-  background: radial-gradient(circle, var(--a5) 0%, transparent 65%);
-}
-.z-sky__b--2 {
-  right: -30vmax;
-  top: 30vh;
-  background: radial-gradient(circle, var(--a3) 0%, transparent 62%);
-  animation-duration: 26s;
-  animation-delay: -6s;
-}
-.z-sky__b--3 {
-  left: 20vw;
-  bottom: -40vmax;
-  background: radial-gradient(circle, var(--a4) 0%, transparent 62%);
-  animation-duration: 30s;
-  animation-delay: -12s;
-}
-@keyframes z-drift {
-  to {
-    transform: translate(8vw, -6vh) scale(1.12);
-  }
+  box-shadow: 0 0 0 3px #ffffff;
 }
 
 /* ---------- Przyciski ---------- */
@@ -342,35 +315,14 @@ body {
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 85%, transparent);
   mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 85%, transparent);
 }
-.z-wash {
-  position: relative;
-  isolation: isolate;
+.z-wash--warm {
+  background: var(--plane-warm);
 }
-.z-wash::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: var(--a-op);
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+.z-wash--cool {
+  background: var(--plane-cool);
 }
-.z-wash--warm::before {
-  background:
-    radial-gradient(45% 55% at 12% 40%, color-mix(in srgb, var(--a3) 70%, transparent), transparent 70%),
-    radial-gradient(40% 50% at 88% 70%, color-mix(in srgb, var(--a2) 55%, transparent), transparent 70%);
-}
-.z-wash--cool::before {
-  background:
-    radial-gradient(50% 60% at 85% 30%, color-mix(in srgb, var(--a4) 70%, transparent), transparent 70%),
-    radial-gradient(45% 55% at 10% 80%, color-mix(in srgb, var(--a5) 80%, transparent), transparent 70%);
-}
-.z-wash--rose::before {
-  background:
-    radial-gradient(45% 45% at 22% 35%, color-mix(in srgb, var(--a2) 60%, transparent), transparent 70%),
-    radial-gradient(50% 40% at 70% 88%, color-mix(in srgb, var(--a3) 65%, transparent), transparent 70%),
-    radial-gradient(40% 40% at 90% 20%, color-mix(in srgb, var(--a4) 50%, transparent), transparent 70%);
+.z-wash--rose {
+  background: var(--plane-rose);
 }
 .z-a {
   position: absolute;
@@ -576,7 +528,11 @@ body {
 }
 .z-body--center {
   margin-inline: auto;
-  text-align: center;
+  text-align: left;
+}
+.z-center .z-body,
+.z-case__inner .z-body {
+  text-align: left;
 }
 .z-muted {
   color: var(--muted);
@@ -632,7 +588,7 @@ body {
   -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);
   padding: clamp(28px, 3vw, 52px);
-  box-shadow: 0 30px 70px -40px rgb(91 33 182 / 0.45);
+  box-shadow: 0 20px 40px -30px rgb(27 15 59 / 0.35);
 }
 .z-ref--0 {
   border-radius: 56px 20px 56px 20px;
@@ -701,7 +657,7 @@ body {
 .z-case {
   position: relative;
   padding-block: var(--section);
-  background: radial-gradient(60% 50% at 50% 55%, color-mix(in srgb, var(--a5) 45%, transparent), transparent 75%);
+  background: var(--plane-case);
 }
 .z-case__inner {
   display: grid;
@@ -728,6 +684,7 @@ body {
   fill: color-mix(in srgb, var(--a5) 85%, var(--base));
 }
 .z-orbs__to {
+  fill: var(--a1);
   transform-box: fill-box;
   transform-origin: 50% 100%;
   transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms);
@@ -815,21 +772,20 @@ body {
   content: "";
   position: absolute;
   left: 0;
-  top: 0.2rem;
-  width: 2.1rem;
-  height: 2.1rem;
+  top: 0.25rem;
+  width: 1.9rem;
+  height: 1.9rem;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fff 0%, var(--a2) 45%, var(--a1) 100%);
-  box-shadow: 0 0 24px color-mix(in srgb, var(--a2) 60%, transparent);
+  background: var(--disc-3);
 }
 .z-drift__i--1::before {
-  background: radial-gradient(circle at 35% 30%, #fff 0%, var(--a3) 45%, var(--a2) 100%);
+  background: var(--disc-1);
 }
 .z-drift__i--2::before {
-  background: radial-gradient(circle at 35% 30%, #fff 0%, var(--a4) 45%, var(--a1) 100%);
+  background: var(--disc-2);
 }
 .z-drift__i--3::before {
-  background: radial-gradient(circle at 35% 30%, #fff 0%, var(--a5) 45%, var(--a3) 100%);
+  background: var(--a5);
 }
 .z-drift h3 {
   font-family: var(--display);
@@ -943,8 +899,7 @@ body {
   font-weight: 700;
   font-size: 1.4rem;
   color: #1b0f3b;
-  background: radial-gradient(circle at 35% 30%, #fff 0%, var(--a3) 50%, var(--a2) 100%);
-  box-shadow: 0 0 30px color-mix(in srgb, var(--a2) 55%, transparent);
+  background: var(--disc-1);
   margin-bottom: 1.25rem;
 }
 .z-steps h3 {
@@ -1015,7 +970,6 @@ body {
   overflow: hidden;
   border-radius: 58% 42% 46% 54% / 52% 44% 56% 48%;
   animation: z-morph 16s ease-in-out infinite alternate;
-  box-shadow: 0 40px 90px -40px rgb(124 58 237 / 0.6);
 }
 .z-about__photo img {
   width: 100%;
@@ -1061,14 +1015,13 @@ body {
   font-size: clamp(3.4rem, 5.2vw, 6rem);
   letter-spacing: -0.04em;
   color: #1b0f3b;
-  background: radial-gradient(circle at 34% 28%, #fff 0%, var(--a3) 38%, var(--a2) 72%, var(--a1) 100%);
-  box-shadow: 0 30px 70px -30px color-mix(in srgb, var(--a2) 80%, transparent);
+  background: var(--disc-1);
 }
 .z-stat--1 dd {
-  background: radial-gradient(circle at 34% 28%, #fff 0%, var(--a4) 38%, var(--a5) 70%, var(--a1) 100%);
+  background: var(--disc-2);
 }
 .z-stat--2 dd {
-  background: radial-gradient(circle at 34% 28%, #fff 0%, var(--a5) 40%, var(--a2) 75%, var(--a3) 100%);
+  background: var(--disc-3);
 }
 .z-stat dt {
   margin-top: 1.25rem;
@@ -1159,6 +1112,7 @@ body {
   color: var(--muted);
   max-width: 48ch;
   margin-bottom: 2.5rem;
+  text-align: left;
 }
 .z-contact .z-btn {
   margin-top: 2.5rem;
@@ -1233,7 +1187,7 @@ body {
   font-weight: 700;
   font-size: 0.98rem;
   white-space: nowrap;
-  box-shadow: 0 18px 44px -14px rgb(124 58 237 / 0.75);
+  box-shadow: 0 12px 30px -14px rgb(27 15 59 / 0.5);
   opacity: 0;
   pointer-events: none;
   transition:
@@ -1249,7 +1203,7 @@ body {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fff 0%, var(--a3) 45%, var(--a2) 100%);
+  background: var(--disc-1);
 }
 .z-dock__short {
   display: none;
