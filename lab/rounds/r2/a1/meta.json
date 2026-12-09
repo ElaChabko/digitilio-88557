@@ -1,0 +1,9 @@
+{
+  "id": "a1",
+  "name": "Atrament",
+  "direction": "Strona jako dokument strategii poprawiany ręcznie: fioletowy atrament prowadzi tekst i notatki na marginesie, czerwień służy tylko do skreśleń i poprawek, a kartki leżą na lawendowym polu.",
+  "designer": "A",
+  "skills": ["frontend-design"],
+  "kind": "refined",
+  "family": ["r1:a1"]
+}

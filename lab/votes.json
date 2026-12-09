@@ -1,1 +1,322 @@
-[]
+[
+  {
+    "round": "r1",
+    "voter": "Marek",
+    "variant_id": "f3",
+    "vote": "no",
+    "comment": null,
+    "ts": "2026-12-08T23:31:36.730Z"
+  },
+  {
+    "round": "r1",
+    "voter": "Marek",
+    "variant_id": "a2",
+    "vote": "no",
+    "comment": null,
+    "ts": "2026-12-08T23:31:41.279Z"
+  },
+  {
+    "round": "r1",
+    "voter": "Marek",
+    "variant_id": "f1",
+    "vote": "no",
+    "comment": null,
+    "ts": "2026-12-08T23:31:42.919Z"
+  },
+  {
+    "round": "r1",
+    "voter": "Marek",
+    "variant_id": "v0",
+    "vote": "skip",
+    "comment": null,
+    "ts": "2026-12-08T23:31:55.133Z"
+  },
+  {
+    "round": "r1",
+    "voter": "Marek",
+    "variant_id": "d3",
+    "vote": "skip",
+    "comment": null,
+    "ts": "2026-12-08T23:31:58.836Z"
+  },
+  {
+    "round": "r1",
+    "voter": "Marek",
+    "variant_id": "c3",
+    "vote": "skip",
+    "comment": null,
+    "ts": "2026-12-08T23:32:07.372Z"
+  },
+  {
+    "round": "r1",
+    "voter": "Marek",
+    "variant_id": "d1",
+    "vote": "skip",
+    "comment": null,
+    "ts": "2026-12-08T23:32:13.518Z"
+  },
+  {
+    "round": "r1",
+    "voter": "Marek",
+    "variant_id": "d1",
+    "vote": "undo",
+    "comment": null,
+    "ts": "2026-12-08T23:32:19.546Z"
+  },
+  {
+    "round": "r1",
+    "voter": "Marek",
+    "variant_id": "d1",
+    "vote": "skip",
+    "comment": null,
+    "ts": "2026-12-08T23:32:20.842Z"
+  },
+  {
+    "round": "r1",
+    "voter": "Marek",
+    "variant_id": "b1",
+    "vote": "skip",
+    "comment": null,
+    "ts": "2026-12-08T23:32:29.413Z"
+  },
+  {
+    "round": "r1",
+    "voter": "Marek",
+    "variant_id": "c1",
+    "vote": "yes",
+    "comment": null,
+    "ts": "2026-12-08T23:32:43.348Z"
+  },
+  {
+    "round": "r1",
+    "voter": "Marek",
+    "variant_id": "c2",
+    "vote": "skip",
+    "comment": null,
+    "ts": "2026-12-08T23:32:51.589Z"
+  },
+  {
+    "round": "r1",
+    "voter": "Marek",
+    "variant_id": "b2",
+    "vote": "yes",
+    "comment": null,
+    "ts": "2026-12-08T23:33:09.780Z"
+  },
+  {
+    "round": "r1",
+    "voter": "Marek",
+    "variant_id": "a3",
+    "vote": "yes",
+    "comment": null,
+    "ts": "2026-12-08T23:33:19.256Z"
+  },
+  {
+    "round": "r1",
+    "voter": "Marek",
+    "variant_id": "d2",
+    "vote": "yes",
+    "comment": null,
+    "ts": "2026-12-08T23:33:22.192Z"
+  },
+  {
+    "round": "r1",
+    "voter": "Marek",
+    "variant_id": "b3",
+    "vote": "skip",
+    "comment": null,
+    "ts": "2026-12-08T23:33:24.885Z"
+  },
+  {
+    "round": "r1",
+    "voter": "Marek",
+    "variant_id": "a1",
+    "vote": "yes",
+    "comment": null,
+    "ts": "2026-12-08T23:33:27.497Z"
+  },
+  {
+    "round": "r1",
+    "voter": "Marek",
+    "variant_id": "f2",
+    "vote": "yes",
+    "comment": null,
+    "ts": "2026-12-08T23:33:33.337Z"
+  },
+  {
+    "round": "r1",
+    "voter": "Marek",
+    "variant_id": "q:light",
+    "vote": "yes",
+    "comment": null,
+    "ts": "2026-12-08T23:33:35.896Z"
+  },
+  {
+    "round": "r1",
+    "voter": "Marek",
+    "variant_id": "q:density",
+    "vote": "skip",
+    "comment": null,
+    "ts": "2026-12-08T23:33:38.415Z"
+  },
+  {
+    "round": "r1",
+    "voter": "Marek",
+    "variant_id": "q:density",
+    "vote": "undo",
+    "comment": null,
+    "ts": "2026-12-08T23:33:40.481Z"
+  },
+  {
+    "round": "r1",
+    "voter": "Marek",
+    "variant_id": "q:density",
+    "vote": "no",
+    "comment": null,
+    "ts": "2026-12-08T23:33:41.161Z"
+  },
+  {
+    "round": "r1",
+    "voter": "Marek",
+    "variant_id": "q:color-amount",
+    "vote": "yes",
+    "comment": null,
+    "ts": "2026-12-08T23:33:43.464Z"
+  },
+  {
+    "round": "r1",
+    "voter": "Marek",
+    "variant_id": "q:keep-violet",
+    "vote": "yes",
+    "comment": null,
+    "ts": "2026-12-08T23:33:45.006Z"
+  },
+  {
+    "round": "r1",
+    "voter": "Marek",
+    "variant_id": "q:gradients",
+    "vote": "yes",
+    "comment": null,
+    "ts": "2026-12-08T23:33:46.671Z"
+  },
+  {
+    "round": "r1",
+    "voter": "Marek",
+    "variant_id": "q:serif",
+    "vote": "skip",
+    "comment": null,
+    "ts": "2026-12-08T23:33:49.354Z"
+  },
+  {
+    "round": "r1",
+    "voter": "Marek",
+    "variant_id": "q:rounded",
+    "vote": "skip",
+    "comment": null,
+    "ts": "2026-12-08T23:33:50.945Z"
+  },
+  {
+    "round": "r1",
+    "voter": "Marek",
+    "variant_id": "q:photos",
+    "vote": "skip",
+    "comment": null,
+    "ts": "2026-12-08T23:33:54.683Z"
+  },
+  {
+    "round": "r1",
+    "voter": "Marek",
+    "variant_id": "q:illustrations",
+    "vote": "yes",
+    "comment": null,
+    "ts": "2026-12-08T23:33:56.894Z"
+  },
+  {
+    "round": "r1",
+    "voter": "Marek",
+    "variant_id": "q:motion",
+    "vote": "yes",
+    "comment": null,
+    "ts": "2026-12-08T23:33:58.461Z"
+  },
+  {
+    "round": "r1",
+    "voter": "Marek",
+    "variant_id": "q:interactive",
+    "vote": "yes",
+    "comment": null,
+    "ts": "2026-12-08T23:34:00.069Z"
+  },
+  {
+    "round": "r1",
+    "voter": "Marek",
+    "variant_id": "q:hero-minimal",
+    "vote": "yes",
+    "comment": null,
+    "ts": "2026-12-08T23:34:02.886Z"
+  },
+  {
+    "round": "r1",
+    "voter": "Marek",
+    "variant_id": "q:cta-hero",
+    "vote": "skip",
+    "comment": null,
+    "ts": "2026-12-08T23:34:05.045Z"
+  },
+  {
+    "round": "r1",
+    "voter": "Marek",
+    "variant_id": "q:cta-sticky",
+    "vote": "yes",
+    "comment": null,
+    "ts": "2026-12-08T23:34:07.065Z"
+  },
+  {
+    "round": "r1",
+    "voter": "Marek",
+    "variant_id": "q:references-high",
+    "vote": "yes",
+    "comment": null,
+    "ts": "2026-12-08T23:34:09.704Z"
+  },
+  {
+    "round": "r1",
+    "voter": "Marek",
+    "variant_id": "q:case-on-home",
+    "vote": "yes",
+    "comment": null,
+    "ts": "2026-12-08T23:34:12.064Z"
+  },
+  {
+    "round": "r1",
+    "voter": "Marek",
+    "variant_id": "q:stats-big",
+    "vote": "yes",
+    "comment": null,
+    "ts": "2026-12-08T23:34:13.972Z"
+  },
+  {
+    "round": "r1",
+    "voter": "Marek",
+    "variant_id": "q:articles-home",
+    "vote": "skip",
+    "comment": null,
+    "ts": "2026-12-08T23:34:15.816Z"
+  },
+  {
+    "round": "r1",
+    "voter": "Marek",
+    "variant_id": "q:bold",
+    "vote": "yes",
+    "comment": null,
+    "ts": "2026-12-08T23:34:17.712Z"
+  },
+  {
+    "round": "r1",
+    "voter": "Marek",
+    "variant_id": "q:mobile-first",
+    "vote": "yes",
+    "comment": null,
+    "ts": "2026-12-08T23:34:21.461Z"
+  }
+]

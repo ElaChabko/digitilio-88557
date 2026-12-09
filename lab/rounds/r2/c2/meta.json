@@ -1,0 +1,9 @@
+{
+  "id": "c2",
+  "name": "Plansze",
+  "direction": "Każda sekcja to osobny plakat na pełną szerokość – jedno pole koloru, ogromna typografia i bardzo mało słów na ekranie; geometryczne ilustracje ożywają przy przewijaniu.",
+  "designer": "C",
+  "skills": ["canvas-design", "frontend-design"],
+  "kind": "refined",
+  "family": ["r1:c1"]
+}

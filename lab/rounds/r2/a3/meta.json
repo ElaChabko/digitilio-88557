@@ -1,0 +1,9 @@
+{
+  "id": "a3",
+  "name": "Arkusze",
+  "direction": "Kartki dokumentu strategii leżą na pełnych polach fioletu, każdy ekran mówi jedno zdanie wielką szeroką typografią, a ślady pióra rysują się same w rytmie przewijania.",
+  "designer": "A",
+  "skills": ["frontend-design"],
+  "kind": "refined",
+  "family": ["r1:a1"]
+}

@@ -159,7 +159,7 @@ if (questions.length) {
   for (const q of questions) {
     const answers = voters.map((v) => `${v}: ${MARK[states[v].votes.get(`q:${q.id}`)] ?? "–"}`).join("   ");
     const vals = voters.map((v) => states[v].votes.get(`q:${q.id}`)).filter((x) => x === "yes" || x === "no");
-    const agree = vals.length === voters.length && new Set(vals).size === 1 ? "  ✓ zgodnie" : "";
+    const agree = voters.length > 1 && vals.length === voters.length && new Set(vals).size === 1 ? "  ✓ zgodnie" : "";
     console.log(`${pad(q.text.slice(0, 54), 56)}${answers}${agree}`);
   }
 }
@@ -198,6 +198,8 @@ for (const id of variantIds) {
   add(`kombinacja: ${[...m.skills].sort().join(" + ")}`, id);
   add(`projektant ${m.designer}`, id);
   add(isCommunity(m) ? "skille społeczności (ui-ux-pro-max / impeccable)" : "tylko skille oficjalne", id);
+  if (m.kind) add(`rodzaj: ${m.kind}`, id);
+  for (const f of m.family ?? []) add(`rodzina: ${f}`, id);
 }
 line();
 console.log("SKILLE I PROJEKTANCI (głosy obu osób, % TAK z głosów tak/nie)");

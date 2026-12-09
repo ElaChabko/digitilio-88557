@@ -1,0 +1,9 @@
+{
+  "id": "b3",
+  "name": "Osoba i dowód",
+  "direction": "Ela stoi na linii wzrostu z prawdziwego case study, a zaraz pod referencjami strona pokazuje wykresy i decyzje z kampanii: szeryfowa Brygada, atramentowy fiolet i bursztyn danych.",
+  "designer": "B",
+  "skills": ["theme-factory", "frontend-design"],
+  "kind": "hybrid",
+  "family": ["r1:b2", "r1:d2"]
+}

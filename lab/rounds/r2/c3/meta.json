@@ -1,0 +1,9 @@
+{
+  "id": "c3",
+  "name": "Plakat z danymi",
+  "direction": "Najpierw dowód: case study opowiedziane plakatowymi infografikami – pola, długości i liczba kropek są proporcjonalne do prawdziwych liczb (443 → 1830, 99 → 1207, 1826 wobec 509, 0,14 zł wobec 0,49 zł), dużo powietrza i pełne pola koloru.",
+  "designer": "C",
+  "skills": ["canvas-design", "frontend-design"],
+  "kind": "hybrid",
+  "family": ["r1:c1", "r1:d2"]
+}

@@ -68,4 +68,44 @@ w widżetach (gdy fokus z klawiatury) i polską typografię w kicie (półpauzy,
 Uwaga o zasobach: `src/assets/contact-bottom-image.webp` (Ela przy biurku) ma w prawym dolnym rogu
 znak „iskry” typowy dla generatorów obrazów – warto potwierdzić pochodzenie zdjęcia, zanim trafi na stronę.
 
-_Wyniki, komentarze i decyzje: do uzupełnienia po głosowaniu._
+### Wyniki rundy 1 (stan na 2026-12-09)
+
+Głosował Marek (36/36: 16 wariantów + 20 pytań). **Ela jeszcze nie głosowała** – runda 1 zostaje
+otwarta w labie (wybór rundy na ekranie startowym).
+
+- **TAK:** a1 Czerwony długopis, a3 Wieczorna rozmowa, b2 Przejrzystość, c1 Sito, d2 Dziennik decyzji, f2 Wydanie.
+- **pominięte:** v0 (obecna strona), b1, b3, c2, c3, d1, d3.
+- **NIE:** a2 Macierz, f1 Siatka priorytetów, f3 Tablica.
+- **Komentarzy:** brak.
+- **Pytania – TAK:** jasna strona, więcej koloru (płaszczyzny), fiolet zostaje, gradienty i poświaty OK,
+  własne ilustracje, animacje przy przewijaniu, elementy interaktywne, mało tekstu na pierwszym ekranie,
+  przycisk rozmowy widoczny cały czas, referencje wysoko, case study na stronie głównej, mocno wyeksponowane
+  liczby o Eli, odważnie i nietypowo, mobile first. **NIE:** gęstsza strona.
+  **Pominięte (otwarte):** nagłówki szeryfowe, zaokrąglenia, zdjęcia vs ilustracje, przycisk w hero, artykuły.
+- **Wariant 0** wypadł w środku (pominięty) – nie wygrał, ale nie został odrzucony.
+- **Skille:** frontend-design (A) 2 tak / 1 nie; theme-factory, canvas-design, web-artifacts-builder po 1 tak /
+  0 nie / 2 pominięte; ui-ux-pro-max (F, skill społeczności) 1 tak / 2 nie. Oficjalne skille 5 tak / 1 nie,
+  skille społeczności 1 tak / 2 nie. Wygrane łączą: szeryf lub redakcyjny charakter (b2, f2, a3), jeden mocny
+  pomysł-metafora (długopis, sito, dziennik), dowody wysoko.
+- **Obserwacja:** mimo „jasna strona = TAK” wygrał jeden ciemny wariant (a3) – w rundzie 2 zostaje jedna ciemna opcja.
+
+## Runda 2 – strona główna (start 2026-12-09)
+
+- **Decyzja Marka:** dwa razy więcej wariantów niż w rundzie 1 (30 + wariant 0), ta sama liczba agentów (5).
+- **Oparte tylko na głosach Marka** (Ela nie głosowała w rundzie 1).
+- **Brief wspólny:** `lab/rounds/r2/BRIEF.md` (odpowiedzi z rundy 1 są wiążące dla wszystkich wariantów).
+- **Pytania:** 12, tylko o to, co zostało otwarte lub wyszło z głosów (`lab/rounds/r2/questions.json`).
+- **Przydział (więcej dla wygrywających, eksperymentalny F zostaje):**
+
+| Projektant | Skille | Warianty | Rodziny |
+|---|---|---|---|
+| A | frontend-design | a1–a7 (7) | a1 ×2, a1×f2, a3 ×2 (w tym jedyny ciemny), a3×b2, nowy: kinetyczna typografia |
+| B | theme-factory + frontend-design | b1–b6 (6) | b2 ×2, b2×d2, nowy motyw, druga szansa r1:b3, „v0 po liftingu” |
+| C | canvas-design + frontend-design | c1–c6 (6) | c1 ×2, c1×d2, druga szansa r1:c2, a1×c1 szkicownik, nowy: kolaż |
+| D | web-artifacts-builder + frontend-design | d1–d6 (6) | d2 ×3 (w tym scrollytelling), d2×a1, d2×f2, druga szansa r1:d3 |
+| F | ui-ux-pro-max + frontend-design | f1–f5 (5) | f2 ×2, f2×c1, 2 nowe style z katalogu |
+
+Porzucone: r1 a2, f1, f3. `meta.json` w rundzie 2 ma pola `kind` (refined / hybrid / second-chance / new)
+i `family` (z których wariantów rundy 1 pochodzi) – `npm run lab:votes` grupuje po nich wyniki.
+
+_Wyniki rundy 2: do uzupełnienia po głosowaniu._

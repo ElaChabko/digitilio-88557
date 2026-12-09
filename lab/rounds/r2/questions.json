@@ -1,0 +1,14 @@
+[
+  { "id": "serif", "topic": "typografia", "text": "Czy nagłówki szeryfowe (klasyczne, „redakcyjne”) pasują do Digitilio?" },
+  { "id": "rounded", "topic": "kształt", "text": "Czy wolisz zaokrąglone kształty od ostrych krawędzi?" },
+  { "id": "photos", "topic": "obraz", "text": "Czy zdjęcia Eli powinny być ważniejsze niż ilustracje i grafiki?" },
+  { "id": "photo-hero", "topic": "obraz", "text": "Czy duże zdjęcie Eli powinno być już na pierwszym ekranie?" },
+  { "id": "cta-hero", "topic": "przycisk rozmowy", "text": "Czy przycisk umówienia rozmowy musi być już na pierwszym ekranie?" },
+  { "id": "dark-main", "topic": "kolor", "text": "Czy ciemna wersja strony mogłaby być tą główną?", "hint": "W rundzie 1 wybrałeś jasną stronę, ale polubiłeś też jeden ciemny wariant." },
+  { "id": "deep-violet", "topic": "kolor", "text": "Czy fiolet ma być głęboki (śliwka, atrament), a nie jasny i lawendowy?" },
+  { "id": "handdrawn", "topic": "charakter", "text": "Czy odręczne elementy (podkreślenia, skreślenia, notatki na marginesie) pasują do Digitilio?" },
+  { "id": "magazine", "topic": "charakter", "text": "Czy strona może wyglądać jak publikacja lub magazyn, a nie jak typowa strona firmy?" },
+  { "id": "charts", "topic": "dowody", "text": "Czy wykresy z case study powinny być na stronie głównej?" },
+  { "id": "process-home", "topic": "treść", "text": "Czy sekcja „Jak pracuję” (4 kroki) jest potrzebna na stronie głównej?" },
+  { "id": "articles-home", "topic": "treść", "text": "Czy artykuły z bazy wiedzy powinny mieć miejsce na stronie głównej?" }
+]

@@ -1,0 +1,9 @@
+{
+  "id": "a2",
+  "name": "Korekta",
+  "direction": "Profil w magazynie, nad którym przysiadł redaktor: fioletowa okładka z wielkim Bodoni, paginy i linie jak w piśmie, a nagietkowe pióro zakreśla, strzałkami wskazuje i dopisuje notatki z treści strony.",
+  "designer": "A",
+  "skills": ["frontend-design"],
+  "kind": "hybrid",
+  "family": ["r1:a1", "r1:f2"]
+}

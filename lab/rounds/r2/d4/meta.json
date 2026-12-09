@@ -1,0 +1,9 @@
+{
+  "id": "d4",
+  "name": "Reportaż z danymi",
+  "direction": "Strona jak wydanie magazynu w fiolecie: winieta, paginy i Bodoni w skali okładki, a w środku reportaż o prawdziwym case study z interaktywnymi rycinami jak w long-readzie z infografikami.",
+  "designer": "D",
+  "skills": ["web-artifacts-builder", "frontend-design"],
+  "kind": "hybrid",
+  "family": ["r1:d2", "r1:f2"]
+}

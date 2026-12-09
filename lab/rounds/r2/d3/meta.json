@@ -1,0 +1,9 @@
+{
+  "id": "d3",
+  "name": "Dziennik z adnotacjami",
+  "direction": "Dziennik decyzji z case study opisany dwoma długopisami: czerwony i fioletowy tusz same dorysowują kółka wokół liczb, podkreślenia, strzałki i notatki na marginesie (tylko cytaty z case study), gdy czytelnik przewija stronę, wybiera wpis w dzienniku albo wskazuje punkt na wykresie – na lawendowych planach, w Onest i odręcznym Caveat.",
+  "designer": "D",
+  "skills": ["web-artifacts-builder", "frontend-design"],
+  "kind": "hybrid",
+  "family": ["r1:d2", "r1:a1"]
+}
