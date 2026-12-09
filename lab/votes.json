@@ -318,5 +318,349 @@
     "vote": "yes",
     "comment": null,
     "ts": "2026-12-08T23:34:21.461Z"
+  },
+  {
+    "round": "r2",
+    "voter": "Marek",
+    "variant_id": "b5",
+    "vote": "no",
+    "comment": null,
+    "ts": "2026-12-09T06:13:59.586Z"
+  },
+  {
+    "round": "r2",
+    "voter": "Marek",
+    "variant_id": "c3",
+    "vote": "no",
+    "comment": null,
+    "ts": "2026-12-09T06:14:12.510Z"
+  },
+  {
+    "round": "r2",
+    "voter": "Marek",
+    "variant_id": "b4",
+    "vote": "skip",
+    "comment": null,
+    "ts": "2026-12-09T06:14:37.847Z"
+  },
+  {
+    "round": "r2",
+    "voter": "Marek",
+    "variant_id": "c5",
+    "vote": "yes",
+    "comment": null,
+    "ts": "2026-12-09T06:15:00.069Z"
+  },
+  {
+    "round": "r2",
+    "voter": "Marek",
+    "variant_id": "a2",
+    "vote": "skip",
+    "comment": null,
+    "ts": "2026-12-09T06:15:10.883Z"
+  },
+  {
+    "round": "r2",
+    "voter": "Marek",
+    "variant_id": "a4",
+    "vote": "yes",
+    "comment": null,
+    "ts": "2026-12-09T06:15:31.980Z"
+  },
+  {
+    "round": "r2",
+    "voter": "Marek",
+    "variant_id": "v0",
+    "vote": "skip",
+    "comment": null,
+    "ts": "2026-12-09T06:15:34.065Z"
+  },
+  {
+    "round": "r2",
+    "voter": "Marek",
+    "variant_id": "d4",
+    "vote": "skip",
+    "comment": null,
+    "ts": "2026-12-09T06:15:49.322Z"
+  },
+  {
+    "round": "r2",
+    "voter": "Marek",
+    "variant_id": "f3",
+    "vote": "skip",
+    "comment": null,
+    "ts": "2026-12-09T06:15:56.197Z"
+  },
+  {
+    "round": "r2",
+    "voter": "Marek",
+    "variant_id": "a6",
+    "vote": "yes",
+    "comment": null,
+    "ts": "2026-12-09T06:16:01.635Z"
+  },
+  {
+    "round": "r2",
+    "voter": "Marek",
+    "variant_id": "a1",
+    "vote": "yes",
+    "comment": null,
+    "ts": "2026-12-09T06:16:05.660Z"
+  },
+  {
+    "round": "r2",
+    "voter": "Marek",
+    "variant_id": "d1",
+    "vote": "skip",
+    "comment": null,
+    "ts": "2026-12-09T06:16:07.411Z"
+  },
+  {
+    "round": "r2",
+    "voter": "Marek",
+    "variant_id": "b1",
+    "vote": "skip",
+    "comment": null,
+    "ts": "2026-12-09T06:16:11.523Z"
+  },
+  {
+    "round": "r2",
+    "voter": "Marek",
+    "variant_id": "d5",
+    "vote": "yes",
+    "comment": null,
+    "ts": "2026-12-09T06:16:16.475Z"
+  },
+  {
+    "round": "r2",
+    "voter": "Marek",
+    "variant_id": "a3",
+    "vote": "yes",
+    "comment": null,
+    "ts": "2026-12-09T06:16:21.427Z"
+  },
+  {
+    "round": "r2",
+    "voter": "Marek",
+    "variant_id": "b6",
+    "vote": "skip",
+    "comment": null,
+    "ts": "2026-12-09T06:16:23.143Z"
+  },
+  {
+    "round": "r2",
+    "voter": "Marek",
+    "variant_id": "b2",
+    "vote": "skip",
+    "comment": null,
+    "ts": "2026-12-09T06:16:24.436Z"
+  },
+  {
+    "round": "r2",
+    "voter": "Marek",
+    "variant_id": "f4",
+    "vote": "no",
+    "comment": null,
+    "ts": "2026-12-09T06:16:28.492Z"
+  },
+  {
+    "round": "r2",
+    "voter": "Marek",
+    "variant_id": "d6",
+    "vote": "no",
+    "comment": null,
+    "ts": "2026-12-09T06:16:29.838Z"
+  },
+  {
+    "round": "r2",
+    "voter": "Marek",
+    "variant_id": "d2",
+    "vote": "skip",
+    "comment": null,
+    "ts": "2026-12-09T06:17:14.078Z"
+  },
+  {
+    "round": "r2",
+    "voter": "Marek",
+    "variant_id": "c2",
+    "vote": "skip",
+    "comment": null,
+    "ts": "2026-12-09T06:17:14.992Z"
+  },
+  {
+    "round": "r2",
+    "voter": "Marek",
+    "variant_id": "b3",
+    "vote": "yes",
+    "comment": null,
+    "ts": "2026-12-09T06:17:21.323Z"
+  },
+  {
+    "round": "r2",
+    "voter": "Marek",
+    "variant_id": "f2",
+    "vote": "yes",
+    "comment": null,
+    "ts": "2026-12-09T06:17:30.563Z"
+  },
+  {
+    "round": "r2",
+    "voter": "Marek",
+    "variant_id": "d3",
+    "vote": "skip",
+    "comment": null,
+    "ts": "2026-12-09T06:17:34.339Z"
+  },
+  {
+    "round": "r2",
+    "voter": "Marek",
+    "variant_id": "f1",
+    "vote": "no",
+    "comment": null,
+    "ts": "2026-12-09T06:17:37.104Z"
+  },
+  {
+    "round": "r2",
+    "voter": "Marek",
+    "variant_id": "c1",
+    "vote": "skip",
+    "comment": null,
+    "ts": "2026-12-09T06:17:39.055Z"
+  },
+  {
+    "round": "r2",
+    "voter": "Marek",
+    "variant_id": "f5",
+    "vote": "skip",
+    "comment": null,
+    "ts": "2026-12-09T06:17:40.338Z"
+  },
+  {
+    "round": "r2",
+    "voter": "Marek",
+    "variant_id": "c6",
+    "vote": "yes",
+    "comment": null,
+    "ts": "2026-12-09T06:17:42.037Z"
+  },
+  {
+    "round": "r2",
+    "voter": "Marek",
+    "variant_id": "c4",
+    "vote": "yes",
+    "comment": null,
+    "ts": "2026-12-09T06:17:47.805Z"
+  },
+  {
+    "round": "r2",
+    "voter": "Marek",
+    "variant_id": "a7",
+    "vote": "skip",
+    "comment": null,
+    "ts": "2026-12-09T06:17:49.177Z"
+  },
+  {
+    "round": "r2",
+    "voter": "Marek",
+    "variant_id": "a5",
+    "vote": "skip",
+    "comment": null,
+    "ts": "2026-12-09T06:18:27.349Z"
+  },
+  {
+    "round": "r2",
+    "voter": "Marek",
+    "variant_id": "q:serif",
+    "vote": "skip",
+    "comment": null,
+    "ts": "2026-12-09T06:18:32.050Z"
+  },
+  {
+    "round": "r2",
+    "voter": "Marek",
+    "variant_id": "q:rounded",
+    "vote": "skip",
+    "comment": null,
+    "ts": "2026-12-09T06:18:33.575Z"
+  },
+  {
+    "round": "r2",
+    "voter": "Marek",
+    "variant_id": "q:photos",
+    "vote": "skip",
+    "comment": null,
+    "ts": "2026-12-09T06:18:34.942Z"
+  },
+  {
+    "round": "r2",
+    "voter": "Marek",
+    "variant_id": "q:photo-hero",
+    "vote": "skip",
+    "comment": null,
+    "ts": "2026-12-09T06:18:38.301Z"
+  },
+  {
+    "round": "r2",
+    "voter": "Marek",
+    "variant_id": "q:cta-hero",
+    "vote": "skip",
+    "comment": null,
+    "ts": "2026-12-09T06:18:40.875Z"
+  },
+  {
+    "round": "r2",
+    "voter": "Marek",
+    "variant_id": "q:dark-main",
+    "vote": "skip",
+    "comment": null,
+    "ts": "2026-12-09T06:18:44.159Z"
+  },
+  {
+    "round": "r2",
+    "voter": "Marek",
+    "variant_id": "q:deep-violet",
+    "vote": "skip",
+    "comment": null,
+    "ts": "2026-12-09T06:18:45.913Z"
+  },
+  {
+    "round": "r2",
+    "voter": "Marek",
+    "variant_id": "q:handdrawn",
+    "vote": "skip",
+    "comment": null,
+    "ts": "2026-12-09T06:18:48.142Z"
+  },
+  {
+    "round": "r2",
+    "voter": "Marek",
+    "variant_id": "q:magazine",
+    "vote": "skip",
+    "comment": null,
+    "ts": "2026-12-09T06:18:50.922Z"
+  },
+  {
+    "round": "r2",
+    "voter": "Marek",
+    "variant_id": "q:charts",
+    "vote": "skip",
+    "comment": null,
+    "ts": "2026-12-09T06:18:52.411Z"
+  },
+  {
+    "round": "r2",
+    "voter": "Marek",
+    "variant_id": "q:process-home",
+    "vote": "skip",
+    "comment": null,
+    "ts": "2026-12-09T06:18:54.126Z"
+  },
+  {
+    "round": "r2",
+    "voter": "Marek",
+    "variant_id": "q:articles-home",
+    "vote": "skip",
+    "comment": null,
+    "ts": "2026-12-09T06:18:57.251Z"
   }
 ]

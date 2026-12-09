@@ -4,7 +4,7 @@ Laboratorium do oceniania nowych wyglądów strony metodą „lubię / nie lubi�
 Działa **tylko** w `npm run dev`: nie trafia do builda produkcyjnego, prerenderu ani sitemapy
 (osobne wejście `lab/index.html`, wtyczka Vite z `apply: "serve"`, nagłówek i meta `noindex`).
 
-- Głosowanie: `npm run dev` → http://localhost:8080/lab
+- Głosowanie: `npm run dev` → http://localhost:8080/lab (instrukcja krok po kroku: `lab/GLOSOWANIE.md`)
 - Wyniki: `npm run lab:votes` (opcjonalnie `-- --round r1`, `-- --json`)
 - Zrzuty wariantu: `npm run lab:shot -- --id a1` (wymaga działającego `npm run dev`)
 - Historia rund i decyzji: `docs/design-lab.md`
